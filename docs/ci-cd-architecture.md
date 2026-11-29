@@ -34,7 +34,6 @@ The CI/CD pipeline has been successfully simplified from multiple complex workfl
 
 1. **Manual Intervention Requirements**
    - Cloudflare proxy toggling requires manual steps before/after deployment
-   - Manual approval gates for production deploys
    - Manual environment-specific configuration
 
 2. **Duplicated Infrastructure Logic**
