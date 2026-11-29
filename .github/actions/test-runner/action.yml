@@ -10,7 +10,7 @@ inputs:
     required: false
     default: "development"
   app_url:
-    description: "Application URL for integration/E2E tests"
+    description: "Application URL for E2E tests"
     required: false
   fail_fast:
     description: "Stop on first test failure. Ignored for unit tests — a failing

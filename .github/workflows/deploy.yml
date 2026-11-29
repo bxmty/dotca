@@ -250,7 +250,7 @@ jobs:
           - [ ] Environment Detection ✅
           - [ ] Quality Checks & Build ${{ steps.detect.outputs.should_build == 'true' && '⏳' || '⏭️' }}
           - [ ] Deployment ${{ steps.detect.outputs.should_deploy == 'true' && '⏳' || '⏭️' }}
-          - [ ] Integration Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
+          - [ ] Post-deploy E2E Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
           - [ ] Notifications ⏳
 
           ---
@@ -493,7 +493,7 @@ jobs:
             TEST_STATUS="⏭️ Skipped"
           fi
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ### 🔨 Build & Quality Status
           | Component | Status |
@@ -501,15 +501,15 @@ jobs:
           | Code Linting | ${{ steps.build.outcome == 'success' && '✅ Passed' || '❌ Failed' }} |
           | Type Checking | ${{ steps.build.outcome == 'success' && '✅ Passed' || '❌ Failed' }} |
           | Security Audit | ${{ steps.build.outcome == 'success' && '✅ Passed' || '⚠️ Warnings' }} |
-          | Unit Tests | \$TEST_STATUS |
-          | Docker Build | \$BUILD_STATUS |
+          | Unit Tests | $TEST_STATUS |
+          | Docker Build | $BUILD_STATUS |
 
           EOF
 
           if [ "${{ steps.build.outcome }}" = "success" ] && [ "${{ needs.detect-environment.outputs.should_build }}" = "true" ]; then
-            echo "**Image Tag:** \`${{ steps.meta.outputs.tags }}\`" >> \$GITHUB_STEP_SUMMARY
-            echo "**Image Digest:** \`${{ steps.build.outputs.digest }}\`" >> \$GITHUB_STEP_SUMMARY
-            echo "**Environment:** \`${{ needs.detect-environment.outputs.environment }}\`" >> \$GITHUB_STEP_SUMMARY
+            echo "**Image Tag:** \`${{ steps.meta.outputs.tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "**Image Digest:** \`${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "**Environment:** \`${{ needs.detect-environment.outputs.environment }}\`" >> "$GITHUB_STEP_SUMMARY"
           fi
 
   # Deployment job
@@ -614,7 +614,7 @@ jobs:
         run: |
           DEPLOY_STATUS="${{ job.status == 'success' && '✅ Success' || job.status == 'failure' && '❌ Failed' || '⏳ Running' }}"
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ### 🚀 Deployment Status
           | Component | Details |
@@ -624,12 +624,12 @@ jobs:
           | Image Tag Used | \`${{ steps.image_tag.outputs.image_tag }}\` |
           | Image Digest | \`${{ needs.quality-and-build.outputs.image_digest }}\` |
           | Image Built For | \`${{ needs.detect-environment.outputs.environment }}\` |
-          | Deployment Status | \$DEPLOY_STATUS |
+          | Deployment Status | $DEPLOY_STATUS |
 
           EOF
 
           if [ "${{ job.status }}" = "success" ]; then
-            echo "**🌐 Application URL:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> \$GITHUB_STEP_SUMMARY
+            echo "**🌐 Application URL:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> "$GITHUB_STEP_SUMMARY"
           fi
 
   # Post-deploy E2E testing
@@ -679,14 +679,14 @@ jobs:
             TEST_URL="https://staging.boximity.ca"
           fi
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
-          ### 🧪 Integration Testing Status
+          ### 🧪 Post-deploy E2E Status
           | Test Type | Status |
           |-----------|--------|
-          | E2E Tests | \$E2E_STATUS |
+          | E2E Tests | $E2E_STATUS |
           | Test Environment | \`$DETECTED_ENV\` |
-          | Test URL | \$TEST_URL |
+          | Test URL | $TEST_URL |
 
           EOF
 
@@ -726,11 +726,11 @@ jobs:
           OVERALL_STATUS="${{ needs.deploy.result == 'success' && '✅ Success' || '❌ Failed' }}"
           DURATION="<!-- Workflow completed at ${{ github.event.head_commit.timestamp || 'unknown time' }} -->"
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ## 📋 Final Deployment Summary
 
-          **Overall Status:** \$OVERALL_STATUS
+          **Overall Status:** $OVERALL_STATUS
           **Completed:** \`${{ github.event.head_commit.timestamp }}\`
 
           ### 🔄 Pipeline Results
@@ -752,8 +752,8 @@ jobs:
           EOF
 
           if [ "${{ needs.deploy.result }}" = "success" ]; then
-            echo "**🌐 Live Application:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> \$GITHUB_STEP_SUMMARY
+            echo "**🌐 Live Application:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          echo "---" >> \$GITHUB_STEP_SUMMARY
-          echo "*Workflow completed* \$DURATION" >> \$GITHUB_STEP_SUMMARY
+          echo "---" >> "$GITHUB_STEP_SUMMARY"
+          echo "*Workflow completed* $DURATION" >> "$GITHUB_STEP_SUMMARY"
