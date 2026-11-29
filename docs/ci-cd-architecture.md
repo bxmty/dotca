@@ -648,8 +648,7 @@ stateDiagram-v2
 
     note right of PostDeployTest
         Health Checks,
-        Integration Tests,
-        E2E Tests (staging only)
+        Post-deploy E2E Tests
     end note
 ```
 
@@ -659,14 +658,14 @@ The simplified pipeline integrates testing at multiple levels with environment-s
 
 #### Test Types and Environments
 
-| Test Type             | Development | Staging         | Production      | Purpose                 |
-| --------------------- | ----------- | --------------- | --------------- | ----------------------- |
-| **Unit Tests**        | ✅ Always   | ✅ Always       | ✅ Always       | Code correctness        |
-| **Integration Tests** | ❌          | ✅ Always       | ✅ Always       | Component interaction   |
-| **E2E Tests**         | ❌          | ✅ Always       | ❌              | User journey validation |
-| **Performance Tests** | ❌          | ✅ Optional     | ❌              | Load and performance    |
-| **Security Tests**    | ✅ Basic    | ✅ Full         | ❌              | Security validation     |
-| **Smoke Tests**       | ❌          | ✅ After deploy | ✅ After deploy | Basic functionality     |
+| Test Type                 | Development | Staging         | Production      | Purpose                     |
+| ------------------------- | ----------- | --------------- | --------------- | --------------------------- |
+| **Unit Tests**            | ✅ Always   | ✅ Always       | ✅ Always       | Code correctness            |
+| **Post-deploy E2E Tests** | ❌          | ✅ Always       | ✅ Always       | Deployed-site user journeys |
+| **E2E Tests**             | ❌          | ✅ Always       | ❌              | User journey validation     |
+| **Performance Tests**     | ❌          | ✅ Optional     | ❌              | Load and performance        |
+| **Security Tests**        | ✅ Basic    | ✅ Full         | ❌              | Security validation         |
+| **Smoke Tests**           | ❌          | ✅ After deploy | ✅ After deploy | Basic functionality         |
 
 #### Environment-Specific Testing Configuration
 
