@@ -4,19 +4,21 @@
 
 ### Simplified Pipeline Achievement
 
-The CI/CD pipeline has been successfully simplified from multiple complex workflows totaling over 5000 lines of YAML to a streamlined, unified system with image promotion:
+The CI/CD pipeline has been successfully simplified from multiple complex workflows totaling over 5000 lines of YAML to a streamlined, unified system:
 
-**✅ COMPLETED SIMPLIFICATION & IMAGE PROMOTION:**
+**✅ COMPLETED SIMPLIFICATION:**
 
 - **Before**: 7+ complex workflows (5000+ lines total) with redundant image builds
-- **After**: 1 unified deployment workflow (~250 lines) + supporting workflows with image promotion
-- **Reduction**: 90% reduction in workflow complexity + 70% faster deployments
+- **After**: 1 unified deployment workflow (~250 lines) + supporting workflows
+- **Reduction**: 90% reduction in workflow complexity
 - **Maintainability**: Single source of truth for all deployments
-- **Image Promotion**: ✅ Implemented - no more redundant builds across environments
+- **Image builds**: Each branch builds and deploys its own image; there is no image promotion
+
+**Build-time constraint:** `NEXT_PUBLIC_*` values (environment name, API URL, Stripe publishable key, GA IDs, Sentry DSN, commit hash) are passed as Docker build args and baked into the client bundle. An image is only valid for the environment it was built for. Anyone changing build args or introducing image promotion must account for this.
 
 **Current Workflow Structure:**
 
-- **deploy.yml**: Unified deployment workflow with image promotion logic
+- **deploy.yml**: Unified deployment workflow (build, deploy, post-deploy tests)
 - **rollback.yml**: Emergency rollback capabilities
 - Supporting workflows: docker-build, dependency-check, cleanup utilities
 
@@ -26,13 +28,13 @@ The CI/CD pipeline has been successfully simplified from multiple complex workfl
 
 - **Before**: Redundant Docker builds for each environment (staging, production)
 - **After**: Separate builds for staging and production with correct environment variables
-- **Benefit**: 70% faster deployments, guaranteed consistency, reduced resource usage
+- **Benefit**: Each image carries the values of the environment it runs in
 
 **REMAINING COMPLEXITY AREAS:**
 
 1. **Manual Intervention Requirements**
    - Cloudflare proxy toggling requires manual steps before/after deployment
-   - Manual approval gates for production promotion
+   - Manual approval gates for production deploys
    - Manual environment-specific configuration
 
 2. **Duplicated Infrastructure Logic**
@@ -56,7 +58,7 @@ The CI/CD pipeline has been successfully simplified from multiple complex workfl
 
 1. **Single Unified Workflow**: ✅ Consolidate all deployment logic into one maintainable `deploy.yml` workflow
 2. **Branch-Based Automation**: ✅ Automatic environment detection based on branch names
-3. **Image Promotion**: ✅ Single source build, promote tested images across environments (no rebuilds)
+3. **Per-Environment Builds**: ✅ Each branch builds the image it deploys
 4. **Automated Everything**: Eliminate all manual intervention points
 5. **Reusable Components**: Common deployment steps extracted into reusable actions
 
@@ -110,11 +112,10 @@ environment: ${{ github.ref == 'refs/heads/main' && 'production' || github.ref =
 #### Deployment Flow
 
 ```
-Feature Branch → PR to staging → Build staging image → PR to main → Build production image
-     ↓              ↓                     ↓              ↓                     ↓              ↓              ↓
-  Local dev      Build & test only     Source image    Promote image        Full testing     Promote image    Health checks
-  Unit tests     No deployment         Ready for      Integration tests     E2E tests        Manual review    Monitoring
-                                   promotion       + smoke tests                        + verification
+Feature Branch → PR to staging → Merge to staging    → PR to main  → Merge to main
+     ↓                ↓                  ↓                   ↓                ↓
+  Local dev       Checks only      Build staging image   Checks only   Build production image
+  Unit tests      No deployment    Deploy + E2E tests    No deployment Deploy + E2E tests
 ```
 
 ### Overall Pipeline Component Diagram
@@ -1221,14 +1222,9 @@ runs:
 
 ## Success Metrics
 
-**✅ ACHIEVED WITH IMAGE PROMOTION:**
-
-- **Deployment Time**: ✅ Reduced from ~15 minutes to ~3 minutes via image promotion
-- **Image Consistency**: ✅ Guaranteed - same tested image across all environments
-- **Resource Efficiency**: ✅ 70% reduction in redundant builds and compute usage
-
 **REMAINING TARGETS:**
 
+- **Image Promotion** (aspirational, not implemented): Build once and promote across environments; requires moving per-environment `NEXT_PUBLIC_*` values out of build time
 - **Failure Rate**: Reduce deployment failures by 50%
 - **Maintenance Time**: Reduce pipeline maintenance by 70%
 - **Code Complexity**: Reduce from 5000+ lines to <500 lines

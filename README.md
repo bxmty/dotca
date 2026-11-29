@@ -123,7 +123,7 @@ just destroy ENVIRONMENT=staging
 Automated deployment via GitHub Actions:
 
 - **Staging**: Automatic deployment on push to `staging` branch
-- **Production**: Manual deployment after image promotion
+- **Production**: Automatic deployment on push to `main` branch (builds its own image)
 
 ### Manual Infrastructure Deployment
 

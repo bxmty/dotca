@@ -28,7 +28,7 @@ Routes are folders under `src/app`; API routes are `src/app/api/*/route.ts`; sha
 - **Plans and pricing**: `src/lib/plan-catalog.ts` is the one plan catalog and holds display prices only. Charged amounts come from Stripe Prices resolved by lookup key (`src/lib/pricing.ts`, `src/lib/stripe.ts`); change the two together.
 - **Structured data**: pages compose the JSON-LD builders in `src/lib/schema.ts`.
 - **Observability**: web-vitals, Google Analytics and Sentry run in parallel (`src/lib/web-vitals.ts`, `analytics.ts`, `gtag.ts`, `ga4.ts`; Sentry configs at the repo root). `src/app/sentry-example-page` and `api/sentry-example-api` are verification routes.
-- **Deploys**: `.github/workflows/deploy.yml` deploys branch `staging` to staging and `main` to production by promoting one built image. In `docs/ci-cd-architecture.md`, the "Implementation Roadmap" and "Remaining Targets" sections describe work still to do.
+- **Deploys**: `.github/workflows/deploy.yml` deploys branch `staging` to staging and `main` to production. Each branch builds and deploys its own image; nothing is promoted between environments. `NEXT_PUBLIC_*` values are baked in as Docker build args at build time, so an image is only valid for the environment it was built for. In `docs/ci-cd-architecture.md`, the "Implementation Roadmap" and "Remaining Targets" sections describe work still to do.
 - **Secrets, SSH, deploy workflows**: read `docs/component-interaction-diagram.md`, `docs/ssh-key-management.md` and `docs/secrets-rotation-guide.md` before changing them.
 
 ## Conventions
