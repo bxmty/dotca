@@ -250,7 +250,7 @@ jobs:
           - [ ] Environment Detection ✅
           - [ ] Quality Checks & Build ${{ steps.detect.outputs.should_build == 'true' && '⏳' || '⏭️' }}
           - [ ] Deployment ${{ steps.detect.outputs.should_deploy == 'true' && '⏳' || '⏭️' }}
-          - [ ] Integration Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
+          - [ ] Post-deploy E2E Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
           - [ ] Notifications ⏳
 
           ---
@@ -681,7 +681,7 @@ jobs:
 
           cat << EOF >> \$GITHUB_STEP_SUMMARY
 
-          ### 🧪 Integration Testing Status
+          ### 🧪 Post-deploy E2E Status
           | Test Type | Status |
           |-----------|--------|
           | E2E Tests | \$E2E_STATUS |
