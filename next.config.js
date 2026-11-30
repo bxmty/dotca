@@ -79,6 +79,7 @@ export default withSentryConfig(nextConfig, {
   project: "javascript-nextjs",
   silent: !process.env.CI,
   widenClientFileUpload: true,
+  // Keep this path equal to SENTRY_TUNNEL_PATH in src/lib/sentry-tunnel.ts.
   tunnelRoute: "/monitoring",
   webpack: {
     automaticVercelMonitors: true,
