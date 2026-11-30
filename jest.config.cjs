@@ -50,13 +50,14 @@ const customJestConfig = {
   // without a test is the most likely way to trip this gate. Cover the new
   // module rather than shaving the floor.
   //
-  // Last measured 2026-11-12 (#565): 94.27% branches, 93.54% functions,
-  // 95.97% lines, 94.68% statements.
+  // Last measured 2026-11-30 (#774): 94.56% branches, 93.79% functions,
+  // 96.15% lines, 94.93% statements. Deleting the unused analytics facade
+  // lifted lines past 96; the other three still floor to the same integers.
   coverageThreshold: {
     global: {
       branches: 94,
       functions: 93,
-      lines: 95,
+      lines: 96,
       statements: 94,
     },
   },
