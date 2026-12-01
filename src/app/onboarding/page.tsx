@@ -172,20 +172,20 @@ export default function OnboardingPage() {
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok) {
-        throw new Error(
-          responseData?.error ||
-            `Failed to submit form (Status: ${response.status})`,
+        // Server copy is shown as sent: it carries its own punctuation.
+        setSubmitError(
+          typeof responseData?.error === "string"
+            ? responseData.error
+            : `Failed to submit form (Status: ${response.status}). Please try again.`,
         );
+        setIsSubmitting(false);
+        return;
       }
 
       setIsComplete(true);
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitError(
-        error instanceof Error
-          ? `${error.message}. Please try again.`
-          : "Failed to submit form. Please try again.",
-      );
+      setSubmitError("Failed to submit form. Please try again.");
       setIsSubmitting(false);
     }
   };

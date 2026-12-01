@@ -7,6 +7,7 @@ import { sendWebmasterNotification } from "@/lib/notify";
 import { resetRateLimits } from "@/lib/rate-limit";
 import { sendConversionEvent } from "@/lib/ga4";
 import { checkInstallToken } from "@/lib/install-link";
+import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 
 // Mock next/server
 jest.mock("next/server", () => ({
@@ -344,7 +345,7 @@ describe("Onboarding API Route", () => {
     await POST(buildRequest(validOnboardingData));
 
     expect(NextResponse.json).toHaveBeenCalledWith(
-      { success: false, message: "Failed to process onboarding data" },
+      { success: false, error: "Failed to process onboarding data" },
       { status: 500 },
     );
     consoleError.mockRestore();
@@ -358,6 +359,39 @@ describe("Onboarding API Route", () => {
     expect(NextResponse.json).toHaveBeenCalledWith(
       { success: false, error: "Please enter a valid email address" },
       { status: 400 },
+    );
+  });
+
+  it.each([1234567890, { digits: "1234567890" }, true])(
+    "returns 400, not 500, for a non-string phone (%p)",
+    async (contactPhone) => {
+      await POST(buildRequest({ ...validOnboardingData, contactPhone }));
+
+      expect(NextResponse.json).toHaveBeenCalledWith(
+        { success: false, error: 'Field "contactPhone" must be a string' },
+        { status: 400 },
+      );
+      expect(mockCreateLead).not.toHaveBeenCalled();
+    },
+  );
+
+  it("passes the trimmed email to every sink", async () => {
+    await POST(
+      buildRequest({
+        ...validOnboardingData,
+        contactEmail: "  test@example.com ",
+        wantsBrief: true,
+      }),
+    );
+
+    expect(mockCreateLead.mock.calls[0][0]).toMatchObject({
+      email: "test@example.com",
+      fields: expect.objectContaining({ Email: "test@example.com" }),
+    });
+    expect(mockNotify.mock.calls[0][0].fields.Email).toBe("test@example.com");
+    expect(mockSendResendEmail.mock.calls[0][0].to).toBe("test@example.com");
+    expect(mockCreateResendContact.mock.calls[0][0].email).toBe(
+      "test@example.com",
     );
   });
 
@@ -437,16 +471,15 @@ describe("Onboarding API Route", () => {
       });
       mockNotify.mockResolvedValueOnce(false);
 
-      await POST(buildRequest(validOnboardingData));
+      await POST(buildRequest({ ...validOnboardingData, wantsBrief: true }));
 
       expect(NextResponse.json).toHaveBeenCalledWith(
-        {
-          success: false,
-          error:
-            "Service temporarily unavailable. Please contact us directly at hi@boximity.ca or (289) 539-0098.",
-        },
+        { success: false, error: SERVICE_UNAVAILABLE_MESSAGE },
         { status: 503 },
       );
+      // The visitor was told the submission failed, so no brief subscription
+      expect(mockCreateResendContact).not.toHaveBeenCalled();
+      expect(mockSendResendEvent).not.toHaveBeenCalled();
       expect(Sentry.captureMessage).toHaveBeenCalledWith(
         "Onboarding delivery failure: Syncro unreachable (missing_config), webmaster email failed",
         "error",

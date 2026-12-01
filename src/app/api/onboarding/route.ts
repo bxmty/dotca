@@ -101,6 +101,16 @@ export async function POST(request: Request) {
       );
     }
 
+    // Normalised once here; everything below uses the trimmed address.
+    const email = data.contactEmail.trim();
+
+    if (typeof data.contactPhone !== "string") {
+      return NextResponse.json(
+        { success: false, error: 'Field "contactPhone" must be a string' },
+        { status: 400 },
+      );
+    }
+
     // Basic phone validation
     const phoneDigits = data.contactPhone.replace(/\D/g, "");
     if (phoneDigits.length < 10) {
@@ -123,7 +133,7 @@ export async function POST(request: Request) {
     // webmaster email so the two sinks always carry the same lead
     const leadFields = {
       "Contact name": data.contactName,
-      Email: data.contactEmail,
+      Email: email,
       Phone: data.contactPhone,
       Company: data.companyName,
       Industry: data.industry,
@@ -146,7 +156,7 @@ export async function POST(request: Request) {
       lead: {
         formType: "Onboarding",
         name: data.contactName,
-        email: data.contactEmail,
+        email,
         phone,
         company: data.companyName,
         fields: leadFields,
@@ -169,50 +179,49 @@ export async function POST(request: Request) {
 
     const contactName = splitFullName(String(data.contactName));
 
+    // A 503 sends neither the confirmation nor the brief opt-in: the lead
+    // may not exist, and the visitor has been told the submission failed.
+    if (!isDelivered) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: SERVICE_UNAVAILABLE_MESSAGE,
+        },
+        { status: 503 },
+      );
+    }
+
     // The day-0 confirmation (with the /install link) goes to every signup
     // whose lead landed, opted in or not, and sits outside the delivery
     // matrix: a failed send is a Sentry warning inside sendConfirmationEmail,
-    // never a failed submission. A 503 sends none, since the lead may not
-    // exist.
-    if (isDelivered) {
-      await sendConfirmationEmail({
-        formType: "onboarding",
-        email: data.contactEmail,
-        firstName: contactName.firstName,
-        installUrl: tryBuildInstallUrl(data.contactEmail),
-      });
-    }
+    // never a failed submission.
+    await sendConfirmationEmail({
+      formType: "onboarding",
+      email,
+      firstName: contactName.firstName,
+      installUrl: tryBuildInstallUrl(email),
+    });
 
     // The brief opt-in sits outside the delivery matrix: only an explicit
     // true subscribes (never inferred), and a failed write is a Sentry
     // warning inside subscribeToMonthlyBrief, never a failed submission.
     if (data.wantsBrief === true) {
       await subscribeToMonthlyBrief({
-        email: data.contactEmail,
+        email,
         ...contactName,
         source: "onboarding",
       });
     }
 
-    if (isDelivered) {
-      return NextResponse.json({
-        success: true,
-        message: "Onboarding data received successfully",
-      });
-    }
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: SERVICE_UNAVAILABLE_MESSAGE,
-      },
-      { status: 503 },
-    );
+    return NextResponse.json({
+      success: true,
+      message: "Onboarding data received successfully",
+    });
   } catch (error) {
     // Error processing data
     console.error("Onboarding form submission error:", error);
     return NextResponse.json(
-      { success: false, message: "Failed to process onboarding data" },
+      { success: false, error: "Failed to process onboarding data" },
       { status: 500 },
     );
   }
