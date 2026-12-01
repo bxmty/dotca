@@ -6,8 +6,11 @@ import {
 
 // Mock the dependencies
 jest.mock("@/lib/gtag", () => ({
-  GA_MEASUREMENT_ID: "GA-TEST-ID",
   event: jest.fn(),
+}));
+
+jest.mock("@/lib/ga4Cookies", () => ({
+  resolveGa4MeasurementId: jest.fn(() => "GA-TEST-ID"),
 }));
 
 jest.mock("web-vitals", () => ({
@@ -19,6 +22,7 @@ jest.mock("web-vitals", () => ({
 }));
 
 import { event as gaEvent } from "@/lib/gtag";
+import { resolveGa4MeasurementId } from "@/lib/ga4Cookies";
 import { onCLS, onFCP, onINP, onLCP, onTTFB } from "web-vitals";
 
 const mockGaEvent = gaEvent as jest.MockedFunction<typeof gaEvent>;
@@ -232,38 +236,17 @@ describe("web-vitals.ts web performance tracking", () => {
       consoleErrorSpy.mockRestore();
     });
 
-    it("does not send GA events when GA_MEASUREMENT_ID is not available", async () => {
-      // Temporarily modify the gtag mock to not have GA_MEASUREMENT_ID
-      const originalGA = jest.requireActual("@/lib/gtag");
-      jest.doMock("@/lib/gtag", () => ({
-        ...originalGA,
-        GA_MEASUREMENT_ID: undefined,
-        event: mockGaEvent,
-      }));
+    it("does not send GA events when no measurement ID resolves", async () => {
+      (resolveGa4MeasurementId as jest.Mock).mockReturnValueOnce(undefined);
 
-      // Force re-import of the web-vitals module to use the new mock
-      jest.resetModules();
-      const { initWebVitals: newInitWebVitals } = require("@/lib/web-vitals");
-
-      // Set up the mock to capture the callback after resetModules
-      let capturedCallback: (metric: WebVitalsMetric) => void;
-      const { onFCP: newOnFCP } = require("web-vitals");
-      newOnFCP.mockImplementation((callback) => {
-        capturedCallback = callback;
-      });
-
-      newInitWebVitals();
-
-      const metric: WebVitalsMetric = {
+      await reportWebVitals({
         name: "FCP",
         value: 1200,
         id: "fcp-id",
         delta: 1200,
         rating: "good",
         navigationType: "navigate",
-      };
-
-      await capturedCallback(metric);
+      } as WebVitalsMetric);
 
       expect(mockGaEvent).not.toHaveBeenCalled();
       expect(mockFetch).toHaveBeenCalled(); // API call should still happen

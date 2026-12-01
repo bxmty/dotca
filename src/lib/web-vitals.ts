@@ -11,6 +11,7 @@ import {
   onTTFB,
 } from "web-vitals";
 import * as gtag from "./gtag";
+import { resolveGa4MeasurementId } from "./ga4Cookies";
 
 /**
  * Interface for web vitals metric reporting
@@ -32,8 +33,10 @@ export const reportWebVitals = async (metric: WebVitalsMetric) => {
 
   // Example of sending to a custom analytics endpoint
   try {
+    const gaMeasurementId = resolveGa4MeasurementId();
+
     // Send to Google Analytics if available and ready
-    if (gtag.GA_MEASUREMENT_ID && typeof window !== "undefined") {
+    if (gaMeasurementId && typeof window !== "undefined") {
       gtag.event({
         action: "web_vitals",
         category: "Web Vitals",
@@ -49,10 +52,7 @@ export const reportWebVitals = async (metric: WebVitalsMetric) => {
           rating: metric.rating,
         },
       });
-    } else if (
-      gtag.GA_MEASUREMENT_ID &&
-      process.env.NODE_ENV !== "production"
-    ) {
+    } else if (gaMeasurementId && process.env.NODE_ENV !== "production") {
       console.log(
         "GA not ready for web vitals tracking, skipping:",
         metric.name,

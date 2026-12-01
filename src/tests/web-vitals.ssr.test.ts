@@ -4,8 +4,11 @@
 import { initWebVitals, type WebVitalsMetric } from "@/lib/web-vitals";
 
 jest.mock("@/lib/gtag", () => ({
-  GA_MEASUREMENT_ID: "GA-TEST-ID",
   event: jest.fn(),
+}));
+
+jest.mock("@/lib/ga4Cookies", () => ({
+  resolveGa4MeasurementId: jest.fn(() => "GA-TEST-ID"),
 }));
 
 jest.mock("web-vitals", () => ({

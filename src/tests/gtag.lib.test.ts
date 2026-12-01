@@ -1,3 +1,5 @@
+import { event, initGA, pageview, resetGAConfigured } from "@/lib/gtag";
+
 // Mock window and document for browser environment testing
 const mockGtag = jest.fn();
 const mockDataLayer: Array<IArguments | unknown[]> = [];
@@ -30,6 +32,13 @@ describe("gtag.ts Google Analytics utilities", () => {
   const originalConsoleWarn = console.warn;
 
   beforeEach(() => {
+    process.env = { ...originalEnv };
+    delete process.env.NEXT_PUBLIC_ENVIRONMENT;
+    delete process.env.NEXT_PUBLIC_PRODUCTION_GA_ID;
+    delete process.env.NEXT_PUBLIC_STAGING_GA_ID;
+    delete process.env.NEXT_PUBLIC_DEV_GA_ID;
+    resetGAConfigured();
+
     // Reset all mocks before each test
     jest.clearAllMocks();
     mockGtag.mockReset(); // Reset implementation and call history
@@ -53,99 +62,79 @@ describe("gtag.ts Google Analytics utilities", () => {
     console.warn = originalConsoleWarn;
   });
 
-  describe("GA_MEASUREMENT_ID", () => {
-    it("returns production GA ID when environment is production", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
-      process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
+  describe("configuration read at call time", () => {
+    it("has no side effects on import", async () => {
+      await jest.isolateModulesAsync(async () => {
+        await import("@/lib/gtag");
+      });
 
-      jest.resetModules();
-      const { GA_MEASUREMENT_ID: newGAId } = require("@/lib/gtag");
-
-      expect(newGAId).toBe("GA-PRODUCTION-ID");
+      expect(console.log).not.toHaveBeenCalled();
+      expect(console.error).not.toHaveBeenCalled();
+      expect(console.warn).not.toHaveBeenCalled();
     });
 
-    it("returns staging GA ID when environment is staging", () => {
+    it("uses the environment and ID current at each call", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "staging";
       process.env.NEXT_PUBLIC_STAGING_GA_ID = "GA-STAGING-ID";
+      process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
 
-      jest.resetModules();
-      const { GA_MEASUREMENT_ID: newGAId } = require("@/lib/gtag");
+      initGA();
+      event({ action: "first", category: "c", label: "l" });
 
-      expect(newGAId).toBe("GA-STAGING-ID");
-    });
+      process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
+      resetGAConfigured();
 
-    it("returns dev GA ID for development environment", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
-      process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
+      initGA();
+      event({ action: "second", category: "c", label: "l" });
 
-      jest.resetModules();
-      const { GA_MEASUREMENT_ID: newGAId } = require("@/lib/gtag");
-
-      expect(newGAId).toBe("GA-DEV-ID");
-    });
-
-    it("returns dev GA ID when no matching environment (fallback)", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "unknown";
-      process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
-
-      jest.resetModules();
-      const { GA_MEASUREMENT_ID: newGAId } = require("@/lib/gtag");
-
-      expect(newGAId).toBe("GA-DEV-ID");
-    });
-
-    it("returns undefined when no environment variables are set", () => {
-      delete process.env.NEXT_PUBLIC_ENVIRONMENT;
-      delete process.env.NEXT_PUBLIC_PRODUCTION_GA_ID;
-      delete process.env.NEXT_PUBLIC_STAGING_GA_ID;
-      delete process.env.NEXT_PUBLIC_DEV_GA_ID;
-
-      jest.resetModules();
-      const { GA_MEASUREMENT_ID: newGAId } = require("@/lib/gtag");
-
-      expect(newGAId).toBeUndefined();
+      expect(mockGtag).toHaveBeenCalledWith("config", "GA-STAGING-ID", {
+        send_page_view: false,
+      });
+      expect(mockGtag).toHaveBeenCalledWith("config", "GA-PRODUCTION-ID", {
+        send_page_view: false,
+        transport_type: "beacon",
+      });
+      expect(mockGtag).toHaveBeenCalledWith(
+        "event",
+        "first",
+        expect.objectContaining({ environment: "staging" }),
+      );
+      expect(mockGtag).toHaveBeenCalledWith(
+        "event",
+        "second",
+        expect.objectContaining({ environment: "production" }),
+      );
     });
   });
 
   describe("initGA", () => {
     describe("without a measurement ID", () => {
-      function loadWithoutMeasurementId() {
-        process.env = { ...originalEnv, NEXT_PUBLIC_ENVIRONMENT: "production" };
-        delete process.env.NEXT_PUBLIC_PRODUCTION_GA_ID;
-        jest.resetModules();
-        return require("@/lib/gtag");
-      }
+      beforeEach(() => {
+        process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
+      });
 
       it("sets up nothing on init", () => {
         window.gtag = undefined;
-        const { initGA: newInitGA } = loadWithoutMeasurementId();
-
-        newInitGA();
+        initGA();
 
         expect(window.gtag).toBeUndefined();
         expect(window.dataLayer).toHaveLength(0);
       });
 
       it("sends no config when gtag is already loaded", () => {
-        const { initGA: newInitGA } = loadWithoutMeasurementId();
-
-        newInitGA();
+        initGA();
 
         expect(mockGtag).not.toHaveBeenCalled();
       });
 
       it("tracks no page view", () => {
-        const { pageview: newPageview } = loadWithoutMeasurementId();
-
-        newPageview("/pricing");
+        pageview("/pricing");
 
         expect(mockGtag).not.toHaveBeenCalled();
       });
 
       it("tracks no event", () => {
-        const { event: newEvent } = loadWithoutMeasurementId();
-
-        newEvent({ action: "click", category: "interaction", label: "cta" });
+        event({ action: "click", category: "interaction", label: "cta" });
 
         expect(mockGtag).not.toHaveBeenCalled();
       });
@@ -154,12 +143,10 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("sends the config only once however often it is initialised", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
 
-      newInitGA();
-      newInitGA();
-      newInitGA();
+      initGA();
+      initGA();
+      initGA();
 
       expect(
         mockGtag.mock.calls.filter(([command]) => command === "config"),
@@ -175,10 +162,8 @@ describe("gtag.ts Google Analytics utilities", () => {
       window.gtag = undefined;
       const queuedCommand = ["consent", "default"];
       window.dataLayer = [queuedCommand];
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
 
-      newInitGA();
+      initGA();
 
       expect(window.dataLayer[0]).toBe(queuedCommand);
       expect(window.dataLayer).toHaveLength(3);
@@ -189,10 +174,8 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
       window.gtag = undefined;
       (window as unknown as { dataLayer: undefined }).dataLayer = undefined;
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
 
-      newInitGA();
+      initGA();
 
       expect(window.dataLayer).toHaveLength(2);
     });
@@ -204,10 +187,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       // Pre-set gtag function
       window.gtag = mockGtag;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       expect(console.log).toHaveBeenCalledWith(
         "GA script already loaded, configuring directly...",
@@ -223,10 +203,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       // defined non-configurable in this test file)
       window.gtag = undefined;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       // Should define gtag function
       expect(typeof window.gtag).toBe("function");
@@ -251,10 +228,7 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       window.gtag = mockGtag;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       expect(mockGtag).toHaveBeenCalledWith("config", "GA-PRODUCTION-ID", {
         send_page_view: false,
@@ -268,10 +242,7 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       window.gtag = mockGtag;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       expect(mockGtag).toHaveBeenCalledWith("config", "GA-STAGING-ID", {
         send_page_view: false,
@@ -284,10 +255,7 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       window.gtag = mockGtag;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       expect(mockGtag).toHaveBeenCalledWith("config", "GA-DEV-ID", {
         debug_mode: true,
@@ -308,10 +276,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       const originalGtag = window.gtag;
       window.gtag = undefined;
 
-      jest.resetModules();
-      const { pageview: newPageview } = require("@/lib/gtag");
-
-      newPageview("/test-page");
+      pageview("/test-page");
 
       // Should not call gtag when it's not available
       expect(mockGtag).not.toHaveBeenCalled();
@@ -325,10 +290,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
 
     it("tracks pageview successfully", () => {
-      jest.resetModules();
-      const { pageview: newPageview } = require("@/lib/gtag");
-
-      newPageview("/test-page");
+      pageview("/test-page");
 
       expect(mockGtag).toHaveBeenCalledWith("event", "page_view", {
         page_path: "/test-page",
@@ -343,10 +305,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
-      jest.resetModules();
-      const { pageview: newPageview } = require("@/lib/gtag");
-
-      newPageview("/test-page");
+      pageview("/test-page");
 
       expect(console.log).toHaveBeenCalledWith(
         "[DEV] Tracking pageview: /test-page",
@@ -359,10 +318,7 @@ describe("gtag.ts Google Analytics utilities", () => {
         throw new Error("GA error");
       });
 
-      jest.resetModules();
-      const { pageview: newPageview } = require("@/lib/gtag");
-
-      newPageview("/test-page");
+      pageview("/test-page");
 
       expect(console.error).toHaveBeenCalledWith(
         "Error tracking pageview:",
@@ -383,10 +339,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       const originalGtag = window.gtag;
       window.gtag = undefined;
 
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -403,10 +356,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
 
     it("tracks event successfully in production", () => {
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -425,10 +375,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "staging";
       process.env.NEXT_PUBLIC_STAGING_GA_ID = "GA-STAGING-ID";
 
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -446,10 +393,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -467,10 +411,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -486,10 +427,7 @@ describe("gtag.ts Google Analytics utilities", () => {
         throw new Error("GA error");
       });
 
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -502,10 +440,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
 
     it("merges extra params into the event payload", () => {
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "web_vitals",
         category: "Web Vitals",
         label: "lcp-id",
@@ -525,10 +460,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
 
     it("does not let extra params override the core fields", () => {
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -545,10 +477,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
 
     it("handles missing optional parameters", () => {
-      jest.resetModules();
-      const { event: newEvent } = require("@/lib/gtag");
-
-      newEvent({
+      event({
         action: "test_action",
         category: "test_category",
         label: "test_label",
@@ -564,65 +493,6 @@ describe("gtag.ts Google Analytics utilities", () => {
     });
   });
 
-  describe("environment detection and logging", () => {
-    it("correctly identifies production environment", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
-
-      jest.resetModules();
-      require("@/lib/gtag");
-
-      expect(console.log).toHaveBeenCalledWith("GA Environment: production");
-    });
-
-    it("correctly identifies staging environment", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "staging";
-
-      jest.resetModules();
-      require("@/lib/gtag");
-
-      expect(console.log).toHaveBeenCalledWith("GA Environment: staging");
-    });
-
-    it("correctly identifies development environment", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
-
-      jest.resetModules();
-      require("@/lib/gtag");
-
-      expect(console.log).toHaveBeenCalledWith("GA Environment: development");
-    });
-
-    it("masks GA IDs in logging", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
-      process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA1.2.123456789";
-      process.env.NEXT_PUBLIC_STAGING_GA_ID = "GA1.2.987654321";
-
-      jest.resetModules();
-      require("@/lib/gtag");
-
-      expect(console.log).toHaveBeenCalledWith(
-        "GA Measurement ID: SET (masked)",
-      );
-      expect(console.log).toHaveBeenCalledWith(
-        "NEXT_PUBLIC_STAGING_GA_ID: GA1.****4321",
-      );
-    });
-
-    it("shows masked GA IDs appropriately", () => {
-      process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
-      process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA1.2.123456789";
-      process.env.NEXT_PUBLIC_STAGING_GA_ID = "GA1.2.987654321";
-
-      jest.resetModules();
-      require("@/lib/gtag");
-
-      // Should mask GA IDs in production
-      expect(console.log).toHaveBeenCalledWith(
-        "GA Measurement ID: SET (masked)",
-      );
-    });
-  });
-
   describe("window.gtag function", () => {
     it("pushes arguments objects to dataLayer", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
@@ -631,10 +501,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       // Remove gtag initially
       window.gtag = undefined;
 
-      jest.resetModules();
-      const { initGA: newInitGA } = require("@/lib/gtag");
-
-      newInitGA();
+      initGA();
 
       // Call the gtag function (js + config entries are already queued)
       window.gtag("test_command", "test_target", { key: "value" });
