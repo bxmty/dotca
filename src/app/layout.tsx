@@ -10,7 +10,7 @@ import WebVitalsReporter from "./components/WebVitalsReporter";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import JsonLd from "./components/JsonLd";
 import BreadcrumbSchema from "./components/BreadcrumbSchema";
-import { GA_MEASUREMENT_ID } from "../lib/gtag";
+import { resolveGa4MeasurementId } from "../lib/ga4Cookies";
 import { getLocalBusinessSchema } from "../lib/schema";
 import { fontVariableClassNames } from "../lib/fonts";
 
@@ -89,6 +89,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaMeasurementId = resolveGa4MeasurementId();
+
   return (
     <html lang="en" className={fontVariableClassNames}>
       <head>
@@ -105,7 +107,7 @@ export default function RootLayout({
         {/* Google Analytics inline initialization script - must run immediately.
             send_page_view is disabled here: the GoogleAnalytics component sends
             exactly one page_view per navigation (including the first load). */}
-        {GA_MEASUREMENT_ID && (
+        {gaMeasurementId && (
           <Script
             id="gtag-init"
             strategy="beforeInteractive"
@@ -114,17 +116,17 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });
+                gtag('config', '${gaMeasurementId}', { send_page_view: false });
               `,
             }}
           />
         )}
 
         {/* Google Analytics script - only load the script, additional config happens in GoogleAnalytics component */}
-        {GA_MEASUREMENT_ID && (
+        {gaMeasurementId && (
           <Script
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
           />
         )}
         <Suspense fallback={null}>

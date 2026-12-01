@@ -15,11 +15,10 @@ jest.mock("@/lib/gtag", () => ({
   initGA: jest.fn(),
   event: jest.fn(),
   pageview: jest.fn(),
-  // A getter so each test can choose whether a measurement ID is configured;
-  // the real module reads it from the environment at import time.
-  get GA_MEASUREMENT_ID() {
-    return mockMeasurementId;
-  },
+}));
+
+jest.mock("@/lib/ga4Cookies", () => ({
+  resolveGa4MeasurementId: () => mockMeasurementId,
 }));
 
 // Rendered as a div, not a script: React warns that client-rendered script
