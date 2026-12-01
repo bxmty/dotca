@@ -6,6 +6,7 @@ import { createLead } from "@/lib/syncro";
 import { sendWebmasterNotification } from "@/lib/notify";
 import { resetRateLimits } from "@/lib/rate-limit";
 import { sendConversionEvent } from "@/lib/ga4";
+import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 
 // Mock next/server
 jest.mock("next/server", () => ({
@@ -260,6 +261,26 @@ describe("Contact API Route", () => {
     },
   );
 
+  it("passes the trimmed email to every sink", async () => {
+    await POST(
+      buildRequest({
+        ...validBody,
+        email: "  test@example.com ",
+        wantsBrief: true,
+      }),
+    );
+
+    expect(mockCreateLead.mock.calls[0][0]).toMatchObject({
+      email: "test@example.com",
+      fields: expect.objectContaining({ Email: "test@example.com" }),
+    });
+    expect(mockNotify.mock.calls[0][0].fields.Email).toBe("test@example.com");
+    expect(mockSendResendEmail.mock.calls[0][0].to).toBe("test@example.com");
+    expect(mockCreateResendContact.mock.calls[0][0].email).toBe(
+      "test@example.com",
+    );
+  });
+
   it("returns 400 if phone is not a string", async () => {
     await POST(
       buildRequest({
@@ -433,15 +454,15 @@ describe("Contact API Route", () => {
       });
       mockNotify.mockResolvedValueOnce(false);
 
-      await POST(buildRequest(validBody));
+      await POST(buildRequest({ ...validBody, wantsBrief: true }));
 
       expect(NextResponse.json).toHaveBeenCalledWith(
-        {
-          error:
-            "Service temporarily unavailable. Please contact us directly at hi@boximity.ca or (289) 539-0098.",
-        },
+        { error: SERVICE_UNAVAILABLE_MESSAGE },
         { status: 503 },
       );
+      // The visitor was told the submission failed, so no brief subscription
+      expect(mockCreateResendContact).not.toHaveBeenCalled();
+      expect(mockSendResendEvent).not.toHaveBeenCalled();
       expect(Sentry.captureMessage).toHaveBeenCalledWith(
         "Contact form delivery failure: Syncro rejected (HTTP 422), webmaster email failed",
         "error",

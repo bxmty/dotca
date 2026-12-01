@@ -1,4 +1,5 @@
 // tests/onboarding-page.test.tsx
+import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 import {
   render,
   screen,
@@ -276,42 +277,98 @@ describe("OnboardingPage Component", () => {
     ).toBeDisabled();
   });
 
-  it("handles submission error", async () => {
-    // Mock console.error to avoid polluting test output
-    const originalConsoleError = console.error;
-    console.error = jest.fn();
+  it.each([
+    [400, "Please enter a valid email address"],
+    [500, "Failed to process onboarding data"],
+    [503, SERVICE_UNAVAILABLE_MESSAGE],
+  ])(
+    "shows the server's %i error text as sent and keeps step 3 open",
+    async (status, error) => {
+      (global.fetch as jest.Mock).mockImplementationOnce(() =>
+        Promise.resolve({
+          ok: false,
+          status,
+          json: () => Promise.resolve({ success: false, error }),
+        }),
+      );
 
-    // Mock fetch to return an error
+      render(<OnboardingPage />);
+      goToItEnvironmentStep();
+      fireEvent.click(
+        screen.getByRole("button", { name: /Complete Onboarding/i }),
+      );
+
+      // Exact match: no ". Please try again." appended to server copy
+      expect(await screen.findByText(error)).toBeInTheDocument();
+      expect(screen.getByText("IT Environment")).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: /Complete Onboarding/i }),
+      ).not.toBeDisabled();
+    },
+  );
+
+  it("falls back to its own copy when the error response has no body", async () => {
     (global.fetch as jest.Mock).mockImplementationOnce(() =>
       Promise.resolve({
         ok: false,
-        status: 400,
-        json: () => Promise.resolve({ error: "Failed to submit" }),
+        status: 502,
+        json: () => Promise.reject(new Error("not json")),
       }),
     );
 
     render(<OnboardingPage />);
-
     goToItEnvironmentStep();
-
-    // Submit the form
     fireEvent.click(
       screen.getByRole("button", { name: /Complete Onboarding/i }),
     );
 
-    // The API error is shown to the user and the form stays on step 3
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Failed to submit\. Please try again\./i),
-      ).toBeInTheDocument();
-    });
-    expect(screen.getByText("IT Environment")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Complete Onboarding/i }),
-    ).not.toBeDisabled();
+      await screen.findByText(
+        "Failed to submit form (Status: 502). Please try again.",
+      ),
+    ).toBeInTheDocument();
+  });
 
-    // Restore console.error
-    console.error = originalConsoleError;
+  it("falls back to its own copy when the server's error text is empty", async () => {
+    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+      Promise.resolve({
+        ok: false,
+        status: 500,
+        json: () => Promise.resolve({ error: "" }),
+      }),
+    );
+
+    render(<OnboardingPage />);
+    goToItEnvironmentStep();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Complete Onboarding/i }),
+    );
+
+    expect(
+      await screen.findByText(
+        "Failed to submit form (Status: 500). Please try again.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("shows a retry message when the request itself fails", async () => {
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+      Promise.reject(new Error("offline")),
+    );
+
+    render(<OnboardingPage />);
+    goToItEnvironmentStep();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Complete Onboarding/i }),
+    );
+
+    expect(
+      await screen.findByText("Failed to submit form. Please try again."),
+    ).toBeInTheDocument();
+    consoleError.mockRestore();
   });
 
   it("shows the current step on the progress bar", () => {
