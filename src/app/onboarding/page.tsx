@@ -174,9 +174,8 @@ export default function OnboardingPage() {
       if (!response.ok) {
         // Server copy is shown as sent: it carries its own punctuation.
         setSubmitError(
-          typeof responseData?.error === "string"
-            ? responseData.error
-            : `Failed to submit form (Status: ${response.status}). Please try again.`,
+          (typeof responseData?.error === "string" && responseData.error) ||
+            `Failed to submit form (Status: ${response.status}). Please try again.`,
         );
         setIsSubmitting(false);
         return;

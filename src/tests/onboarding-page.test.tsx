@@ -1,4 +1,5 @@
 // tests/onboarding-page.test.tsx
+import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 import {
   render,
   screen,
@@ -279,10 +280,7 @@ describe("OnboardingPage Component", () => {
   it.each([
     [400, "Please enter a valid email address"],
     [500, "Failed to process onboarding data"],
-    [
-      503,
-      "Service temporarily unavailable. Please contact us directly at hi@boximity.ca or (289) 539-0098.",
-    ],
+    [503, SERVICE_UNAVAILABLE_MESSAGE],
   ])(
     "shows the server's %i error text as sent and keeps step 3 open",
     async (status, error) => {
@@ -327,6 +325,28 @@ describe("OnboardingPage Component", () => {
     expect(
       await screen.findByText(
         "Failed to submit form (Status: 502). Please try again.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("falls back to its own copy when the server's error text is empty", async () => {
+    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+      Promise.resolve({
+        ok: false,
+        status: 500,
+        json: () => Promise.resolve({ error: "" }),
+      }),
+    );
+
+    render(<OnboardingPage />);
+    goToItEnvironmentStep();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Complete Onboarding/i }),
+    );
+
+    expect(
+      await screen.findByText(
+        "Failed to submit form (Status: 500). Please try again.",
       ),
     ).toBeInTheDocument();
   });
