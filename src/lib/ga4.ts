@@ -4,8 +4,8 @@ import { resolveGa4Environment, resolveGa4MeasurementId } from "./ga4Cookies";
 /**
  * Server-side GA4 Measurement Protocol sender.
  *
- * Deliberately does not import gtag.ts: that module logs at module scope,
- * which would fire on every server request if pulled in here.
+ * Shares environment → measurement-ID resolution with the browser gtag
+ * module through ga4Cookies.ts; gtag.ts itself is browser-only.
  */
 
 const MP_ENDPOINT = "https://www.google-analytics.com/mp/collect";
