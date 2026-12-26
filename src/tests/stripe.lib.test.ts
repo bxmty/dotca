@@ -149,7 +149,7 @@ describe("stripe.ts utility", () => {
       const result = await getServerStripe();
 
       expect(mockStripeConstructor).toHaveBeenCalledWith("sk_test_456", {
-        apiVersion: "2026-10-28.endive",
+        apiVersion: "2026-12-16.endive",
       });
       expect(result).toBe(mockStripeInstance);
     });
