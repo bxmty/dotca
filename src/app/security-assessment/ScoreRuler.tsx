@@ -12,7 +12,7 @@ type SegmentThresholds = QuizConfig["thresholds"][QuizSegment];
 
 // The results score (#688, direction B): a ruler with one tick per point,
 // lit up to the score, over the four tier bands with the hit band in the
-// pale-purple highlight. The figure counts up and the ticks light in order,
+// periwinkle highlight. The figure counts up and the ticks light in order,
 // once, over 1.1 s; under reduced motion both show their end state. Exposed
 // to assistive tech as one meter, so the counting figure is never read out.
 

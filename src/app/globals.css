@@ -23,7 +23,7 @@
   --band-ink: #f8f9fb;
   --band-fig: #8ea7c1;
   --band-rule: #2a3f6b;
-  --hl: #e9dde9; /* the same in both schemes */
+  --hl: #e1dff2; /* the same in both schemes */
   --danger: #d7263d;
   color-scheme: light;
 }
@@ -45,7 +45,7 @@
   }
 }
 
-/* The highlight is a light-token island: pale purple in both schemes. */
+/* The highlight is a light-token island: periwinkle in both schemes. */
 .hl {
   --ink: #191a1c;
   --muted: #555c67;
@@ -238,7 +238,7 @@
     @apply grid gap-4.5;
   }
 
-  /* Callout: the pale-purple .hl island, with no icon, button or edge. A
+  /* Callout: the periwinkle .hl island, with no icon, button or edge. A
    * markdown blockquote renders as one (markdownComponents.tsx). */
   .prose :where(.callout) {
     @apply grid gap-1.5 px-5 py-4.5;

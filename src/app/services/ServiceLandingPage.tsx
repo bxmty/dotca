@@ -166,7 +166,7 @@ export default function ServiceLandingPage({
                 {paragraph}
               </p>
             ))}
-            {/* The spec's callout: the pale-purple highlight, no icon */}
+            {/* The spec's callout: the periwinkle highlight, no icon */}
             <div className="hl grid gap-1.5 px-5 py-4.5">
               <h3 className="m-0 text-prose font-semibold">
                 {what.highlight.title}

@@ -211,7 +211,7 @@ describe("BlogPost", () => {
       renderPost();
 
       // bg-hl alone would leave dark-scheme ink and button colours on the
-      // pale purple; .hl switches every token to its light value.
+      // periwinkle; .hl switches every token to its light value.
       const box = within(getRail()).getByRole("region", {
         name: "Free assessment offer",
       });

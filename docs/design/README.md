@@ -2,7 +2,7 @@
 
 This folder is the design reference for the Tailwind cutover. It replaces Bootstrap with the
 Technical Manual system: Chivo + Chivo Mono, a neutral ground, queen blue as the one accent,
-and a pale-purple highlight in both modes. Build tickets reference this folder rather than the
+and a periwinkle highlight in both modes. Build tickets reference this folder rather than the
 original drafts.
 
 | File                                                     | What it is                                                                                                              |

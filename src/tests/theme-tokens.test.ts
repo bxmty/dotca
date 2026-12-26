@@ -129,10 +129,10 @@ describe("Tailwind theme tokens", () => {
     expect(dark).toMatch(/color-scheme:\s*dark/);
   });
 
-  it("keeps the pale-purple highlight the same in both schemes", async () => {
+  it("keeps the periwinkle highlight the same in both schemes", async () => {
     const css = await buildCss([]);
 
-    expect(readRule(css, ":root")).toMatch(/--hl:\s*#E9DDE9/i);
+    expect(readRule(css, ":root")).toMatch(/--hl:\s*#E1DFF2/i);
     expect(readDarkRootRule(css)).not.toContain("--hl");
   });
 

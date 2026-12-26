@@ -6,7 +6,7 @@ import { markdownComponents } from "@/app/components/markdownComponents";
 // it is handed are tested directly.
 
 describe("markdownComponents", () => {
-  it("renders a markdown blockquote as a pale-purple callout", () => {
+  it("renders a markdown blockquote as a periwinkle callout", () => {
     const Blockquote = markdownComponents.blockquote as React.ComponentType<
       React.ComponentProps<"blockquote">
     >;

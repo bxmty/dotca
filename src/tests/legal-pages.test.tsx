@@ -41,7 +41,7 @@ describe.each([
 });
 
 describe("terms of service notice", () => {
-  it("renders the B2B notice as a pale-purple callout", () => {
+  it("renders the B2B notice as a periwinkle callout", () => {
     render(<TermsOfService />);
 
     const notice = screen.getByText(/IMPORTANT NOTICE:/).closest(".callout");

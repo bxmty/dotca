@@ -35,10 +35,10 @@ const FAQ_ITEMS = [
 
 // Pricing sheet from the Component Spec: a ruled table from 900 px, and one
 // stacked block per plan below it, both drawn from the plan catalog. The
-// Recommended plan is a pale-purple .hl island in both modes, topped by a
+// Recommended plan is a periwinkle .hl island in both modes, topped by a
 // 3 px CTA rule; it stops above the button, so each mode keeps one CTA
 // colour. Prices are mono 500 at 28 px (text-h2), never smaller: queen on
-// pale purple passes only as large text.
+// periwinkle passes only as large text.
 
 const PRICE_CLASS_NAME =
   "font-mono text-h2 leading-[1.05] font-medium tabular-nums";
@@ -95,7 +95,7 @@ function PlanAction({
   );
 }
 
-/** The Recommended plan's island head: pale purple under a 3 px CTA rule. */
+/** The Recommended plan's island head: periwinkle under a 3 px CTA rule. */
 function getIslandHeadClassName(plan: Plan): string {
   return plan.isRecommended ? `hl ${RECOMMENDED_RULE_CLASS_NAME}` : "";
 }
