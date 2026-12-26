@@ -6,7 +6,7 @@ terraform {
       version = "2.109.0"
     }
   }
-  required_version = "1.17.2"
+  required_version = "1.17.3"
 
   # Backend configuration is handled by separate backend-*.tf files
   # based on the use_local_state variable
