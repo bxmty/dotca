@@ -156,7 +156,7 @@ describe("Tailwind theme tokens", () => {
     expect(island).toMatch(/color-scheme:\s*light/);
   });
 
-  it("colours the logo cultured and the focus accent band-fig on the oxford band", async () => {
+  it("colours the logo cultured and the focus accent band-fig on the band", async () => {
     const css = await buildCss([]);
 
     const band = readRule(css, ".bg-band");
