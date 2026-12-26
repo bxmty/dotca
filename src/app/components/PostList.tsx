@@ -39,7 +39,7 @@ export default function PostList({ posts, label }: PostListProps) {
                 {post.title}
               </Link>
             </h3>
-            <p className="m-0 max-w-[62ch] text-small text-muted">
+            <p className="m-0 max-w-[56ch] text-small text-muted">
               {post.description}
             </p>
           </div>

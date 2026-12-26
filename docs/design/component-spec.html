@@ -582,7 +582,7 @@ pre.code i{font-style:normal;color:var(--muted)}
       <ul class="rules">
         <li><b>Prices</b><span>Mono 500, 28 px. In the Recommended column the price is queen blue on periwinkle, at 4.14:1. That's allowed only because it's large text (§ periwinkle rule), so the price never goes below 24 px.</span></li>
         <li><b>Island</b><span>The Recommended column is periwinkle in both modes, from the plan name down to Includes. Inside it, the <code>.hl</code> scope switches every token to its light value: ink 13.30:1, muted 5.15:1, queen for the price. The tag is mono 12 px ink, and the 3 px queen rule stays on top. In dark mode the island is a deliberate light area (12.70:1 against the dark cell), with no extra rule at its edge.</span></li>
-        <li><b>Buttons</b><span>The island stops above the action row, so "Choose Standard" is the ordinary primary on the sheet: queen with a white label in light, the tint with a night label in dark. Each mode keeps one CTA colour. The rest are secondary. Buttons never wrap (<code>white-space: nowrap</code>, 12 px padding in the sheet). The checkout's green <code>btn-success</code> becomes primary.</span></li>
+        <li><b>Buttons</b><span>The island stops above the action row, so "Choose Standard" is the ordinary primary on the sheet: queen with a white label in light, the tint with a night label in dark. Each mode keeps one CTA colour. The rest are secondary. Buttons never wrap from 640 px up (<code>white-space: nowrap</code>, 12 px padding in the sheet); below that a long label wraps rather than clip the page. The checkout's green <code>btn-success</code> becomes primary.</span></li>
         <li><b>Phone</b><span>The stacked block keeps the "For" row, and its island ends above the button in the same way.</span></li>
         <li><b>Offer</b><span>Today's <code>alert-success</code> "first month free" becomes a mono terms line, not a green box.</span></li>
         <li><b>Plan data</b><span>Plans are drawn from the existing <code>pricingPlans</code> array, so the stacked and table layouts render from one source.</span></li>
@@ -724,14 +724,14 @@ pre.code i{font-style:normal;color:var(--muted)}
             <div class="endcta"><h3>Want a second pair of eyes on your setup?</h3><p>The assessment is free, and you keep the findings.</p><div><a class="btn btn-primary" href="#">Get a Business-First IT Assessment</a></div></div>
           </article>
         </div>
-      </div><div class="stage-cap"><span>Post · split header, 5:2 cover, left rail · body 18 px / 1.6 / 66 ch</span><span>BlogCta becomes the end CTA</span></div></div>
+      </div><div class="stage-cap"><span>Post · split header, 5:2 cover, left rail · body 18 px / 1.6 / 56 ch</span><span>BlogCta becomes the end CTA</span></div></div>
 
       <ul class="rules">
         <li><b>Header</b><span>Across the page on a 12-column grid from lg: the title spans 7 columns at 60 px Light, left-aligned, and the dek spans 5, bottom-aligned. There's no byline in the header. On phones the header stacks and the title steps down (28 px, 42 px from md).</span></li>
         <li><b>Cover</b><span>Edge to edge under the header at 5:2, ruled top and bottom. A post with no cover goes straight from the header to the rail and article.</span></li>
         <li><b>Rail</b><span>A left rail aligned under the logo, sticky from lg: 220 px wide (260 px from xl), 64 px from the article. Author, published date and reading time are ruled mono rows under a 2 px ink rule, then the tag chips, then the rail box. Bootstrap Icons (<code>bi bi-*</code>) go away, so the icon font is dropped. On phones the meta rows sit above the article and the tags move to the end of the post.</span></li>
         <li><b>Rail box</b><span>A small periwinkle <code>.hl</code> island ending the rail, following the post's <code>cta</code>: the assessment offer ("Free assessment. You keep the findings." with a button to /book), the lead-magnet offer with the end CTA's label and target, or nothing for <code>none</code>. It's hidden on phones, where the end CTA covers it.</span></li>
-        <li><b>Measure</b><span>Body 18 px Regular, line-height 1.6, 66 ch, flush left beside the rail. List markers are muted. The legal pages keep the plain frame: a 42 px Light title over the body at the same measure.</span></li>
+        <li><b>Measure</b><span>Body 18 px Regular, line-height 1.6, 56 ch (about 75 characters), flush left beside the rail. List markers are muted. The legal pages keep the plain frame: a 42 px Light title over the body at the same measure.</span></li>
         <li><b>Prose</b><span>Hand-written element styles under a <code>.prose</code> scope, instead of <code>@tailwindcss/typography</code>. The markdown uses five elements (h2, h3, lists, one code block), so the plugin's weight isn't worth it.</span></li>
         <li><b>End CTA</b><span>A rule-topped block in place of the centred button. A lead-magnet variant uses the same block.</span></li>
       </ul>

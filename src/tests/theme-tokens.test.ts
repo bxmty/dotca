@@ -154,13 +154,21 @@ describe("Tailwind theme tokens", () => {
     expect(band).toMatch(/--fig:\s*var\(--band-fig\)/);
   });
 
-  it("sets long-form copy in .prose at 18 px / 1.6 / 66 ch", async () => {
+  it("sets long-form copy in .prose at 18 px / 1.6 / 56 ch", async () => {
     const css = await buildCss([]);
 
     const prose = readRule(css, ".prose");
-    expect(prose).toContain("max-width: 66ch");
+    expect(prose).toContain("max-width: 56ch");
     expect(prose).toContain("font-size: 18px");
     expect(prose).toMatch(/line-height:\s*1\.6\b/);
+  });
+
+  it("balances headings, keeps lone words off paragraphs and smooths text", async () => {
+    const css = await buildCss([]);
+
+    expect(css).toMatch(/h1,\s*h2,\s*h3\s*{\s*text-wrap:\s*balance/);
+    expect(css).toMatch(/p,\s*li\s*{\s*text-wrap:\s*pretty/);
+    expect(css).toContain("-webkit-font-smoothing: antialiased");
   });
 
   it("keeps list markers in .prose, which preflight strips", async () => {

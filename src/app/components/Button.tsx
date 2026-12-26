@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-// Technical Manual buttons (docs/design/component-spec.html): one line each,
-// 2 px corners, primary or secondary, and a ruled disabled state (cell fill,
+// Technical Manual buttons (docs/design/component-spec.html): one line each
+// from 640 px (below that a long label wraps rather than clip the page),
+// 2 px corners (labels wrap only below 640 px), primary or secondary, and a ruled disabled state (cell fill,
 // --field edge, muted label) instead of a faded CTA. Hover sits behind
 // `enabled:` so it never fights the disabled look.
 
@@ -18,7 +19,7 @@ type ButtonStyle = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-ctl border min-h-12 font-sans font-semibold leading-none no-underline whitespace-nowrap cursor-pointer disabled:bg-cell disabled:border-field disabled:text-muted disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-ctl border min-h-12 font-sans font-semibold leading-tight text-center no-underline sm:whitespace-nowrap cursor-pointer disabled:bg-cell disabled:border-field disabled:text-muted disabled:cursor-not-allowed";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
@@ -27,7 +28,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-transparent text-ink border-ink enabled:hover:bg-ink enabled:hover:text-bg",
 };
 
-const DEFAULT_SIZE_CLASSES = "px-5 py-3.5 text-body";
+const DEFAULT_SIZE_CLASSES = "px-5 py-3 text-body";
 const COMPACT_SIZE_CLASSES = "p-3 text-small";
 
 export function getButtonClassName({
