@@ -25,7 +25,7 @@ describe("resolveBlogOffer", () => {
     expect(resolveBlogOffer({ type: "none" })).toEqual({ type: "none" });
   });
 
-  it("resolves a published magnet's title and button label", () => {
+  it("resolves a published magnet’s title and button label", () => {
     expect(
       resolveBlogOffer({ type: "lead-magnet", slug: "test-fixture-guide" }),
     ).toEqual({

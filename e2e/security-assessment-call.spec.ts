@@ -25,7 +25,7 @@ const LINK_REJECTED_MESSAGE =
   `${SKIP_OPT_OUT_ENV_NAME}=1 to skip instead, if you know why.`;
 const DEPLOYED_TARGET_SKIP_REASON =
   `APP_URL targets a deployed environment, whose real ${SDR_LINK_SECRET_ENV_NAME} ` +
-  `can't verify a link signed with the fake e2e secret, so this spec can't run there.`;
+  `can’t verify a link signed with the fake e2e secret, so this spec can’t run there.`;
 const OPT_OUT_SKIP_REASON = `Skipped by ${SKIP_OPT_OUT_ENV_NAME}: the server rejected a link signed with the fake e2e secret.`;
 
 const SDR_NAME = "Marisol Testcaller";
@@ -188,7 +188,7 @@ async function readConsoleMessageAfterSync(presenter: Page): Promise<string> {
         const channel = new BroadcastChannel(channelName);
         const timeout = setTimeout(() => {
           channel.close();
-          reject(new Error("The console didn't answer a sync"));
+          reject(new Error("The console didn’t answer a sync"));
         }, 5000);
         channel.onmessage = ({ data }) => {
           if (data.kind !== "screen") return;
@@ -292,7 +292,7 @@ test.describe("Discovery call console and presenter", () => {
       });
     });
 
-    await test.step("the link becomes a cookie the page can't read", async () => {
+    await test.step("the link becomes a cookie the page can’t read", async () => {
       await consolePage.goto(link);
       await expect(
         consolePage.getByText(`Signed in as ${SDR_NAME}`),
@@ -490,7 +490,7 @@ test.describe("Discovery call console and presenter", () => {
       await expectNextStepOnlyOnConsole("results after the change");
       await expect(
         presenterMain.getByRole("radio"),
-        "the presenter's results have no answers left to click",
+        "the presenter’s results have no answers left to click",
       ).toHaveCount(0);
       await clickConsoleButton("Continue");
     });

@@ -19,9 +19,9 @@ const VISITOR_BLANK_FIELD_MESSAGES: Record<LeadFieldName, string> = {
 
 /** For an SDR's console: the details being typed are the prospect's, not theirs. */
 export const PROSPECT_BLANK_FIELD_MESSAGES: Record<LeadFieldName, string> = {
-  name: "enter the prospect's name",
-  email: "enter the prospect's email address",
-  company: "enter the prospect's company name",
+  name: "enter the prospect’s name",
+  email: "enter the prospect’s email address",
+  company: "enter the prospect’s company name",
 };
 
 /** Errors worded as the fix (Component Spec, forms). */

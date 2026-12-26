@@ -211,7 +211,7 @@ describe("the presenter tab", () => {
     delete (globalThis as { BroadcastChannel?: unknown }).BroadcastChannel;
   });
 
-  it("waits when there's no console", async () => {
+  it("waits when there’s no console", async () => {
     openPresenter();
     await flush();
     expect(
@@ -246,7 +246,7 @@ describe("the presenter tab", () => {
     expect(presenterTab().queryByText("Private why now?")).toBeNull();
   });
 
-  it("follows the console's question, answers and progress", async () => {
+  it("follows the console’s question, answers and progress", async () => {
     openPresenter();
     openConsole();
     await advanceToPosture();
@@ -401,7 +401,7 @@ describe("the presenter tab", () => {
     ).toBeChecked();
   });
 
-  it("comes back when the console's page returns from the back/forward cache", async () => {
+  it("comes back when the console’s page returns from the back/forward cache", async () => {
     openPresenter();
     openConsole();
     await advanceToPosture();
@@ -416,7 +416,7 @@ describe("the presenter tab", () => {
     ).toBeInTheDocument();
   });
 
-  it("doesn't flash the first screen while a reloaded console restores", async () => {
+  it("doesn’t flash the first screen while a reloaded console restores", async () => {
     openConsole().unmount();
     openConsole();
     await advanceToPosture();
@@ -495,7 +495,7 @@ describe("the presenter tab", () => {
     expect(consoleTab().getByRole("radio", { name: "P1 bad" })).toBeChecked();
   });
 
-  describe("the console's Open presenter button", () => {
+  describe("the console’s Open presenter button", () => {
     it("opens a new window with no opener, no token and no storage copy", async () => {
       const open = jest.spyOn(window, "open").mockReturnValue(null);
       openConsole();

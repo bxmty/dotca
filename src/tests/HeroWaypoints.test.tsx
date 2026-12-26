@@ -4,7 +4,7 @@ import HeroWaypoints from "@/app/components/HeroWaypoints";
 import { expectWaypointStops, WAYPOINT_CAPTION } from "./heroExpectations";
 
 describe("HeroWaypoints", () => {
-  it("lists one job's four stops in order, with step and place", () => {
+  it("lists one job’s four stops in order, with step and place", () => {
     const { container } = render(<HeroWaypoints />);
 
     const stops = expectWaypointStops(container);

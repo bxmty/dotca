@@ -289,7 +289,7 @@ describe("Onboarding API Route", () => {
     },
   );
 
-  it("counts only digits toward the phone number's length", async () => {
+  it("counts only digits toward the phone number’s length", async () => {
     await POST(
       buildRequest({ ...validOnboardingData, contactPhone: "(12) 3-4" }),
     );

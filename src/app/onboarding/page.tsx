@@ -218,8 +218,8 @@ export default function OnboardingPage() {
         }
       >
         <p className="m-0">
-          Thank you! We&apos;ve received your information and will be in touch
-          within one business day to get started.
+          Thank you! We’ve received your information and will be in touch within
+          one business day to get started.
         </p>
       </StatusPage>
     );
@@ -477,7 +477,7 @@ export default function OnboardingPage() {
               disabled={isSubmitting}
               className="ml-auto"
             >
-              {isSubmitting ? "Submitting..." : "Complete Onboarding"}
+              {isSubmitting ? "Submitting…" : "Complete Onboarding"}
             </Button>
           )}
         </div>

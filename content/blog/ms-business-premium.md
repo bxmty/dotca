@@ -1,6 +1,6 @@
 ---
 title: "Why Microsoft 365 Business Premium Is Purpose-Built for Professional Services Firms"
-description: "Microsoft 365 Business Premium wasn't designed for Fortune 500 companies. It was designed for exactly the kind of firm you run."
+description: "Microsoft 365 Business Premium wasn’t designed for Fortune 500 companies. It was designed for exactly the kind of firm you run."
 date: "2026-02-23"
 author: "Boximity Team"
 tags: ["Microsoft 365", "Collaboration", "Security", "Professional Services"]

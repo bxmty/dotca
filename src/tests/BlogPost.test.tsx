@@ -171,7 +171,7 @@ describe("BlogPost", () => {
       ).toHaveAttribute("href", "/book");
     });
 
-    it("offers the guide with a short label and the end CTA's target", () => {
+    it("offers the guide with a short label and the end CTA’s target", () => {
       renderPost(
         {},
         {

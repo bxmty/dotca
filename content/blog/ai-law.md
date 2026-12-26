@@ -1,6 +1,6 @@
 ---
-title: "Your Lawyers Are Already Using AI. The Question Is Whether Your Clients' Data Is Safe."
-description: "What Ontario law firms need to know about AI privacy risks — and the solution most IT vendors aren't talking about."
+title: "Your Lawyers Are Already Using AI. The Question Is Whether Your Clients’ Data Is Safe."
+description: "What Ontario law firms need to know about AI privacy risks — and the solution most IT vendors aren’t talking about."
 date: "2026-02-19"
 author: "Matthew Mattice"
 tags: ["AI", "Data Privacy", "Legal Tech", "Small Business"]

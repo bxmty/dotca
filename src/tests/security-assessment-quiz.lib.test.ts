@@ -69,7 +69,7 @@ describe("quiz config", () => {
     }
   });
 
-  it("keeps tier thresholds reachable within each segment's max score", () => {
+  it("keeps tier thresholds reachable within each segment’s max score", () => {
     const config = loadQuizConfig();
     for (const segment of QUIZ_SEGMENTS) {
       const maxScore = getQuestionsForSegment(config, segment).reduce(

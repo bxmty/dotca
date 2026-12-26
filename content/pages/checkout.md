@@ -110,7 +110,7 @@ Fill in your information, then continue to our secure payment form.
 
 [Complete Payment]
 
-[Processing...]
+[Processing…]
 
 Need invoicing or a custom plan? [Contact us →]
 

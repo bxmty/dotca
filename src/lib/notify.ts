@@ -165,7 +165,7 @@ export async function sendLeadMagnetDeliveryEmail({
             },
           ],
           expiry:
-            "The link works for 24 hours. If it has expired, enter your email on the guide's page again and we'll send a fresh one.",
+            "The link works for 24 hours. If it has expired, enter your email on the guide’s page again and we’ll send a fresh one.",
         }
       : {
           links: downloads.map((download) => ({
@@ -173,10 +173,10 @@ export async function sendLeadMagnetDeliveryEmail({
             textLine: `${download.label}: ${download.url}`,
           })),
           expiry:
-            "The links work for 24 hours. If they have expired, enter your email on the guide's page again and we'll send fresh ones.",
+            "The links work for 24 hours. If they have expired, enter your email on the guide’s page again and we’ll send fresh ones.",
         };
   const text = [
-    `Here's your copy of ${title}:`,
+    `Here’s your copy of ${title}:`,
     "",
     ...links.map(({ textLine }) => textLine),
     "",
@@ -185,7 +185,7 @@ export async function sendLeadMagnetDeliveryEmail({
     "— Boximity",
   ].join("\n");
   const html = [
-    `<p>Here's your copy of <strong>${escapeHtml(title)}</strong>:</p>`,
+    `<p>Here’s your copy of <strong>${escapeHtml(title)}</strong>:</p>`,
     ...links.map(
       ({ label, url }) =>
         `<p><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></p>`,

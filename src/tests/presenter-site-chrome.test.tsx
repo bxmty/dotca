@@ -22,7 +22,7 @@ function renderLayoutAt(pathname: string) {
   return markup.slice(markup.indexOf("<body"));
 }
 
-describe("the site's chrome in the root layout", () => {
+describe("the site’s chrome in the root layout", () => {
   it.each([
     "/",
     "/pricing",

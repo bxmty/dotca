@@ -67,7 +67,7 @@ describe("Home page", () => {
     expect(hero).not.toHaveTextContent("$");
   });
 
-  it("plots one job through four systems over the hero's right half", () => {
+  it("plots one job through four systems over the hero’s right half", () => {
     render(<Home />);
 
     const hero = getHero();

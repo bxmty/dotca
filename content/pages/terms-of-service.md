@@ -1,10 +1,10 @@
 ---
 route: /terms-of-service
-title: "Boximity Inc. - Business-to-Business Terms and Conditions"
+title: "Boximity Inc. – Business-to-Business Terms and Conditions"
 description: "Business-to-business terms and conditions for Boximity Inc. goods and services."
 ---
 
-# Boximity Inc. - Business-to-Business Terms and Conditions
+# Boximity Inc. – Business-to-Business Terms and Conditions
 
 **IMPORTANT NOTICE:** These Terms and Conditions apply exclusively to business-to-business (B2B) transactions. If you are a consumer purchasing goods or services for personal, family, or household purposes, different terms and conditions apply under the Consumer Protection Act, 2002 (Ontario). Please contact us for consumer agreement terms.
 
@@ -14,24 +14,24 @@ description: "Business-to-business terms and conditions for Boximity Inc. goods 
 
 In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or other arrangement in connection with the supply of Goods or Services by Boximity Inc. the following words have the following meanings:
 
-- **"After Hours"** means from 17:30 - 09:00 hours Monday to Friday and all day Saturday and Sunday, including Public Holidays
-- **"Business Client"** means the client is a business entity (corporation, partnership, sole proprietorship, or other legal entity) purchasing Goods or Services for business purposes, and explicitly excludes consumers purchasing for personal, family, or household use
-- **"Business Hours"** means Monday to Friday from 09:00 to 17:30 hours excluding Public Holidays
-- **"Client", "You" or "Your"** means a Business Client who seeks or obtains a quote for, or who orders, Goods or Services from Us for business purposes
-- **"Conditions"** means these business-to-business terms and conditions
-- **"Goods"** means any goods and/or services sourced by Us or provided by Us in connection with any such goods and/or services including computer hardware and Software and any goods or services provided in connection with any of those things
-- **"HST"** means Harmonized Sales Tax as defined under the Excise Tax Act (Canada), currently applicable in Ontario at the rate of 13%
-- **"Order"** means any order requested by You to Us for Goods or Services in any form
-- **"Quote"** means a quote provided to You by Us
-- **"Public Holidays"** means any day which is a public holiday throughout Ontario, Canada
-- **"Rates"** means the hourly rates and other charges for Services as set out in the Rates Schedule
-- **"Rate Schedule"** means the schedule of rates, charges and conditions for Our services as set, and as may be varied by Us from time to time
-- **"Return/Cancellation Fee"** means a fee charged pursuant to clause 12.5 as set by Us from time to time
-- **"Service request"** means a request for service such as adds, moves, changes and technical assistance
-- **"Services"** means the provision of any services by Us including Work, advice and recommendations
-- **"Software"** includes software and any installation, update, associated software and any services provided in connection with any of these things
-- **"Us", "Our" or "We"** means Boximity Inc., a corporation incorporated under the laws of Ontario, Canada
-- **"Work"** means anything We may do, provide, customise, produce or acquire for You
+- **“After Hours”** means from 17:30 - 09:00 hours Monday to Friday and all day Saturday and Sunday, including Public Holidays
+- **“Business Client”** means the client is a business entity (corporation, partnership, sole proprietorship, or other legal entity) purchasing Goods or Services for business purposes, and explicitly excludes consumers purchasing for personal, family, or household use
+- **“Business Hours”** means Monday to Friday from 09:00 to 17:30 hours excluding Public Holidays
+- **“Client”, “You” or “Your”** means a Business Client who seeks or obtains a quote for, or who orders, Goods or Services from Us for business purposes
+- **“Conditions”** means these business-to-business terms and conditions
+- **“Goods”** means any goods and/or services sourced by Us or provided by Us in connection with any such goods and/or services including computer hardware and Software and any goods or services provided in connection with any of those things
+- **“HST”** means Harmonized Sales Tax as defined under the Excise Tax Act (Canada), currently applicable in Ontario at the rate of 13%
+- **“Order”** means any order requested by You to Us for Goods or Services in any form
+- **“Quote”** means a quote provided to You by Us
+- **“Public Holidays”** means any day which is a public holiday throughout Ontario, Canada
+- **“Rates”** means the hourly rates and other charges for Services as set out in the Rates Schedule
+- **“Rate Schedule”** means the schedule of rates, charges and conditions for Our services as set, and as may be varied by Us from time to time
+- **“Return/Cancellation Fee”** means a fee charged pursuant to clause 12.5 as set by Us from time to time
+- **“Service request”** means a request for service such as adds, moves, changes and technical assistance
+- **“Services”** means the provision of any services by Us including Work, advice and recommendations
+- **“Software”** includes software and any installation, update, associated software and any services provided in connection with any of these things
+- **“Us”, “Our” or “We”** means Boximity Inc., a corporation incorporated under the laws of Ontario, Canada
+- **“Work”** means anything We may do, provide, customise, produce or acquire for You
 
 ### 2. APPLICATION OF THESE CONDITIONS
 
@@ -49,7 +49,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 ### 4. TERMINATION
 
-**4.1** You may terminate upon ninety (90) days written notice if We materially fail to fulfil obligations and don't cure within thirty (30) days.
+**4.1** You may terminate upon ninety (90) days written notice if We materially fail to fulfil obligations and don’t cure within thirty (30) days.
 
 **4.2** You may also terminate for any reason upon ninety (90) days written notice.
 
@@ -83,7 +83,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 ### 9. VARIATION OF THESE TERMS AND CONDITIONS
 
-**9.1** We may vary these Terms and Conditions with at least thirty (30) days' written notice.
+**9.1** We may vary these Terms and Conditions with at least thirty (30) days’ written notice.
 
 **9.2** You may terminate if You disagree with variations.
 
@@ -119,7 +119,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **10.14** Prices exclude HST.
 
-**10.15** Goods covered by manufacturer's warranty.
+**10.15** Goods covered by manufacturer’s warranty.
 
 **10.16** We may vary or withdraw quotes in Our reasonable discretion.
 
@@ -147,7 +147,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **12.2** Payment at Rates set in Rate Schedule.
 
-**12.3** We may vary Rates with thirty (30) days' notice.
+**12.3** We may vary Rates with thirty (30) days’ notice.
 
 **12.4** Call-out fees may apply.
 
@@ -229,9 +229,9 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 ### 20. WARRANTIES
 
-**20.1** Rely on manufacturer's warranties.
+**20.1** Rely on manufacturer’s warranties.
 
-**20.2** No liability for manufacturer's defaults.
+**20.2** No liability for manufacturer’s defaults.
 
 ### 21. LIABILITY
 

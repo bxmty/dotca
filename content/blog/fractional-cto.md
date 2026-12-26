@@ -1,6 +1,6 @@
 ---
 title: "What is a Fractional CTO and Why Do Small Firms Need One?"
-description: "Your business is growing—but your technology isn't keeping up."
+description: "Your business is growing—but your technology isn’t keeping up."
 date: "2026-01-23"
 author: "Boximity Team"
 tags: ["CTO", "Small Business"]

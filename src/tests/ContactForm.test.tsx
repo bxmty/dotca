@@ -254,7 +254,7 @@ describe("ContactForm Component", () => {
       expect(global.fetch).not.toHaveBeenCalled();
     });
 
-    it("clears a field's error once it is edited", () => {
+    it("clears a field’s error once it is edited", () => {
       render(<ContactForm />);
 
       fireEvent.click(screen.getByTestId("contact-submit-button"));
@@ -330,12 +330,12 @@ describe("ContactForm Component", () => {
 
     // Check if button is disabled and shows loading text
     expect(screen.getByTestId("contact-submit-button")).toBeDisabled();
-    expect(screen.getByText("Submitting...")).toBeInTheDocument();
+    expect(screen.getByText("Submitting…")).toBeInTheDocument();
   });
 
   describe("monthly brief opt-in", () => {
     const OPT_IN_COPY =
-      "Send me Boximity's monthly security brief and occasional tips and offers";
+      "Send me Boximity’s monthly security brief and occasional tips and offers";
 
     function fillAndSubmit() {
       fireEvent.change(screen.getByLabelText(/Name/i), {
@@ -354,7 +354,7 @@ describe("ContactForm Component", () => {
       return JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body);
     }
 
-    it("offers an unticked checkbox naming what they'll receive", () => {
+    it("offers an unticked checkbox naming what they’ll receive", () => {
       render(<ContactForm />);
 
       expect(

@@ -89,7 +89,7 @@ describe("StripeWrapper", () => {
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
     // Should show loading state
-    expect(screen.getByText("Loading payment form...")).toBeInTheDocument();
+    expect(screen.getByText("Loading payment form…")).toBeInTheDocument();
   });
 
   it("renders children inside Stripe Elements when the subscription is created successfully", async () => {

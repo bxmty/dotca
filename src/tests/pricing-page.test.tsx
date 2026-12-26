@@ -67,7 +67,7 @@ describe("PricingPage", () => {
     });
   });
 
-  it("keeps every plan's CTA href in both layouts", () => {
+  it("keeps every plan’s CTA href in both layouts", () => {
     render(<PricingPage />);
 
     expect(planCatalog.map((plan) => plan.name)).toEqual(
@@ -84,7 +84,7 @@ describe("PricingPage", () => {
     }
   });
 
-  it("makes only the recommended plan's button primary", () => {
+  it("makes only the recommended plan’s button primary", () => {
     render(<PricingPage />);
 
     for (const plan of planCatalog) {
@@ -98,7 +98,7 @@ describe("PricingPage", () => {
     }
   });
 
-  it("sizes the sheet's buttons compact so four plans fit at 900 px", () => {
+  it("sizes the sheet’s buttons compact so four plans fit at 900 px", () => {
     render(<PricingPage />);
 
     for (const link of within(getSheet()).getAllByRole("link")) {
@@ -148,7 +148,7 @@ describe("PricingPage", () => {
     });
   });
 
-  it("renders each plan's price, description and features", () => {
+  it("renders each plan’s price, description and features", () => {
     render(<PricingPage />);
 
     const sheet = getSheet();
@@ -176,7 +176,7 @@ describe("PricingPage", () => {
       expect(item).not.toHaveAttribute("name");
     });
     expect(
-      screen.getByText("What's included in the Password Manager?"),
+      screen.getByText("What’s included in the Password Manager?"),
     ).toBeInTheDocument();
   });
 

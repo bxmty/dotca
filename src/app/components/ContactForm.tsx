@@ -164,7 +164,7 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
           Book Your Consultation
         </h3>
         <p className="m-0 text-small text-muted">
-          We&apos;ll contact you to schedule your session
+          We’ll contact you to schedule your session
         </p>
       </div>
 
@@ -243,12 +243,12 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
         disabled={isSubmitting}
         data-testid="contact-submit-button"
       >
-        {isSubmitting ? "Submitting..." : "Book Your Consult"}
+        {isSubmitting ? "Submitting…" : "Book Your Consult"}
       </Button>
 
       <div className="grid gap-1 text-small text-muted">
         <p className="m-0">
-          We&apos;ll reach out within 24 hours to schedule your consultation.
+          We’ll reach out within 24 hours to schedule your consultation.
         </p>
         <p className="m-0">
           Prefer to pick a time yourself?{" "}

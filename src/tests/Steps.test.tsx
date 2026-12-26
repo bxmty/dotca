@@ -8,7 +8,7 @@ describe("Steps", () => {
       <Steps
         steps={[
           { title: "Share your team", body: "A contact list." },
-          { title: "Review your spend", body: "Last year's spend." },
+          { title: "Review your spend", body: "Last year’s spend." },
           { title: "Simple setup", body: "We email instructions." },
         ]}
       />,
@@ -35,6 +35,6 @@ describe("Steps", () => {
     expect(
       within(items[2]).getByRole("heading", { level: 3, name: "Simple setup" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Last year's spend.")).toHaveClass("text-muted");
+    expect(screen.getByText("Last year’s spend.")).toHaveClass("text-muted");
   });
 });

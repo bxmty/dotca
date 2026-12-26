@@ -82,7 +82,7 @@ describe("RootLayout Component", () => {
       );
     }
 
-    it("configures and loads gtag with the environment's measurement ID", () => {
+    it("configures and loads gtag with the environment’s measurement ID", () => {
       process.env = {
         ...originalEnv,
         NEXT_PUBLIC_ENVIRONMENT: "staging",

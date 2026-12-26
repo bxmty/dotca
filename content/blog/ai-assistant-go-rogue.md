@@ -1,6 +1,6 @@
 ---
 title: "Can an AI Assistant Go Rogue in Your Business?"
-description: "AI assistants that act on their own are arriving in everyday business software. Here's what can go wrong, and four questions to ask before you switch one on."
+description: "AI assistants that act on their own are arriving in everyday business software. Here’s what can go wrong, and four questions to ask before you switch one on."
 date: "2026-10-21"
 author: "Matthew Mattice"
 tags: ["AI", "Cybersecurity", "Small Business"]

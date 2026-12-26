@@ -222,12 +222,12 @@ describe("CallConsole", () => {
 
       click("Continue");
 
-      expect(screen.getByText("enter the prospect's name")).toBeInTheDocument();
+      expect(screen.getByText("enter the prospect’s name")).toBeInTheDocument();
       expect(
-        screen.getByText("enter the prospect's email address"),
+        screen.getByText("enter the prospect’s email address"),
       ).toBeInTheDocument();
       expect(
-        screen.getByText("enter the prospect's company name"),
+        screen.getByText("enter the prospect’s company name"),
       ).toBeInTheDocument();
       expect(screen.queryByText(/enter your/)).toBeNull();
       expect(screen.getByLabelText(/^Name/)).toHaveFocus();
@@ -283,7 +283,7 @@ describe("CallConsole", () => {
     expect(heading()).toBe("Call summary");
   });
 
-  it("moves focus to each new screen's heading", () => {
+  it("moves focus to each new screen’s heading", () => {
     renderConsole();
 
     fillDetails();
@@ -306,7 +306,7 @@ describe("CallConsole", () => {
     expect(screen.getByLabelText(/^Note/)).toHaveValue("");
   });
 
-  it("needs a posture answer to move on, and doesn't auto-advance", () => {
+  it("needs a posture answer to move on, and doesn’t auto-advance", () => {
     renderConsole();
     goToFirstPosture();
 
@@ -482,7 +482,7 @@ describe("CallConsole", () => {
       );
     });
 
-    it("asks a larger segment's extra question after the size changes", () => {
+    it("asks a larger segment’s extra question after the size changes", () => {
       renderConsole();
       goToResults();
       fireEvent.click(screen.getByRole("button", { name: /Size/ }));
@@ -582,7 +582,7 @@ describe("CallConsole", () => {
       expect(screen.getByText("Saved")).toBeInTheDocument();
     });
 
-    it("sends only the current segment's answers and notes", async () => {
+    it("sends only the current segment’s answers and notes", async () => {
       respondWith(200, { success: true });
       renderConsole();
       fillDetails();
@@ -653,7 +653,7 @@ describe("CallConsole", () => {
 
       click("Save to Syncro");
 
-      expect(await screen.findByRole("alert")).toHaveTextContent("didn't save");
+      expect(await screen.findByRole("alert")).toHaveTextContent("didn’t save");
       expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled();
     });
 
@@ -840,7 +840,7 @@ describe("CallConsole", () => {
         expect(sessionStorage.length).toBe(0);
       });
 
-      it("doesn't warn once a failed retry shows the save didn't land", async () => {
+      it("doesn’t warn once a failed retry shows the save didn’t land", async () => {
         reloadDuringSave();
         const confirm = await screen.findByRole("button", {
           name: "Save again anyway",
@@ -855,7 +855,7 @@ describe("CallConsole", () => {
       });
     });
 
-    it("doesn't warn after a reload with no save under way", async () => {
+    it("doesn’t warn after a reload with no save under way", async () => {
       const first = renderConsole();
       goToSummary();
       first.unmount();
@@ -923,7 +923,7 @@ describe("CallConsole", () => {
       ["a bad lead", () => storedCall({ lead: { name: "Pat" } })],
       ["a bad answers map", () => storedCall({ answers: { q1: "0" } })],
       [
-        "a screen that doesn't exist",
+        "a screen that doesn’t exist",
         () => storedCall({ screen: { name: "posture", index: 99 } }),
       ],
     ])("ignores %s in storage", (_name, seed) => {

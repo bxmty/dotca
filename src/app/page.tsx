@@ -48,7 +48,7 @@ const trapItems = [
   },
   {
     title: "Nothing you can automate",
-    body: "The systems don't talk, so there is nothing for automation to connect.",
+    body: "The systems don’t talk, so there is nothing for automation to connect.",
   },
   {
     title: "Wasted Time",
@@ -79,11 +79,11 @@ const processSteps = [
   },
   {
     title: "Review Your Current IT Investment",
-    body: "Submit your past year's IT spend and information about your most recent technology purchases.",
+    body: "Submit your past year’s IT spend and information about your most recent technology purchases.",
   },
   {
     title: "Simple Setup",
-    body: "We'll email installation instructions for our management tool to your team, ensuring all systems are properly configured.",
+    body: "We’ll email installation instructions for our management tool to your team, ensuring all systems are properly configured.",
   },
 ];
 
@@ -101,7 +101,7 @@ const experienceItems = [
   },
   {
     label:
-      "Nothing stalls when someone is away: the process lives in the systems, not in one person's head.",
+      "Nothing stalls when someone is away: the process lives in the systems, not in one person’s head.",
   },
   {
     label:
@@ -116,8 +116,8 @@ const disconnectedCosts = [
 ];
 
 const guarantees = [
-  "Every recommendation comes with a plain-language reason you can repeat back — if you can't, the conversation is free.",
-  "No line item you weren't told about in advance — or that line item is free.",
+  "Every recommendation comes with a plain-language reason you can repeat back — if you can’t, the conversation is free.",
+  "No line item you weren’t told about in advance — or that line item is free.",
   "A free written second opinion on any vendor quote or existing IT contract.",
 ];
 
@@ -245,7 +245,7 @@ export default function Home() {
           <div className="grid content-start gap-6">
             <SectionHead
               title="Take the First Step Today"
-              lede="We're ready to help your firm connect its systems and run on technology that works, without the enterprise-level complexity or cost."
+              lede="We’re ready to help your firm connect its systems and run on technology that works, without the enterprise-level complexity or cost."
             />
             <div className="grid gap-1">
               <h3 className="m-0 text-h3 leading-tight font-semibold">
@@ -276,9 +276,8 @@ export default function Home() {
             <p className="m-0 grid max-w-[560px] grid-cols-[auto_1fr] gap-x-3.5 border border-l-3 border-rule border-l-ink bg-cell px-3.5 py-3 text-small">
               <b className="pt-1 font-mono text-label font-medium">Note</b>
               <span>
-                &quot;We value your confidence and the privilege to manage your
-                corporate data and will not disclose any sensitive
-                information.&quot;
+                “We value your confidence and the privilege to manage your
+                corporate data and will not disclose any sensitive information.”
               </span>
             </p>
           </div>

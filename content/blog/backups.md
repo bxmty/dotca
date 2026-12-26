@@ -1,6 +1,6 @@
 ---
-title: "Backups Don't Protect You From Ransomware. Here's Why You're Still at Risk."
-description: "Everyone thinks backups make them safe from ransomware. They're dead wrong. Ransomware hunts down your backups first—and when it finds them (which it usually does), you're looking at $340,000-$450,000 in recovery costs"
+title: "Backups Don’t Protect You From Ransomware. Here’s Why You’re Still at Risk."
+description: "Everyone thinks backups make them safe from ransomware. They’re dead wrong. Ransomware hunts down your backups first—and when it finds them (which it usually does), you’re looking at $340,000-$450,000 in recovery costs"
 date: "2026-01-14"
 author: "Boximity Team"
 tags: ["Cybersecurity", "Ransomware", "Backups", "Small Business"]

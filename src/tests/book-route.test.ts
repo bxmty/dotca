@@ -23,7 +23,7 @@ describe("/book redirect route", () => {
     );
   });
 
-  it("keeps Microsoft's valueless query flags intact", () => {
+  it("keeps Microsoft’s valueless query flags intact", () => {
     GET();
 
     const [url] = (NextResponse.redirect as jest.Mock).mock.calls[0];

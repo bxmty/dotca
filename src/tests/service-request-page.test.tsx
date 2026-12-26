@@ -95,7 +95,7 @@ describe("/service-request/[token]", () => {
       expect(captureMessage).not.toHaveBeenCalled();
     });
 
-    it("keeps the client's name out of the page", async () => {
+    it("keeps the client’s name out of the page", async () => {
       const page = await ServiceRequestPage({
         params: Promise.resolve({ token: TOKEN }),
       });

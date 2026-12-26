@@ -30,7 +30,7 @@ describe("parseGa4CookieIds", () => {
     expect(parseGa4CookieIds(null, measurementId)).toEqual({});
   });
 
-  it("yields undefined identifiers for cookies that don't match the expected shape", () => {
+  it("yields undefined identifiers for cookies that don’t match the expected shape", () => {
     const cookieHeader = "_ga=malformed; _ga_ABC123XYZ=alsomalformed";
 
     expect(parseGa4CookieIds(cookieHeader, measurementId)).toEqual({});

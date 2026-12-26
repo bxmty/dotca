@@ -50,7 +50,7 @@ function readDarkRootRule(css: string): string {
 }
 
 describe("Tailwind theme tokens", () => {
-  it("generates nothing for Tailwind's default colours, text sizes and radii", async () => {
+  it("generates nothing for Tailwind’s default colours, text sizes and radii", async () => {
     const css = await buildCss([
       "text-xl",
       "text-sm",

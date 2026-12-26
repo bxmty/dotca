@@ -25,6 +25,10 @@ jest.mock("react-markdown", () => ({
   ),
 }));
 jest.mock("remark-gfm", () => ({ __esModule: true, default: () => {} }));
+jest.mock("remark-smartypants", () => ({
+  __esModule: true,
+  default: () => {},
+}));
 
 const FIXTURE_DIR = path.join(__dirname, "fixtures", "lead-magnets");
 const originalEnv = process.env;
@@ -42,7 +46,7 @@ describe("/resources/[slug] page", () => {
     process.env = originalEnv;
   });
 
-  it("renders a published magnet's content and mounts the gate", async () => {
+  it("renders a published magnet’s content and mounts the gate", async () => {
     render(await ResourcePage(pageProps("test-fixture-guide")));
 
     expect(
@@ -69,7 +73,7 @@ describe("/resources/[slug] page", () => {
     );
   });
 
-  it("builds metadata from the magnet's frontmatter", async () => {
+  it("builds metadata from the magnet’s frontmatter", async () => {
     const metadata = await generateMetadata(pageProps("test-fixture-guide"));
 
     expect(metadata).toMatchObject({

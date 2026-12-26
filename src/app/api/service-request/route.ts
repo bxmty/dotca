@@ -37,7 +37,7 @@ import { isRecord } from "@/lib/isRecord";
  * client it belongs to (spec #565, "Rejection copy omits the client name").
  */
 const NOT_AUTHORIZED_MESSAGE = formatUnavailableMessage(
-  "We don't recognise that email address.",
+  "We don’t recognise that email address.",
 );
 
 /**
@@ -84,7 +84,7 @@ async function notifyWebmaster(
         ...formatServiceRequestFields(serviceRequest),
         ...(contactResult
           ? {
-              "New hire's Syncro contact":
+              "New hire’s Syncro contact":
                 describeNewHireContactOutcome(contactResult),
             }
           : {}),

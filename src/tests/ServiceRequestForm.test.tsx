@@ -43,9 +43,9 @@ function fillRequester() {
 
 function fillJoiner() {
   fillRequester();
-  setField("New hire's name", "Jane Doe");
+  setField("New hire’s name", "Jane Doe");
   setField("Start date", "2026-12-01");
-  setField("New hire's personal email", "jane.doe@personal.example");
+  setField("New hire’s personal email", "jane.doe@personal.example");
   setPhone("19055550188", "newHirePersonalPhone");
   setField("Match the access of", "Sam Existing");
 }
@@ -53,7 +53,7 @@ function fillJoiner() {
 function fillLeaver() {
   choose(/what are you reporting/i, "Someone is leaving");
   fillRequester();
-  setField("Departing employee's name", "John Roe");
+  setField("Departing employee’s name", "John Roe");
   choose(/departure type/i, "Involuntary");
   setField("Last working day", "2026-11-30");
   setField("Cut access at", "2026-11-30T17:00");
@@ -75,9 +75,9 @@ describe("ServiceRequestForm", () => {
     it("starts on the joiner fields, grouped into labelled sections", () => {
       render(<ServiceRequestForm token={TOKEN} />);
 
-      expect(screen.getByLabelText("New hire's name")).toBeInTheDocument();
+      expect(screen.getByLabelText("New hire’s name")).toBeInTheDocument();
       expect(screen.getByLabelText("Match the access of")).toBeInTheDocument();
-      expect(screen.queryByLabelText("Departing employee's name")).toBeNull();
+      expect(screen.queryByLabelText("Departing employee’s name")).toBeNull();
       for (const section of [
         "Your details",
         "New hire",
@@ -97,32 +97,32 @@ describe("ServiceRequestForm", () => {
       choose(/what are you reporting/i, "Someone is leaving");
 
       expect(
-        screen.getByLabelText("Departing employee's name"),
+        screen.getByLabelText("Departing employee’s name"),
       ).toBeInTheDocument();
       expect(screen.getByLabelText("Cut access at")).toBeInTheDocument();
-      expect(screen.queryByLabelText("New hire's name")).toBeNull();
+      expect(screen.queryByLabelText("New hire’s name")).toBeNull();
       expect(screen.getByLabelText("Your name")).toHaveValue("Dana Client");
       expect(
         screen.getByRole("heading", { level: 2, name: "Handover" }),
       ).toBeInTheDocument();
     });
 
-    it("asks for the new hire's personal contact details and says what they are for", () => {
+    it("asks for the new hire’s personal contact details and says what they are for", () => {
       render(<ServiceRequestForm token={TOKEN} />);
 
       const newHireSection = screen.getByRole("region", { name: "New hire" });
       expect(
-        within(newHireSection).getByLabelText("New hire's personal email"),
+        within(newHireSection).getByLabelText("New hire’s personal email"),
       ).toBeRequired();
       expect(
-        within(newHireSection).getByLabelText("New hire's personal phone"),
+        within(newHireSection).getByLabelText("New hire’s personal phone"),
       ).toBeRequired();
       // The requester's browser must not offer the requester's own details
       expect(
-        within(newHireSection).getByLabelText("New hire's personal email"),
+        within(newHireSection).getByLabelText("New hire’s personal email"),
       ).toHaveAttribute("autocomplete", "off");
       expect(
-        within(newHireSection).getByLabelText("New hire's personal phone"),
+        within(newHireSection).getByLabelText("New hire’s personal phone"),
       ).toHaveAttribute("autocomplete", "off");
       expect(screen.getByLabelText("Your phone")).toHaveAttribute(
         "autocomplete",
@@ -140,8 +140,8 @@ describe("ServiceRequestForm", () => {
 
       choose(/what are you reporting/i, "Someone is leaving");
 
-      expect(screen.queryByLabelText("New hire's personal email")).toBeNull();
-      expect(screen.queryByLabelText("New hire's personal phone")).toBeNull();
+      expect(screen.queryByLabelText("New hire’s personal email")).toBeNull();
+      expect(screen.queryByLabelText("New hire’s personal phone")).toBeNull();
       expect(screen.queryByText(/before day one/i)).toBeNull();
     });
 
@@ -205,20 +205,20 @@ describe("ServiceRequestForm", () => {
       );
     });
 
-    it("rejects the requester's own email as the new hire's personal email", () => {
+    it("rejects the requester’s own email as the new hire’s personal email", () => {
       render(<ServiceRequestForm token={TOKEN} />);
       fillJoiner();
-      setField("New hire's personal email", "Dana@Client.Example");
+      setField("New hire’s personal email", "Dana@Client.Example");
 
       submit();
 
       expect(mockFetch).not.toHaveBeenCalled();
       expect(
-        screen.getByLabelText("New hire's personal email"),
-      ).toHaveAccessibleDescription(/enter the new hire's own email/);
+        screen.getByLabelText("New hire’s personal email"),
+      ).toHaveAccessibleDescription(/enter the new hire’s own email/);
     });
 
-    it("clears a field's error once the field is edited", () => {
+    it("clears a field’s error once the field is edited", () => {
       render(<ServiceRequestForm token={TOKEN} />);
       submit();
 
@@ -294,9 +294,9 @@ describe("ServiceRequestForm", () => {
       });
     });
 
-    it("posts a leaver request with only the leaver's fields", async () => {
+    it("posts a leaver request with only the leaver’s fields", async () => {
       render(<ServiceRequestForm token={TOKEN} />);
-      setField("New hire's name", "Typed Before Switching");
+      setField("New hire’s name", "Typed Before Switching");
       fillLeaver();
 
       submit();
@@ -397,7 +397,7 @@ describe("ServiceRequestForm", () => {
         status: 403,
         body: {
           error:
-            "That email address isn't recognised for this form. Call (289) 539-0098 to be added.",
+            "That email address isn’t recognised for this form. Call (289) 539-0098 to be added.",
           code: "not_authorized",
         },
       });
@@ -407,16 +407,16 @@ describe("ServiceRequestForm", () => {
       submit();
 
       expect(await screen.findByRole("alert")).toHaveTextContent(
-        "That email address isn't recognised for this form. Call (289) 539-0098 to be added.",
+        "That email address isn’t recognised for this form. Call (289) 539-0098 to be added.",
       );
-      expect(screen.getByLabelText("New hire's name")).toHaveValue("Jane Doe");
+      expect(screen.getByLabelText("New hire’s name")).toHaveValue("Jane Doe");
       expect(
         screen.queryByRole("heading", { name: /request received/i }),
       ).toBeNull();
     });
 
     it.each([429, 503])(
-      "shows the server's message on a %i",
+      "shows the server’s message on a %i",
       async (status) => {
         replyWith({ status, body: { error: "Server says no, call us." } });
         render(<ServiceRequestForm token={TOKEN} />);
@@ -430,7 +430,7 @@ describe("ServiceRequestForm", () => {
       },
     );
 
-    it("shows the server's field errors on a 400", async () => {
+    it("shows the server’s field errors on a 400", async () => {
       replyWith({
         status: 400,
         body: {

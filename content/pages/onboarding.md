@@ -52,4 +52,4 @@ Onboarding • Step 1–3 of 3
 
 [Back] [Complete Onboarding]
 
-[Submitting...]
+[Submitting…]

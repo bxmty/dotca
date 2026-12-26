@@ -19,5 +19,5 @@ export default function PlanSelector({ onPlanSelected }: PlanSelectorProps) {
     setIsLoading(false);
   }, [searchParams, onPlanSelected]);
 
-  return isLoading ? <p>Loading plan details...</p> : null;
+  return isLoading ? <p>Loading plan details…</p> : null;
 }

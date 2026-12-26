@@ -366,7 +366,7 @@ export default function ServiceRequestForm({ token }: { token: string }) {
         )}
 
         <Button type="submit" variant="primary" isBlock disabled={isSubmitting}>
-          {isSubmitting ? "Sending..." : "Send request"}
+          {isSubmitting ? "Sending…" : "Send request"}
         </Button>
       </form>
     </section>

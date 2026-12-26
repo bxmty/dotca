@@ -224,11 +224,11 @@ export default function Checkout() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-[1120px] px-4 py-16 md:px-7">
-        <Suspense fallback={<p>Loading plans...</p>}>
+        <Suspense fallback={<p>Loading plans…</p>}>
           <PlanSelector onPlanSelected={handlePlanSelected} />
         </Suspense>
         <p role="status" className="m-0 font-mono text-label text-muted">
-          Loading...
+          Loading…
         </p>
       </div>
     );

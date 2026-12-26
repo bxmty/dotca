@@ -343,7 +343,7 @@ describe("validateQuizConfig", () => {
 
   it.each([
     ["one answer", [{ text: "Yes", points: 3 }]],
-    ["answers that aren't a list", "Yes"],
+    ["answers that aren’t a list", "Yes"],
     ["no answers", undefined],
   ])("reports a question with %s", (_label, answers) => {
     expect(

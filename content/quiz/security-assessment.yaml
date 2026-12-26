@@ -75,21 +75,21 @@ tiers:
     label: "Reactive"
     headline: "Real protections are in place — but so are real gaps"
     body: >-
-      You've clearly invested in security, but a few gaps and the lack of
+      You’ve clearly invested in security, but a few gaps and the lack of
       a formal plan mean an incident would still hurt more than it should.
       Closing the specific gaps below would move you into solid territory.
   managed:
     label: "Managed"
     headline: "Solid fundamentals, with room to tighten"
     body: >-
-      You're doing most things right — the fundamentals are covered and
+      You’re doing most things right — the fundamentals are covered and
       an attacker would have to work for it. The areas below are where
       tightening up would give you the most return.
   resilient:
     label: "Resilient"
     headline: "Strong security posture across the board"
     body: >-
-      You're ahead of the large majority of businesses your size. The work
+      You’re ahead of the large majority of businesses your size. The work
       now is keeping it that way as tools, staff, and threats change —
       posture erodes quietly when nobody owns it.
 
@@ -172,7 +172,7 @@ categories:
     label: "Security training"
     weakCopy: >-
       Your team is your biggest attack surface — untrained staff click
-      the links that tools don't catch.
+      the links that tools don’t catch.
   email_security:
     section: team_practices
     label: "Email security"
@@ -189,7 +189,7 @@ categories:
     section: security_program
     label: "Cyber insurance"
     weakCopy: >-
-      Without cyber coverage — or without meeting your policy's security
+      Without cyber coverage — or without meeting your policy’s security
       conditions — a serious incident lands entirely on your balance sheet.
   vendor_risk:
     section: security_program
@@ -215,7 +215,7 @@ categories:
     label: "Compliance obligations"
     weakCopy: >-
       Unmapped compliance obligations tend to surface at the worst
-      possible moment — after an incident, or during a deal's due
+      possible moment — after an incident, or during a deal’s due
       diligence.
   training_cadence:
     section: security_program
@@ -247,7 +247,7 @@ questions:
         points: 1
         risk: true
       - text: >-
-          The same few passwords everywhere, and I'm not sure where MFA
+          The same few passwords everywhere, and I’m not sure where MFA
           is set up
         points: 0
         risk: true
@@ -264,7 +264,7 @@ questions:
           Very — we know the warning signs and verify unexpected requests
           through a second channel
         points: 3
-      - text: "Fairly — we're cautious, but nobody has ever really tested us"
+      - text: "Fairly — we’re cautious, but nobody has ever really tested us"
         points: 2
       - text: "Not very — we rely on the spam filter to catch bad emails"
         points: 1
@@ -281,15 +281,15 @@ questions:
       recovery look like?
     answers:
       - text: >-
-          Restore from automatic backups we've actually tested, including
+          Restore from automatic backups we’ve actually tested, including
           a copy kept offline or offsite
         points: 3
-      - text: "We have automatic backups, but we've never tested a restore"
+      - text: "We have automatic backups, but we’ve never tested a restore"
         points: 2
       - text: "Some things get backed up manually now and then"
         points: 1
         risk: true
-      - text: "There's no real backup — we'd lose the files"
+      - text: "There’s no real backup — we’d lose the files"
         points: 0
         risk: true
 
@@ -329,10 +329,10 @@ questions:
           remotely wiped
         points: 3
       - text: >-
-          Devices are locked and mostly encrypted, but there's no remote
+          Devices are locked and mostly encrypted, but there’s no remote
           wipe
         points: 2
-      - text: "Devices have a PIN or password, and that's about it"
+      - text: "Devices have a PIN or password, and that’s about it"
         points: 1
         risk: true
       - text: >-
@@ -353,13 +353,13 @@ questions:
           already had on file
         points: 3
       - text: >-
-          We'd be suspicious and probably double-check, but there's no
+          We’d be suspicious and probably double-check, but there’s no
           set rule
         points: 2
       - text: "It would depend entirely on who read the email that day"
         points: 1
         risk: true
-      - text: "We'd likely update the details and pay — it looks legitimate"
+      - text: "We’d likely update the details and pay — it looks legitimate"
         points: 0
         risk: true
 
@@ -395,13 +395,13 @@ questions:
       Is there any written guidance — even a single page — on how your
       business handles security (passwords, devices, data)?
     answers:
-      - text: "Yes — it's written down, and staff actually see it when they join"
+      - text: "Yes — it’s written down, and staff actually see it when they join"
         points: 3
       - text: >-
-          There's something written, but it's out of date or rarely
+          There’s something written, but it’s out of date or rarely
           referenced
         points: 2
-      - text: "It's understood verbally — nothing is written down"
+      - text: "It’s understood verbally — nothing is written down"
         points: 1
         risk: true
       - text: "No — everyone handles security their own way"
@@ -441,7 +441,7 @@ questions:
         points: 3
       - text: "Some staff have, informally or ad hoc"
         points: 2
-      - text: "We've mentioned it in passing, but nothing structured"
+      - text: "We’ve mentioned it in passing, but nothing structured"
         points: 1
         risk: true
       - text: "No training of any kind so far"
@@ -467,7 +467,7 @@ questions:
       - text: "Just whatever came with the email service by default"
         points: 1
         risk: true
-      - text: "I don't know what any of that is"
+      - text: "I don’t know what any of that is"
         points: 0
         risk: true
 
@@ -482,12 +482,12 @@ questions:
     answers:
       - text: >-
           Yes — a written incident response plan with named owners, and
-          we've walked through it
+          we’ve walked through it
         points: 3
-      - text: "A rough plan exists, but it's never been rehearsed"
+      - text: "A rough plan exists, but it’s never been rehearsed"
         points: 2
       - text: >-
-          We'd figure it out as we went, leaning on whoever knows the
+          We’d figure it out as we went, leaning on whoever knows the
           most
         points: 1
         risk: true
@@ -504,9 +504,9 @@ questions:
     answers:
       - text: "Yes, and we meet the security controls the policy requires"
         points: 3
-      - text: "Yes, but I couldn't say what the policy actually requires"
+      - text: "Yes, but I couldn’t say what the policy actually requires"
         points: 2
-      - text: "We've looked into it but never purchased"
+      - text: "We’ve looked into it but never purchased"
         points: 1
         risk: true
       - text: "No cyber coverage"
@@ -531,7 +531,7 @@ questions:
       - text: "We assume reputable vendors are fine"
         points: 1
         risk: true
-      - text: "We've never considered vendor security"
+      - text: "We’ve never considered vendor security"
         points: 0
         risk: true
 
@@ -547,10 +547,10 @@ questions:
           are rare
         points: 3
       - text: >-
-          Roughly role-based, but reviews don't happen and old access
+          Roughly role-based, but reviews don’t happen and old access
           accumulates
         points: 2
-      - text: "Most staff can reach most things; it hasn't caused a problem yet"
+      - text: "Most staff can reach most things; it hasn’t caused a problem yet"
         points: 1
         risk: true
       - text: "Nearly everyone has admin-level access somewhere"
@@ -561,7 +561,7 @@ questions:
     category: endpoint_protection
     segments: [growing]
     text: >-
-      What's running on company computers to detect and stop malware?
+      What’s running on company computers to detect and stop malware?
     answers:
       - text: >-
           Managed EDR/endpoint protection on every device, with alerts
@@ -574,7 +574,7 @@ questions:
       - text: "The built-in or free antivirus that came with the machine"
         points: 1
         risk: true
-      - text: "I'm not sure anything is installed or running"
+      - text: "I’m not sure anything is installed or running"
         points: 0
         risk: true
 
@@ -589,10 +589,10 @@ questions:
       - text: "Yes — we know our obligations and audit ourselves against them"
         points: 3
       - text: >-
-          We know they exist, but haven't formally verified that we
+          We know they exist, but haven’t formally verified that we
           comply
         points: 2
-      - text: "There probably are obligations, but we've never mapped them"
+      - text: "There probably are obligations, but we’ve never mapped them"
         points: 1
         risk: true
       - text: "No idea what applies to us"
@@ -610,12 +610,12 @@ questions:
           Recurring — at least annually, with periodic phishing
           simulations
         points: 3
-      - text: "It's happened more than once, but with no fixed schedule"
+      - text: "It’s happened more than once, but with no fixed schedule"
         points: 2
       - text: "One-time training, a while ago"
         points: 1
         risk: true
-      - text: "It hasn't happened"
+      - text: "It hasn’t happened"
         points: 0
         risk: true
 
@@ -627,7 +627,7 @@ ctas:
     exposed:
       heading: "Start with the 10-point security checklist"
       body: >-
-        You don't need an IT department to close these gaps — most of
+        You don’t need an IT department to close these gaps — most of
         them take an evening. Our free checklist walks you through the
         fixes in priority order.
       buttonLabel: "Get the free checklist"
@@ -635,19 +635,19 @@ ctas:
     reactive:
       heading: "Close the last gaps with the security checklist"
       body: >-
-        You're closer than most — the checklist will help you knock out
+        You’re closer than most — the checklist will help you knock out
         the remaining weak spots in priority order, no jargon involved.
       buttonLabel: "Get the free checklist"
       buttonHref: "/security-assessment/checklist"
     managed:
       heading: "Keep sharpening"
       body: >-
-        You're in good shape. Our blog covers practical security topics
+        You’re in good shape. Our blog covers practical security topics
         for businesses like yours — worth a skim now and then.
       buttonLabel: "Browse the resources"
       buttonHref: "/blog"
     resilient:
-      heading: "You're ahead of the pack — stay there"
+      heading: "You’re ahead of the pack — stay there"
       body: >-
         Posture like yours is rare. Follow along with our practical
         security writing to keep it that way.
@@ -657,7 +657,7 @@ ctas:
     exposed:
       heading: "Get the checklist — and a second pair of eyes"
       body: >-
-        Start with our free 10-point checklist. If you'd rather have
+        Start with our free 10-point checklist. If you’d rather have
         someone walk your setup with you, a no-pressure consultation
         takes half an hour.
       buttonLabel: "Get the free checklist"
@@ -676,14 +676,14 @@ ctas:
     managed:
       heading: "Keep the momentum"
       body: >-
-        You're doing the fundamentals well. Our blog digs into the
+        You’re doing the fundamentals well. Our blog digs into the
         next-level topics — worth following as you grow.
       buttonLabel: "Browse the resources"
       buttonHref: "/blog"
     resilient:
       heading: "Strong work — keep it maintained"
       body: >-
-        You're well ahead of most teams your size. Follow our resources
+        You’re well ahead of most teams your size. Follow our resources
         to stay current as threats shift.
       buttonLabel: "Browse the resources"
       buttonHref: "/blog"
@@ -693,13 +693,13 @@ ctas:
       body: >-
         At your size, these gaps are the kind attackers and insurers both
         notice. A structured risk assessment gives you a prioritized,
-        costed plan — book a call and we'll set it up.
+        costed plan — book a call and we’ll set it up.
       buttonLabel: "Book a risk assessment"
       buttonHref: "/#contact"
     reactive:
       heading: "Book a risk assessment"
       body: >-
-        You've outgrown ad-hoc security. A structured risk assessment
+        You’ve outgrown ad-hoc security. A structured risk assessment
         turns the gaps below into a prioritized, costed plan for the
         next two quarters.
       buttonLabel: "Book a risk assessment"
@@ -707,15 +707,15 @@ ctas:
     managed:
       heading: "Book a call to pressure-test your setup"
       body: >-
-        You're in good shape — a short call with our team can validate
-        what's working and flag anything your growth is about to strain.
+        You’re in good shape — a short call with our team can validate
+        what’s working and flag anything your growth is about to strain.
       buttonLabel: "Book a call"
       buttonHref: "/#contact"
     resilient:
       heading: "Talk shop with us"
       body: >-
-        Posture like yours usually means someone's doing things right.
-        If you ever want a second opinion or co-managed support, we're
+        Posture like yours usually means someone’s doing things right.
+        If you ever want a second opinion or co-managed support, we’re
         easy to talk to.
       buttonLabel: "Book a call"
       buttonHref: "/#contact"
@@ -726,7 +726,7 @@ ctas:
 # DRAFT, pending sales sign-off (same status as the quiz copy above).
 # Flip `status` to "approved" once sales has signed off.
 #
-# Everything under `sdr` is for the SDR's private console tab only. The
+# Everything under `sdr` is for the SDR’s private console tab only. The
 # loader splits it off before the public quiz sees the config, so none of
 # it ever reaches /security-assessment or the shared presenter tab.
 #
@@ -759,11 +759,11 @@ sdr:
         A habit of checking unexpected requests through a second channel
         stops most of it.
       probe: >-
-        Has anyone on the team clicked something they shouldn't have? What
+        Has anyone on the team clicked something they shouldn’t have? What
         happened next, and who did they tell?
     backups:
       whyItMatters: >-
-        Ransomware often goes after backups too. A backup you've never
+        Ransomware often goes after backups too. A backup you’ve never
         restored from is a hope, not a plan, and an offsite copy is what
         gets you back to work.
       probe: >-
@@ -774,7 +774,7 @@ sdr:
         Many attacks use holes that already have a fix. Machines that put
         off updates are the easy targets attackers scan for.
       probe: >-
-        Is anyone running an older version of Windows, or software you've
+        Is anyone running an older version of Windows, or software you’ve
         been told is out of support?
     device_security:
       whyItMatters: >-
@@ -787,15 +787,15 @@ sdr:
     invoice_fraud:
       whyItMatters: >-
         Fake "our banking details changed" emails cost businesses real
-        money, and once it's sent it can be hard to get back. A call-back
+        money, and once it’s sent it can be hard to get back. A call-back
         rule costs nothing.
       probe: >-
         Who can approve a payment or a change to banking details? Has a
         request like this ever come in?
     cloud_accounts:
       whyItMatters: >-
-        Shared logins mean you can't tell who did what, and you can't
-        remove one person's access without changing it for everyone.
+        Shared logins mean you can’t tell who did what, and you can’t
+        remove one person’s access without changing it for everyone.
       probe: >-
         Are there any shared logins left, like an "office@" or "admin"
         account several people use?
@@ -820,7 +820,7 @@ sdr:
         click.
       probe: >-
         Would your team know how to report a suspicious email, and who
-        they'd report it to?
+        they’d report it to?
     email_security:
       whyItMatters: >-
         Without SPF, DKIM and DMARC, anyone can send email that looks like
@@ -834,15 +834,15 @@ sdr:
         one-page plan with names on it beats working it out under
         pressure.
       probe: >-
-        If you found an attacker in your email tomorrow, who's the first
-        person you'd call?
+        If you found an attacker in your email tomorrow, who’s the first
+        person you’d call?
     cyber_insurance:
       whyItMatters: >-
         Insurers now set conditions like MFA, backups and EDR. If the
-        controls aren't in place, a claim can be denied.
+        controls aren’t in place, a claim can be denied.
       probe: >-
         When does your policy renew, and did the last application ask
-        security questions you weren't sure how to answer?
+        security questions you weren’t sure how to answer?
     vendor_risk:
       whyItMatters: >-
         Every vendor with access to your systems is part of your security.
@@ -909,7 +909,7 @@ sdr:
         propose: >-
           Book a 30-minute walkthrough of their setup, then propose
           onboarding to managed IT with MFA, backups and device management
-          as the first month's work.
+          as the first month’s work.
         service: "Managed IT, Standard plan"
       reactive:
         propose: >-
@@ -923,7 +923,7 @@ sdr:
         service: "Managed IT, Standard plan"
       resilient:
         propose: >-
-          Offer a second opinion on anything they're unsure of, and
+          Offer a second opinion on anything they’re unsure of, and
           co-managed support if their IT person is stretched.
         service: "Co-managed IT support"
     growing:
@@ -934,12 +934,12 @@ sdr:
         service: "Security risk assessment, then Managed IT, Premium plan"
       reactive:
         propose: >-
-          Book a security risk assessment to turn today's gaps into a
+          Book a security risk assessment to turn today’s gaps into a
           two-quarter plan, with a proposal for managed IT alongside it.
         service: "Security risk assessment, then Managed IT, Premium plan"
       managed:
         propose: >-
-          Book a call to pressure-test the setup against their insurer's
+          Book a call to pressure-test the setup against their insurer’s
           and clients' requirements, and look at what growth will strain.
         service: "Security risk assessment"
       resilient:
@@ -1031,11 +1031,11 @@ sdr:
         - "$250–$1,000 a month"
         - "$1,000–$3,000 a month"
         - "Over $3,000 a month"
-        - "Haven't thought about it yet"
+        - "Haven’t thought about it yet"
     - id: agreed_next_step
       group: closing
       kind: choice
-      text: "What's the next step we've agreed on?"
+      text: "What’s the next step we’ve agreed on?"
       choices:
         - "Book a follow-up call or walkthrough"
         - "Send a proposal or quote"

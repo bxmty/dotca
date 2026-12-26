@@ -30,7 +30,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
       {
         icon: "building",
         title: "Protect Building Designs & Blueprints",
-        body: "Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm's and clients' architectural assets.",
+        body: "Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm’s and clients' architectural assets.",
       },
       {
         icon: "clock",
@@ -126,7 +126,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         question:
           "How quickly can you implement IT services for our architecture firm?",
         answer:
-          "Most architecture firms can be up and running with our IT services within 1-2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Comprehensive Cloud Stack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.",
+          "Most architecture firms can be up and running with our IT services within 1–2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Comprehensive Cloud Stack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.",
       },
       {
         question:
