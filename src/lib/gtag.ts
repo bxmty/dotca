@@ -38,7 +38,7 @@ export const initGA = () => {
 
   // Check if gtag is already available (script might be loaded)
   if (typeof window.gtag === "function") {
-    console.log("GA script already loaded, configuring directly...");
+    console.log("GA script already loaded, configuring directly…");
     try {
       configureGA(measurementId);
     } catch (error) {

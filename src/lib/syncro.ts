@@ -677,7 +677,7 @@ function describeNewHireContact(result: CreateNewHireContactResult): string {
       return `possible existing contact #${result.contact.id} ${result.contact.url}. No contact was created or changed.`;
     default:
       return mayHaveCreatedContact(result.failure)
-        ? "may not have been created. A Boximity technician will check the organization's contacts before adding one."
+        ? "may not have been created. A Boximity technician will check the organization’s contacts before adding one."
         : "not created. A Boximity technician will add it manually.";
   }
 }
@@ -693,7 +693,7 @@ export function formatNewHireContactNote(
 ): string {
   return [
     "Note for Boximity technicians (the requester does not need to do anything)",
-    `New hire's Syncro contact: ${describeNewHireContact(result)}`,
+    `New hire’s Syncro contact: ${describeNewHireContact(result)}`,
   ].join("\n");
 }
 

@@ -318,7 +318,7 @@ describe("POST /api/lead-magnet", () => {
     const multiSlug = "multi-asset-fixture-guide";
     const files = [
       ["multi-asset-fixture-staff.pdf", "Download the staff page"],
-      ["multi-asset-fixture-notes.pdf", "Download the owner's notes"],
+      ["multi-asset-fixture-notes.pdf", "Download the owner’s notes"],
       ["multi-asset-fixture-staff.docx", "Download the Word version"],
     ];
 

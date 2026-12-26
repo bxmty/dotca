@@ -117,7 +117,7 @@ export default function StripeWrapper({
   if (isLoading) {
     return (
       <p role="status" className="m-0 py-3 font-mono text-label text-muted">
-        Loading payment form...
+        Loading payment form…
       </p>
     );
   }

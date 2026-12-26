@@ -67,7 +67,7 @@ describe("getLeadMagnetBySlug", () => {
     );
   });
 
-  it("leaves the optional keys off a magnet that doesn't set them", () => {
+  it("leaves the optional keys off a magnet that doesn’t set them", () => {
     mockReadFileSync.mockReturnValue(leadMagnetFile({ published: true }));
 
     expect(getLeadMagnetBySlug("test-guide")?.frontmatter).toStrictEqual({
@@ -175,7 +175,7 @@ describe("multiple assets", () => {
         "  - file: rule-staff.pdf",
         "    label: Download the one-page rule",
         "  - file: rule-owner-notes.pdf",
-        "    label: Download the owner's notes",
+        "    label: Download the owner’s notes",
         "  - file: rule-staff.docx",
         "    label: Download the Word version",
       ]),
@@ -189,7 +189,7 @@ describe("multiple assets", () => {
       assetLabel: "Download the one-page rule",
       assets: [
         { file: "rule-staff.pdf", label: "Download the one-page rule" },
-        { file: "rule-owner-notes.pdf", label: "Download the owner's notes" },
+        { file: "rule-owner-notes.pdf", label: "Download the owner’s notes" },
         { file: "rule-staff.docx", label: "Download the Word version" },
       ],
     });

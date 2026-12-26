@@ -271,10 +271,8 @@ describe("OnboardingPage Component", () => {
     );
 
     // Check if button shows submitting state
-    expect(screen.getByText("Submitting...")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Submitting.../i }),
-    ).toBeDisabled();
+    expect(screen.getByText("Submitting…")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Submitting…/i })).toBeDisabled();
   });
 
   it.each([
@@ -282,7 +280,7 @@ describe("OnboardingPage Component", () => {
     [500, "Failed to process onboarding data"],
     [503, SERVICE_UNAVAILABLE_MESSAGE],
   ])(
-    "shows the server's %i error text as sent and keeps step 3 open",
+    "shows the server’s %i error text as sent and keeps step 3 open",
     async (status, error) => {
       (global.fetch as jest.Mock).mockImplementationOnce(() =>
         Promise.resolve({
@@ -329,7 +327,7 @@ describe("OnboardingPage Component", () => {
     ).toBeInTheDocument();
   });
 
-  it("falls back to its own copy when the server's error text is empty", async () => {
+  it("falls back to its own copy when the server’s error text is empty", async () => {
     (global.fetch as jest.Mock).mockImplementationOnce(() =>
       Promise.resolve({
         ok: false,
@@ -477,13 +475,13 @@ describe("OnboardingPage Component", () => {
       });
     }
 
-    it("offers an unticked checkbox naming what they'll receive", () => {
+    it("offers an unticked checkbox naming what they’ll receive", () => {
       render(<OnboardingPage />);
       goToItEnvironmentStep();
 
       expect(
         screen.getByRole("checkbox", {
-          name: "Send me Boximity's monthly security brief and occasional tips and offers",
+          name: "Send me Boximity’s monthly security brief and occasional tips and offers",
         }),
       ).not.toBeChecked();
     });

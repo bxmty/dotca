@@ -18,6 +18,10 @@ jest.mock("react-markdown", () => ({
   default: ({ children }: { children: string }) => <div>{children}</div>,
 }));
 jest.mock("remark-gfm", () => ({ __esModule: true, default: () => {} }));
+jest.mock("remark-smartypants", () => ({
+  __esModule: true,
+  default: () => {},
+}));
 
 const FIXTURE_DIR = path.join(__dirname, "fixtures", "lead-magnets");
 const originalEnv = process.env;
@@ -71,7 +75,7 @@ describe("/blog/[slug] page CTA", () => {
     }
   });
 
-  it("offers the assessment when the post's magnet is unpublished", async () => {
+  it("offers the assessment when the post’s magnet is unpublished", async () => {
     jest.spyOn(console, "warn").mockImplementation(() => {});
     mockGetBlogPostBySlug.mockReturnValue(
       postWithCta({ type: "lead-magnet", slug: "unpublished-fixture-guide" }),

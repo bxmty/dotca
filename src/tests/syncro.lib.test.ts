@@ -55,7 +55,7 @@ describe("createLead", () => {
     jest.restoreAllMocks();
   });
 
-  it("posts the lead to the account's Leads endpoint and returns its id", async () => {
+  it("posts the lead to the account’s Leads endpoint and returns its id", async () => {
     const fetchMock = mockFetchResponse({
       status: 200,
       body: { lead: { id: 4242 } },
@@ -136,7 +136,7 @@ describe("createLead", () => {
     expect(sentBody(fetchMock)).toMatchObject(nameFields);
   });
 
-  it("sends no amount for a lead that isn't a paid signup", async () => {
+  it("sends no amount for a lead that isn’t a paid signup", async () => {
     const fetchMock = mockFetchResponse({ status: 200, body: {} });
 
     await createLead(contactLead);
@@ -146,7 +146,7 @@ describe("createLead", () => {
     );
   });
 
-  it("maps the contact onto Syncro's lead fields", async () => {
+  it("maps the contact onto Syncro’s lead fields", async () => {
     const fetchMock = mockFetchResponse({ status: 200, body: { lead: {} } });
 
     await createLead({ ...contactLead, name: "Ada King Lovelace" });
@@ -268,7 +268,7 @@ describe("createLead", () => {
     );
   });
 
-  it("reports a 4xx as a rejection with Syncro's status and message", async () => {
+  it("reports a 4xx as a rejection with Syncro’s status and message", async () => {
     mockFetchResponse({
       status: 422,
       body: { message: ["Email is invalid"] },
@@ -425,7 +425,7 @@ describe("describeSyncroWriteOutcome", () => {
       },
       "unreachable (missing_config)",
     ],
-  ])("summarises %o without Syncro's message", (result, expected) => {
+  ])("summarises %o without Syncro’s message", (result, expected) => {
     expect(describeSyncroWriteOutcome(result)).toBe(expected);
   });
 });

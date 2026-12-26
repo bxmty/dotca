@@ -183,7 +183,7 @@ describe("sitemap", () => {
     ).toBeUndefined();
   });
 
-  it("lists a tag archive per tag, dated by that tag's newest post", () => {
+  it("lists a tag archive per tag, dated by that tag’s newest post", () => {
     getAllTagsMock.mockReturnValue(["Cloud Security", "Backups"]);
     getBlogPostsByTagMock.mockImplementation((tag: string) =>
       tag === "Cloud Security"

@@ -27,7 +27,7 @@ describe("calculateMedian", () => {
 });
 
 describe("isDarkRender", () => {
-  it("should accept Bootstrap's dark body background", () => {
+  it("should accept Bootstrap’s dark body background", () => {
     expect(
       isDarkRender({
         bodyBackgroundColor: "rgb(33, 37, 41)",

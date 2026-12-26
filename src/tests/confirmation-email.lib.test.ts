@@ -93,7 +93,7 @@ describe("sendConfirmationEmail", () => {
     );
   });
 
-  it("passes the signup's install link as INSTALL_URL", async () => {
+  it("passes the signup’s install link as INSTALL_URL", async () => {
     await sendConfirmationEmail({
       formType: "onboarding",
       email: "jane@example.com",

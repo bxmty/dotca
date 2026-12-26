@@ -21,7 +21,7 @@ describe("traceContourRings", () => {
     }
   });
 
-  it("starts each ring on the hill's east side, stretched 1.25x across", () => {
+  it("starts each ring on the hill’s east side, stretched 1.25x across", () => {
     // Ring k=4 (radius 32): at t=0 wobble = 1 + 0.13 sin(seed + 0.68)
     // + 0.07 sin(1.9 seed - 0.44) + 0.04 sin(1.2) with seed 0.6
     // = 1.20692...; x = 100 + 32 * 1.20692 * 1.25 = 148.28.

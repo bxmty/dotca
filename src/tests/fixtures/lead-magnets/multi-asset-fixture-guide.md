@@ -7,7 +7,7 @@ assetFiles:
   - file: multi-asset-fixture-staff.pdf
     label: "Download the staff page"
   - file: multi-asset-fixture-notes.pdf
-    label: "Download the owner's notes"
+    label: "Download the owner’s notes"
   - file: multi-asset-fixture-staff.docx
     label: "Download the Word version"
 ---

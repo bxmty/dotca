@@ -34,7 +34,7 @@ describe("SDR link token", () => {
     process.env = originalEnv;
   });
 
-  it("verifies and reads back the SDR's name", () => {
+  it("verifies and reads back the SDR’s name", () => {
     const token = signSdrToken({ name: "Alex Doe" });
 
     expect(verifySdrToken(token)).toEqual({

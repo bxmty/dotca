@@ -1,5 +1,5 @@
 ---
-title: "If Your Small Business Website Lacks This One Protection, Then You're Practically Inviting Hackers In"
+title: "If Your Small Business Website Lacks This One Protection, Then You’re Practically Inviting Hackers In"
 description: "The difference is just one letter!"
 date: "2025-05-07"
 author: "Boximity Team"

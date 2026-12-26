@@ -70,7 +70,7 @@ const content: ServiceLandingContent = {
         coverageNote: "Onsite and remote support",
       },
     ],
-    footer: "Don't see your city?",
+    footer: "Don’t see your city?",
     ctaLabel: "Check Service Availability",
   },
   faq: {

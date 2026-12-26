@@ -3,7 +3,7 @@ import "@testing-library/jest-dom";
 import PageHero from "@/app/components/PageHero";
 
 describe("PageHero", () => {
-  it("leads with the page's h1, then the muted lead", () => {
+  it("leads with the page’s h1, then the muted lead", () => {
     const { container } = render(
       <PageHero
         heading="Technology Solutions That Fit Your Budget"
@@ -155,7 +155,7 @@ describe("PageHero", () => {
       expect(section.textContent).toMatch(/^IT that just works/);
     });
 
-    it("hides the aside below lg, so callers needn't", () => {
+    it("hides the aside below lg, so callers needn’t", () => {
       render(
         <PageHero
           heading="IT that just works"

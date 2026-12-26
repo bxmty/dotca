@@ -35,7 +35,7 @@ export const ontarioContent: ServiceLandingContent = {
       {
         icon: "dollar",
         title: "Control Costs",
-        body: "Predictable monthly pricing with our managed IT services Ontario eliminates unexpected IT expenses. Know exactly what you'll pay each month without surprise repair bills or emergency IT support costs.",
+        body: "Predictable monthly pricing with our managed IT services Ontario eliminates unexpected IT expenses. Know exactly what you’ll pay each month without surprise repair bills or emergency IT support costs.",
       },
       {
         icon: "trend",
@@ -115,7 +115,7 @@ export const ontarioContent: ServiceLandingContent = {
         emoji: "🏢",
         name: "Toronto",
         description:
-          "Firms across the GTA with several business systems that don't talk to each other, connected and supported by one team.",
+          "Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.",
         coverageNote: "Onsite and remote support",
       },
       {
@@ -141,7 +141,7 @@ export const ontarioContent: ServiceLandingContent = {
       },
     ],
     footer:
-      "Don't see your city? We serve all of Ontario with our managed IT services.",
+      "Don’t see your city? We serve all of Ontario with our managed IT services.",
     ctaLabel: "Check Service Availability",
   },
   faq: {
@@ -157,7 +157,7 @@ export const ontarioContent: ServiceLandingContent = {
         question:
           "How quickly can you start providing managed IT services Ontario?",
         answer:
-          "Most Ontario businesses can be up and running with our managed IT services within 1-2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then implement our Comprehensive Cloud Stack solution. For urgent security concerns or critical issues, we can often provide immediate emergency support while the full implementation is underway.",
+          "Most Ontario businesses can be up and running with our managed IT services within 1–2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then implement our Comprehensive Cloud Stack solution. For urgent security concerns or critical issues, we can often provide immediate emergency support while the full implementation is underway.",
       },
       {
         question:
@@ -167,7 +167,7 @@ export const ontarioContent: ServiceLandingContent = {
       },
       {
         question:
-          "What happens if there's an IT emergency outside business hours?",
+          "What happens if there’s an IT emergency outside business hours?",
         answer:
           "Our managed IT services Ontario include 24/7 proactive monitoring, which means we often detect and resolve issues before they become emergencies. For true emergencies, we provide after-hours support through our on-call technician network. Critical business systems are prioritized, and we work to minimize downtime and business impact.",
       },
@@ -183,8 +183,8 @@ export const ontarioContent: ServiceLandingContent = {
       "Ready to Transform Your Ontario Business with Managed IT Services?",
     lead: (
       <>
-        We&apos;re a young Ontario MSP building our client base — here&apos;s
-        exactly what that means for you:{" "}
+        We’re a young Ontario MSP building our client base — here’s exactly what
+        that means for you:{" "}
         <TextLink href="/#process">see our approach</TextLink>. Start with a
         free IT assessment today.
       </>

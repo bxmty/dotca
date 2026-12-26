@@ -30,7 +30,7 @@ Billing waits while paperwork is retyped before it can go out.
 
 ### Nothing you can automate
 
-The systems don't talk, so there is nothing for automation to connect.
+The systems don’t talk, so there is nothing for automation to connect.
 
 ### Wasted Time
 
@@ -62,18 +62,18 @@ Outline staff in a contact list including job functions, contact information, an
 
 ### 02 — Review Your Current IT Investment
 
-Submit your past year's IT spend and information about your most recent technology purchases.
+Submit your past year’s IT spend and information about your most recent technology purchases.
 
 ### 03 — Simple Setup
 
-We'll email installation instructions for our management tool to your team, ensuring all systems are properly configured.
+We’ll email installation instructions for our management tool to your team, ensuring all systems are properly configured.
 
 ## What changes when your systems connect
 
 - **Data entered once.** It reaches dispatch, accounting and the CRM without retyping.
 - **Invoices go out the day the job closes**, not when someone finds time to key it in.
 - **Mistakes get caught by your systems** before the customer sees them.
-- **Nothing stalls when someone is away:** the process lives in the systems, not in one person's head.
+- **Nothing stalls when someone is away:** the process lives in the systems, not in one person’s head.
 - **One team owns the connections we build:** we monitor them, fix our side, and coordinate with the vendor when the cause is theirs.
 
 ## What disconnected systems cost you
@@ -92,13 +92,13 @@ Reference call available.
 
 ## Our Guarantees
 
-1. Every recommendation comes with a plain-language reason you can repeat back — if you can't, the conversation is free.
-2. No line item you weren't told about in advance — or that line item is free.
+1. Every recommendation comes with a plain-language reason you can repeat back — if you can’t, the conversation is free.
+2. No line item you weren’t told about in advance — or that line item is free.
 3. A free written second opinion on any vendor quote or existing IT contract.
 
 ## Take the First Step Today
 
-We're ready to help your firm connect its systems and run on technology that works, without the enterprise-level complexity or cost.
+We’re ready to help your firm connect its systems and run on technology that works, without the enterprise-level complexity or cost.
 
 ### Contact Us
 
@@ -114,7 +114,7 @@ hi@boximity.ca
 
 ### Book Your Consultation
 
-We'll contact you to schedule your session
+We’ll contact you to schedule your session
 
 **Name\***
 
@@ -124,4 +124,4 @@ We'll contact you to schedule your session
 
 [Book Your Consult]
 
-We'll reach out within one business day to schedule your consultation.
+We’ll reach out within one business day to schedule your consultation.

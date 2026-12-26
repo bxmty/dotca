@@ -67,7 +67,7 @@ export default function StripePaymentForm({
         onClick={handleConfirmPayment}
         disabled={!stripe || isLoading}
       >
-        {isLoading ? "Processing..." : "Complete Payment"}
+        {isLoading ? "Processing…" : "Complete Payment"}
       </Button>
     </div>
   );

@@ -115,7 +115,7 @@ function buildDiscoveryAnswerFields(
   const note = readNote(answer.note);
   if (isNotAsked === true) {
     if (choice !== undefined || note !== "") {
-      fail("A question marked not asked can't have an answer");
+      fail("A question marked not asked can’t have an answer");
     }
     return { [question.text]: NOT_ASKED };
   }

@@ -483,7 +483,7 @@ export default function SecurityAssessmentQuiz({
           {deliveryStatus === "sent" && (
             <StatusNote tone="ok" label="Saved">
               <p className="m-0">
-                Your results are with our team. We&apos;ll follow up at{" "}
+                Your results are with our team. We’ll follow up at{" "}
                 {leadFields.email.trim()}.
               </p>
             </StatusNote>

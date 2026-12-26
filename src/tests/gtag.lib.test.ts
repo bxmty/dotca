@@ -190,7 +190,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       initGA();
 
       expect(console.log).toHaveBeenCalledWith(
-        "GA script already loaded, configuring directly...",
+        "GA script already loaded, configuring directly…",
       );
       expect(mockGtag).toHaveBeenCalledWith("js", expect.any(Date));
     });

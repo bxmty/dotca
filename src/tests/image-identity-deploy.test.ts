@@ -211,7 +211,7 @@ const isDockerRunning =
 const shouldRunDockerSuite = isDockerRunning || Boolean(process.env.CI);
 if (!shouldRunDockerSuite) {
   console.warn(
-    "Skipping image-identity-deploy: Docker isn't running. Start Docker to run it.",
+    "Skipping image-identity-deploy: Docker isn’t running. Start Docker to run it.",
   );
 }
 const describeWithDocker = shouldRunDockerSuite ? describe : describe.skip;

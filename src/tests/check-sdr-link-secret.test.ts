@@ -41,7 +41,7 @@ describe("scripts/check-sdr-link-secret.sh", () => {
     },
   );
 
-  it("only warns for an environment that isn't deployed", () => {
+  it("only warns for an environment that isn’t deployed", () => {
     const { status, output } = runCheck("local", undefined);
 
     expect(status).toBe(0);

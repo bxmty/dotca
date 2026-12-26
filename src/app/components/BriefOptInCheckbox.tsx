@@ -10,7 +10,7 @@
  * caller starts its state at false.
  */
 export const BRIEF_OPT_IN_LABEL =
-  "Send me Boximity's monthly security brief and occasional tips and offers";
+  "Send me Boximity’s monthly security brief and occasional tips and offers";
 
 interface BriefOptInCheckboxProps {
   id: string;

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkSmartypants from "remark-smartypants";
 import { getAllLeadMagnets, getLeadMagnetBySlug } from "@/lib/lead-magnets";
 import LeadMagnetGate from "@/app/components/LeadMagnetGate";
 import { markdownComponents } from "@/app/components/markdownComponents";
@@ -60,7 +61,7 @@ export default async function ResourcePage({ params }: PageProps) {
       <div className="grid gap-10 border-t border-rule px-4 pt-10 md:px-7 lg:grid-cols-12">
         <article className="prose lg:col-span-7">
           <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
+            remarkPlugins={[remarkGfm, remarkSmartypants]}
             components={markdownComponents}
           >
             {magnet.content}

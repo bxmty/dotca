@@ -235,20 +235,20 @@ describe("sendLeadMagnetDeliveryEmail", () => {
     const { html, text } = mockSend.mock.calls[0][0];
     expect(text).toBe(
       [
-        "Here's your copy of The Test Guide:",
+        "Here’s your copy of The Test Guide:",
         "",
         "https://boximity.ca/api/lead-magnet/download?slug=test-guide&token=abc",
         "",
-        "The link works for 24 hours. If it has expired, enter your email on the guide's page again and we'll send a fresh one.",
+        "The link works for 24 hours. If it has expired, enter your email on the guide’s page again and we’ll send a fresh one.",
         "",
         "— Boximity",
       ].join("\n"),
     );
     expect(html).toBe(
       [
-        "<p>Here's your copy of <strong>The Test Guide</strong>:</p>",
+        "<p>Here’s your copy of <strong>The Test Guide</strong>:</p>",
         '<p><a href="https://boximity.ca/api/lead-magnet/download?slug=test-guide&amp;token=abc">Download The Test Guide</a></p>',
-        "<p>The link works for 24 hours. If it has expired, enter your email on the guide's page again and we'll send a fresh one.</p>",
+        "<p>The link works for 24 hours. If it has expired, enter your email on the guide’s page again and we’ll send a fresh one.</p>",
         "<p>— Boximity</p>",
       ].join("\n"),
     );
@@ -281,7 +281,7 @@ describe("sendLeadMagnetDeliveryEmail", () => {
           url: "https://boximity.ca/d?file=a",
         },
         {
-          label: "Download the owner's <notes>",
+          label: "Download the owner’s <notes>",
           url: "https://boximity.ca/d?file=b&x=1",
         },
       ],
@@ -290,22 +290,22 @@ describe("sendLeadMagnetDeliveryEmail", () => {
     const { html, text } = mockSend.mock.calls[0][0];
     expect(text).toBe(
       [
-        "Here's your copy of The Test Guide:",
+        "Here’s your copy of The Test Guide:",
         "",
         "Download the staff page: https://boximity.ca/d?file=a",
-        "Download the owner's <notes>: https://boximity.ca/d?file=b&x=1",
+        "Download the owner’s <notes>: https://boximity.ca/d?file=b&x=1",
         "",
-        "The links work for 24 hours. If they have expired, enter your email on the guide's page again and we'll send fresh ones.",
+        "The links work for 24 hours. If they have expired, enter your email on the guide’s page again and we’ll send fresh ones.",
         "",
         "— Boximity",
       ].join("\n"),
     );
     expect(html).toBe(
       [
-        "<p>Here's your copy of <strong>The Test Guide</strong>:</p>",
+        "<p>Here’s your copy of <strong>The Test Guide</strong>:</p>",
         '<p><a href="https://boximity.ca/d?file=a">Download the staff page</a></p>',
-        `<p><a href="https://boximity.ca/d?file=b&amp;x=1">Download the owner's &lt;notes&gt;</a></p>`,
-        "<p>The links work for 24 hours. If they have expired, enter your email on the guide's page again and we'll send fresh ones.</p>",
+        `<p><a href="https://boximity.ca/d?file=b&amp;x=1">Download the owner’s &lt;notes&gt;</a></p>`,
+        "<p>The links work for 24 hours. If they have expired, enter your email on the guide’s page again and we’ll send fresh ones.</p>",
         "<p>— Boximity</p>",
       ].join("\n"),
     );

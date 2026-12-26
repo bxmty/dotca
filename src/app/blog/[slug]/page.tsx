@@ -8,6 +8,7 @@ import JsonLd from "@/app/components/JsonLd";
 import { markdownComponents } from "@/app/components/markdownComponents";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkSmartypants from "remark-smartypants";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -85,7 +86,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         offer={resolveBlogOffer(post.frontmatter.cta)}
         content={
           <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
+            remarkPlugins={[remarkGfm, remarkSmartypants]}
             components={markdownComponents}
           >
             {post.content}

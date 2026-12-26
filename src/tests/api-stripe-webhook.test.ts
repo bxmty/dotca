@@ -277,7 +277,7 @@ describe("POST /api/stripe/webhook", () => {
     expect(NextResponse.json).toHaveBeenCalledWith({ received: true });
   });
 
-  it("keeps a non-CAD invoice's currency on the lead and the purchase event", async () => {
+  it("keeps a non-CAD invoice’s currency on the lead and the purchase event", async () => {
     mockConstructEvent.mockReturnValue({
       type: "invoice.payment_succeeded",
       data: { object: { ...paidInvoice, currency: "usd" } },
@@ -490,7 +490,7 @@ describe("POST /api/stripe/webhook", () => {
     expect(NextResponse.json).toHaveBeenCalledWith({ received: true });
   });
 
-  it("keeps the payer's details out of the failed-payment Sentry message", async () => {
+  it("keeps the payer’s details out of the failed-payment Sentry message", async () => {
     mockConstructEvent.mockReturnValueOnce({
       type: "invoice.payment_failed",
       data: {

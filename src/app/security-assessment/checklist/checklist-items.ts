@@ -17,7 +17,7 @@ export const securityChecklistItems: readonly SecurityChecklistItem[] = [
   {
     title: "Set up automatic, tested backups",
     detail:
-      "Automate backups of everything you can't afford to lose, keep at least one copy offsite or offline, and actually restore a file once a quarter to prove it works.",
+      "Automate backups of everything you can’t afford to lose, keep at least one copy offsite or offline, and actually restore a file once a quarter to prove it works.",
   },
   {
     title: "Let updates install themselves",

@@ -27,7 +27,7 @@ function buildLinkExpiredResponse(slug: string): Response {
 <head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Download link expired</title></head>
 <body>
 <h1>This download link has expired</h1>
-<p>Download links last 24 hours. <a href="${resourcePath}">Re-enter your email</a> and we'll send you a fresh one.</p>
+<p>Download links last 24 hours. <a href="${resourcePath}">Re-enter your email</a> and we’ll send you a fresh one.</p>
 </body>
 </html>`;
   return new Response(html, {

@@ -145,7 +145,7 @@ describe("GET /api/lead-magnet/download", () => {
     expect(logSpy).not.toHaveBeenCalled();
   });
 
-  it("returns 500 and alerts when the magnet's PDF is missing from disk", async () => {
+  it("returns 500 and alerts when the magnet’s PDF is missing from disk", async () => {
     const token = signLeadMagnetToken({ slug: SLUG, email: EMAIL });
     const realReadFileSync = fs.readFileSync;
     const readSpy = jest.spyOn(fs, "readFileSync").mockImplementation(((
@@ -173,7 +173,7 @@ describe("GET /api/lead-magnet/download", () => {
     }
   });
 
-  it("serves a single-asset magnet's file when the link names it", async () => {
+  it("serves a single-asset magnet’s file when the link names it", async () => {
     const token = signLeadMagnetToken({ slug: SLUG, email: EMAIL });
 
     const response = await download({
@@ -229,7 +229,7 @@ describe("GET /api/lead-magnet/download", () => {
     });
 
     it.each([
-      ["another magnet's file", "test-fixture-guide.pdf"],
+      ["another magnet’s file", "test-fixture-guide.pdf"],
       ["a traversal attempt", "../test-fixture-guide.md"],
       ["an empty name", ""],
     ])("returns 404 for %s", async (_name, file) => {
@@ -260,7 +260,7 @@ describe("GET /api/lead-magnet/download", () => {
       }
     });
 
-    it("refuses another magnet's token for each file", async () => {
+    it("refuses another magnet’s token for each file", async () => {
       const token = signLeadMagnetToken({ slug: SLUG, email: EMAIL });
 
       for (const file of [

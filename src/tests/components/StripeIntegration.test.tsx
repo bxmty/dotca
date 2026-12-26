@@ -72,7 +72,7 @@ describe("Stripe Integration", () => {
     );
 
     // Initially shows loading state
-    expect(screen.getByText("Loading payment form...")).toBeInTheDocument();
+    expect(screen.getByText("Loading payment form…")).toBeInTheDocument();
 
     // Wait for the subscription to be created
     await waitFor(() => {

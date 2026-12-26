@@ -1,6 +1,6 @@
 ---
 title: "What Enterprise-Grade Security Actually Means for Professional Services Firms"
-description: "You're Being Sold the Wrong Security Model"
+description: "You’re Being Sold the Wrong Security Model"
 date: "2026-02-04"
 author: "Boximity Team"
 tags:

@@ -126,7 +126,7 @@ describe("validateServiceRequest", () => {
     });
   });
 
-  it("formats the requester's phone as E.164", () => {
+  it("formats the requester’s phone as E.164", () => {
     const result = validateServiceRequest("joiner", {
       ...joinerFields,
       requesterPhone: "(289) 555-0123",
@@ -138,7 +138,7 @@ describe("validateServiceRequest", () => {
     });
   });
 
-  it("formats the new hire's personal phone as E.164", () => {
+  it("formats the new hire’s personal phone as E.164", () => {
     const result = validateServiceRequest("joiner", {
       ...joinerFields,
       newHirePersonalPhone: "(905) 555-0188",
@@ -179,7 +179,7 @@ describe("validateServiceRequest", () => {
   });
 
   it.each(["dana@client.example", "Dana@Client.Example"])(
-    "rejects the requester's email (%s) as the new hire's personal email",
+    "rejects the requester’s email (%s) as the new hire’s personal email",
     (newHirePersonalEmail) => {
       const result = validateServiceRequest("joiner", {
         ...joinerFields,
@@ -190,13 +190,13 @@ describe("validateServiceRequest", () => {
         ok: false,
         error: "Please check the highlighted fields and try again.",
         fieldErrors: {
-          newHirePersonalEmail: "enter the new hire's own email",
+          newHirePersonalEmail: "enter the new hire’s own email",
         },
       });
     },
   );
 
-  it("keeps a leaver request free of the new hire's personal contact details", () => {
+  it("keeps a leaver request free of the new hire’s personal contact details", () => {
     const result = validateServiceRequest("leaver", {
       ...leaverFields,
       newHirePersonalEmail: "dana@client.example",
@@ -215,15 +215,15 @@ describe("validateServiceRequest", () => {
     expect(result).toEqual({
       ok: false,
       error:
-        "Please fill in: Your name, Your email, Your phone, New hire's name, Start date, New hire's personal email, New hire's personal phone, Match the access of.",
+        "Please fill in: Your name, Your email, Your phone, New hire’s name, Start date, New hire’s personal email, New hire’s personal phone, Match the access of.",
       fieldErrors: {
         requesterName: "enter your name",
         requesterEmail: "enter your email",
         requesterPhone: "enter your phone",
-        newHireName: "enter the new hire's name",
+        newHireName: "enter the new hire’s name",
         startDate: "enter the start date",
-        newHirePersonalEmail: "enter the new hire's personal email",
-        newHirePersonalPhone: "enter the new hire's personal phone",
+        newHirePersonalEmail: "enter the new hire’s personal email",
+        newHirePersonalPhone: "enter the new hire’s personal phone",
         matchAccessOf: "enter whose access to match",
       },
     });
@@ -239,9 +239,9 @@ describe("validateServiceRequest", () => {
     expect(result).toEqual({
       ok: false,
       error:
-        "Please fill in: Departing employee's name, Departure type, Last working day, Cut access at.",
+        "Please fill in: Departing employee’s name, Departure type, Last working day, Cut access at.",
       fieldErrors: {
-        employeeName: "enter the departing employee's name",
+        employeeName: "enter the departing employee’s name",
         departureType: "choose a departure type",
         lastWorkingDay: "enter the last working day",
         accessCutoff: "enter when to cut access",
@@ -257,8 +257,8 @@ describe("validateServiceRequest", () => {
 
     expect(result).toEqual({
       ok: false,
-      error: "Please fill in: New hire's name.",
-      fieldErrors: { newHireName: "enter the new hire's name" },
+      error: "Please fill in: New hire’s name.",
+      fieldErrors: { newHireName: "enter the new hire’s name" },
     });
   });
 
@@ -270,7 +270,7 @@ describe("validateServiceRequest", () => {
 
     expect(result).toMatchObject({
       ok: false,
-      fieldErrors: { newHireName: "enter the new hire's name" },
+      fieldErrors: { newHireName: "enter the new hire’s name" },
     });
   });
 
@@ -392,9 +392,9 @@ describe("validateServiceRequest", () => {
 
     expect(result).toEqual({
       ok: false,
-      error: "Please fill in: New hire's name.",
+      error: "Please fill in: New hire’s name.",
       fieldErrors: {
-        newHireName: "enter the new hire's name",
+        newHireName: "enter the new hire’s name",
         requesterEmail: "enter the full address, like dana@company.ca",
       },
     });
@@ -431,7 +431,7 @@ function validRequest(mode: string, fields: unknown): ServiceRequest {
 }
 
 describe("formatServiceRequestSubject", () => {
-  it("names a joiner's new hire and start date", () => {
+  it("names a joiner’s new hire and start date", () => {
     const subject = formatServiceRequestSubject(
       validRequest("joiner", joinerFields),
     );
@@ -439,7 +439,7 @@ describe("formatServiceRequestSubject", () => {
     expect(subject).toBe("Joiner: Jane Doe, starts 2026-12-01");
   });
 
-  it("names a leaver's employee and last working day", () => {
+  it("names a leaver’s employee and last working day", () => {
     const subject = formatServiceRequestSubject(
       validRequest("leaver", leaverFields),
     );
@@ -459,11 +459,11 @@ describe("formatServiceRequestFields", () => {
       ["Your name", "Dana Office"],
       ["Your email", "dana@client.example"],
       ["Your phone", "+12895550123"],
-      ["New hire's name", "Jane Doe"],
+      ["New hire’s name", "Jane Doe"],
       ["Job title", "Bookkeeper"],
       ["Start date", "2026-12-01"],
-      ["New hire's personal email", "jane.doe@personal.example"],
-      ["New hire's personal phone", "+19055550188"],
+      ["New hire’s personal email", "jane.doe@personal.example"],
+      ["New hire’s personal phone", "+19055550188"],
       ["Match the access of", "Sam Existing"],
       ["Apps", "QuickBooks, Microsoft 365"],
       ["Licenses", "Microsoft 365 Business Premium"],
@@ -507,7 +507,7 @@ describe("formatServiceRequestFields", () => {
       ["Your name", "Dana Office"],
       ["Your email", "dana@client.example"],
       ["Your phone", "+12895550123"],
-      ["Departing employee's name", "John Roe"],
+      ["Departing employee’s name", "John Roe"],
       ["Departure type", "Involuntary"],
       ["Last working day", "2026-11-30"],
       ["Cut access at", "2026-11-30 17:00"],
@@ -535,7 +535,7 @@ describe("formatServiceRequestComment", () => {
         "Your phone: +12895550123",
         "",
         "Departing employee",
-        "Departing employee's name: John Roe",
+        "Departing employee’s name: John Roe",
         "Departure type: Involuntary",
         "",
         "Timing",
@@ -568,11 +568,11 @@ describe("formatServiceRequestComment", () => {
         "Your phone: +12895550123",
         "",
         "New hire",
-        "New hire's name: Jane Doe",
+        "New hire’s name: Jane Doe",
         "Job title: (not provided)",
         "Start date: 2026-12-01",
-        "New hire's personal email: jane.doe@personal.example",
-        "New hire's personal phone: +19055550188",
+        "New hire’s personal email: jane.doe@personal.example",
+        "New hire’s personal phone: +19055550188",
         "",
         "Access and equipment",
         "Match the access of: Sam Existing",

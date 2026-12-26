@@ -37,7 +37,7 @@ Project data lives in CAD/BIM and again in project accounting. We connect the tw
 
 ### Protect Building Designs & Blueprints
 
-Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm's and clients' architectural assets.
+Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm’s and clients' architectural assets.
 
 ### Never Miss Construction Deadlines
 
@@ -116,7 +116,7 @@ Our IT services for architecture firms are specifically designed for architectur
 
 ### How quickly can you implement IT services for our architecture firm?
 
-Most architecture firms can be up and running with our IT services within 1-2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Comprehensive Cloud Stack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.
+Most architecture firms can be up and running with our IT services within 1–2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Comprehensive Cloud Stack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.
 
 ### Do you understand building design intellectual property protection?
 

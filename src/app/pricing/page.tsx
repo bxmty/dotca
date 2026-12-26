@@ -12,14 +12,14 @@ import {
 
 const FAQ_ITEMS = [
   {
-    question: "What's included in the Password Manager?",
+    question: "What’s included in the Password Manager?",
     answer:
       "Our Password Manager includes secure credential storage, password generation, multi-factor authentication, and admin controls to manage team access to company accounts.",
   },
   {
     question: "How long does implementation typically take?",
     answer:
-      "For most small businesses, our Basic package can be implemented within 1-2 weeks, Standard within 3-5 weeks, and Premium within 5-7 weeks, depending on your team size and existing infrastructure.",
+      "For most small businesses, our Basic package can be implemented within 1–2 weeks, Standard within 3–5 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
   },
   {
     question: "Do these prices include all necessary software licenses?",
@@ -29,7 +29,7 @@ const FAQ_ITEMS = [
   {
     question: "What if my business needs change and I need to upgrade?",
     answer:
-      "You can upgrade your plan at any time. We'll prorate the difference and apply any unused portion of your current subscription to your new plan.",
+      "You can upgrade your plan at any time. We’ll prorate the difference and apply any unused portion of your current subscription to your new plan.",
   },
 ];
 

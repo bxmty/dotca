@@ -6,7 +6,7 @@ import LeadMagnetGate from "@/app/components/LeadMagnetGate";
 const UNAVAILABLE_COPY =
   "Service temporarily unavailable. Please contact us directly at hi@boximity.ca or (289) 539-0098.";
 const BRIEF_LABEL =
-  "Send me Boximity's monthly security brief and occasional tips and offers";
+  "Send me Boximity’s monthly security brief and occasional tips and offers";
 
 const mockFetch = global.fetch as jest.Mock;
 
@@ -164,7 +164,7 @@ describe("LeadMagnetGate", () => {
   it("unlocks one labelled link per file", async () => {
     const downloads = [
       { label: "Download the staff page", url: "/d?file=staff.pdf" },
-      { label: "Download the owner's notes", url: "/d?file=notes.pdf" },
+      { label: "Download the owner’s notes", url: "/d?file=notes.pdf" },
       { label: "Download the Word version", url: "/d?file=staff.docx" },
     ];
     mockFetch.mockImplementationOnce(() =>
