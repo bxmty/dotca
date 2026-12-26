@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 // The page frame for long-form copy: blog posts and the legal pages. The
-// article is the .prose scope (globals.css), left-aligned at a 66 ch measure.
+// article is the .prose scope (globals.css), left-aligned at a 56 ch measure.
 
 export default function ProsePage({ children }: { children: ReactNode }) {
   return (
