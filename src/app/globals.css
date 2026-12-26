@@ -40,6 +40,7 @@
     --cta-ink: #16171a;
     --fig: #7b99b6;
     --logo: #f8f9fb;
+    --band: #0a2342;
     --danger: #ff7a85;
     color-scheme: dark;
   }
@@ -70,8 +71,15 @@
   color: var(--hl);
 }
 
-/* The oxford band (footer): cultured logo, and band-fig focus rings and
- * accents at 6.80:1 instead of queen blue's 3.12:1. */
+/* Ink navy sits close to the Night ground, so the footer takes a top rule. */
+@media (prefers-color-scheme: dark) {
+  footer.bg-band {
+    border-top: 1px solid var(--band-rule);
+  }
+}
+
+/* The band (footer; oxford, ink navy in dark): cultured logo, and band-fig focus rings and
+ * accents on --band-fig instead of queen blue. */
 .bg-band {
   --logo: var(--band-ink);
   --fig: var(--band-fig);

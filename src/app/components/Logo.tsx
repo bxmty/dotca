@@ -1,6 +1,6 @@
 // Logo 2.0 horizontal lockup, from docs/design/logo/boximity-lockup.svg.
 // Painted with currentColor and coloured by the --logo token (oxford in
-// light, cultured in dark and on the oxford band), so it is visible in both
+// light, cultured in dark and on the band), so it is visible in both
 // schemes. Keep the path data in sync with the design snapshot.
 
 const VIEWBOX_WIDTH = 594.43;

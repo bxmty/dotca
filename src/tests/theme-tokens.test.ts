@@ -129,6 +129,16 @@ describe("Tailwind theme tokens", () => {
     expect(dark).toMatch(/color-scheme:\s*dark/);
   });
 
+  it("turns the band ink navy with a top rule in dark mode only", async () => {
+    const css = await buildCss([]);
+
+    expect(readRule(css, ":root")).toMatch(/--band:\s*#03194A/i);
+    expect(readDarkRootRule(css)).toMatch(/--band:\s*#0A2342/i);
+    expect(css).toMatch(
+      /prefers-color-scheme:\s*dark\)\s*\{\s*footer\.bg-band\s*\{\s*border-top:\s*1px solid var\(--band-rule\)/,
+    );
+  });
+
   it("keeps the periwinkle highlight the same in both schemes", async () => {
     const css = await buildCss([]);
 
@@ -146,7 +156,7 @@ describe("Tailwind theme tokens", () => {
     expect(island).toMatch(/color-scheme:\s*light/);
   });
 
-  it("colours the logo cultured and the focus accent band-fig on the oxford band", async () => {
+  it("colours the logo cultured and the focus accent band-fig on the band", async () => {
     const css = await buildCss([]);
 
     const band = readRule(css, ".bg-band");

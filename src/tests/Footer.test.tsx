@@ -13,11 +13,11 @@ afterEach(() => {
 });
 
 describe("Footer band", () => {
-  it("is an oxford band in both modes, with the cultured lockup", () => {
+  it("sits on the band tokens, with the cultured lockup", () => {
     render(<Footer />);
 
     const footer = screen.getByRole("contentinfo");
-    // bg-band is scheme-independent and re-points --logo and --fig
+    // bg-band re-points --logo and --fig
     // (focus rings) at the band tokens; see globals.css.
     expect(footer).toHaveClass("bg-band", "text-band-ink");
     expect(within(footer).getByRole("img", { name: "Boximity" })).toHaveClass(

@@ -315,6 +315,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 .endcta p{color:var(--muted);font-size:16px}
 
 /* footer */
+@media (prefers-color-scheme:dark){.foot{--band:#0A2342;border-top:1px solid var(--band-rule)}}
 .foot{background:var(--band);color:var(--band-ink);padding:32px 28px 22px;display:grid;gap:24px;--fig:var(--band-fig)}
 .foot .top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:start}
 .foot .lockup{color:var(--band-ink)}
@@ -397,7 +398,7 @@ pre.code i{font-style:normal;color:var(--muted)}
           <tr><th>FAQ</th><td class="m"><code>accordion</code> + Bootstrap Collapse</td><td class="m">/pricing, /services/*</td><td class="m"><code>&lt;details&gt;</code>. All items open independently, and the first one starts closed.</td></tr>
           <tr><th>Forms + status</th><td class="m"><code>form-control</code>, <code>form-check</code>, <code>form-select</code>, <code>alert-*</code></td><td class="m">/ (contact), /checkout, /onboarding, /checkout/confirmation</td><td class="m">Fields with 2 px corners and a 3:1 edge, inline errors, a 3-step progress bar. Q5 covers colour.</td></tr>
           <tr><th>Blog index + post</th><td class="m"><code>card</code>, <code>badge</code>, <code>bi bi-*</code> icons, <code>prose</code></td><td class="m">/blog, /blog/[slug], /blog/tag/[tag]</td><td class="m">Q4. Bootstrap Icons go away. The post gets a split header and a left meta rail.</td></tr>
-          <tr><th>Footer band <span class="st new">new</span></th><td class="m"><code>border-top</code> footer</td><td class="m">all (layout)</td><td class="m">Oxford band with the cultured lockup and grouped links, in both modes</td></tr>
+          <tr><th>Footer band <span class="st new">new</span></th><td class="m"><code>border-top</code> footer</td><td class="m">all (layout)</td><td class="m">Band with the cultured lockup and grouped links: oxford in light, ink navy in dark</td></tr>
         </tbody>
       </table></div>
       <p class="note">Not restyled: <code>/sentry-example-page</code> (internal). <code>/privacy-policy</code> and <code>/terms-of-service</code> use the post typography without the dek, the rail or the end CTA, in the plain 66 ch frame.</p>
@@ -756,10 +757,10 @@ pre.code i{font-style:normal;color:var(--muted)}
         </footer>
       </div>
       <ul class="rules">
-        <li><b>Band</b><span>Oxford in both modes, with the cultured lockup. This is the same plate as the social cards, so the footer and the OG image match.</span></li>
+        <li><b>Band</b><span>Oxford in light, ink navy <code>#0A2342</code> with a 1px top rule in dark, with the cultured lockup. In light it is the same plate as the social cards, which stay oxford.</span></li>
         <li><b>Links</b><span>Grouped columns. The service landing pages become discoverable from every route, which the SEO map also wants for internal linking.</span></li>
         <li><b>Build hash</b><span>Kept, as mono in <code>--band-fig</code>.</span></li>
-        <li><b>Focus</b><span>The band sets <code>--fig: var(--band-fig)</code>, so focus rings and accent underlines there are 6.80:1 on oxford instead of queen's 3.12:1.</span></li>
+        <li><b>Focus</b><span>The band sets <code>--fig: var(--band-fig)</code>, so focus rings and accent underlines there are 6.80:1 on oxford (6.34:1 on dark-mode ink navy <code>#0A2342</code>) instead of queen's 3.12:1.</span></li>
       </ul>
     </div>
   </section>

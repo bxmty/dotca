@@ -93,7 +93,7 @@ type UnboxLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
 };
 
 // The standout CTA: the button is a box. The lid carries the label; on hover
-// or focus it flips open on its back edge and the oxford interior says what
+// or focus it flips open on its back edge and the band-coloured interior says what
 // happens next. Only the lid is read aloud, the interior is decoration. Under
 // reduced motion the lid simply gives way, with no flip. Use it once per page,
 // at the end CTA: the Technical Manual rations its accents.
