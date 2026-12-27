@@ -70,7 +70,7 @@ export const ontarioContent: ServiceLandingContent = {
     heading: "Comprehensive Cloud Stack: Complete Managed IT Services Ontario",
     groups: [
       {
-        title: "🔒 Advanced Cybersecurity",
+        title: "Advanced Cybersecurity",
         items: [
           "Multi-layered protection against ransomware",
           "Advanced endpoint protection",
@@ -80,7 +80,7 @@ export const ontarioContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "⚡ 24/7 Proactive Monitoring",
+        title: "24/7 Proactive Monitoring",
         items: [
           "Real-time system monitoring",
           "Automated maintenance and updates",
@@ -89,7 +89,7 @@ export const ontarioContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "💾 Cloud Backup & Recovery",
+        title: "Cloud Backup & Recovery",
         items: [
           "Automated daily backups",
           "Secure off-site storage",
@@ -98,7 +98,7 @@ export const ontarioContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "🛠️ Unlimited Help Desk Support",
+        title: "Unlimited Help Desk Support",
         items: [
           "Phone, email, and chat support",
           "Remote troubleshooting",

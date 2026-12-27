@@ -76,7 +76,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
       "Comprehensive Cloud Stack: Complete IT Services for Architecture Firms",
     groups: [
       {
-        title: "🔒 Architecture Firm Cybersecurity",
+        title: "Architecture Firm Cybersecurity",
         items: [
           "Advanced protection against building design theft",
           "Secure CAD file and blueprint protection",
@@ -85,7 +85,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "⚡ 24/7 Proactive Monitoring",
+        title: "24/7 Proactive Monitoring",
         items: [
           "Real-time monitoring for CAD software and BIM tools",
           "Automated maintenance for architectural software",
@@ -94,7 +94,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "💾 Secure Building Design Backup & Recovery",
+        title: "Secure Building Design Backup & Recovery",
         items: [
           "Encrypted client building design backups",
           "CAD drawings and BIM model secure cloud storage",
@@ -103,7 +103,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "🛠️ Unlimited Help Desk Support",
+        title: "Unlimited Help Desk Support",
         items: [
           "Phone, email, and chat support for design teams",
           "Average 15-minute response time",

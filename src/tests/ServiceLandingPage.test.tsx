@@ -363,6 +363,18 @@ describe.each([
     );
   });
 
+  it("has no emoji in any card title", () => {
+    render(<Page />);
+
+    const titles = screen.getAllByRole("heading", { level: 3 });
+    expect(titles.length).toBeGreaterThan(0);
+    expect(
+      titles
+        .map((title) => title.textContent)
+        .filter((text) => /\p{Extended_Pictographic}/u.test(text!)),
+    ).toEqual([]);
+  });
+
   it("keeps the FAQPage JSON-LD unchanged", () => {
     const { container } = render(<Page />);
 
