@@ -99,6 +99,9 @@ test.describe("Paid Checkout Flow", () => {
   });
 });
 
+const LAYOUT_SHIFT_WINDOW_MS = 500;
+const MAX_CUMULATIVE_LAYOUT_SHIFT_SCORE = 0.02;
+
 // Measured on a production build; dev mode's timing hides or invents shifts.
 for (const viewport of [
   { width: 390, height: 844 },
@@ -113,7 +116,7 @@ for (const viewport of [
       await expect(page.getByTestId("continue-to-payment")).toBeAttached();
 
       const cumulativeShift = await page.evaluate(
-        () =>
+        (windowInMs) =>
           new Promise<number>((resolve) => {
             let total = 0;
             new PerformanceObserver((list) => {
@@ -124,15 +127,18 @@ for (const viewport of [
                 if (!entry.hadRecentInput) total += entry.value;
               }
             }).observe({ type: "layout-shift", buffered: true });
-            setTimeout(() => resolve(total), 500);
+            setTimeout(() => resolve(total), windowInMs);
           }),
+        LAYOUT_SHIFT_WINDOW_MS,
       );
 
       test.info().annotations.push({
         type: "CLS",
         description: String(cumulativeShift),
       });
-      expect(cumulativeShift).toBeLessThanOrEqual(0.02);
+      expect(cumulativeShift).toBeLessThanOrEqual(
+        MAX_CUMULATIVE_LAYOUT_SHIFT_SCORE,
+      );
     });
 
     // CLS ignores shifts right after a click, so watch the footer itself

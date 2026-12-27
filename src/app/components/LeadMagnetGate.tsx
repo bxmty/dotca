@@ -8,6 +8,7 @@ import BriefOptInCheckbox from "./BriefOptInCheckbox";
 import {
   INCOMPLETE_EMAIL_MESSAGE,
   isEmailAddress,
+  SUBMIT_FAILED_MESSAGE,
 } from "../../lib/formValidation";
 import { DEFAULT_LEAD_MAGNET_ASSET_LABEL } from "../../lib/lead-magnet-labels";
 import type { LeadMagnetDownload } from "../../types/leadMagnet";
@@ -20,9 +21,6 @@ interface LeadMagnetGateProps {
   title: string;
   assetLabel?: string;
 }
-
-const SUBMIT_FAILED_MESSAGE =
-  "Something went wrong. Please try again in a moment.";
 
 /**
  * The email gate in front of a lead magnet. Deliberately lighter than

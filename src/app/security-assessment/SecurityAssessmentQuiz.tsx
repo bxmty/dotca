@@ -16,7 +16,7 @@ import PageHero from "@/app/components/PageHero";
 import StackedAnswerList from "@/app/components/StackedAnswerList";
 import StatusNote from "@/app/components/StatusNote";
 import StepProgress from "@/app/components/StepProgress";
-import { omitFieldErrors } from "@/lib/formValidation";
+import { omitFieldErrors, SUBMIT_FAILED_MESSAGE } from "@/lib/formValidation";
 import { event as trackGaEvent } from "@/lib/gtag";
 import {
   QUIZ_SEGMENTS,
@@ -51,8 +51,6 @@ const AUTO_ADVANCE_MS = 400;
 const SCREEN_HEADING_ID = "security-assessment-heading";
 const SCREEN_HEADING_CLASS_NAME = "m-0 text-h2 font-semibold outline-none";
 const CAPTURE_BRIEF_FIELD_ID = "security-assessment-brief";
-const DELIVERY_ERROR_MESSAGE =
-  "Something went wrong. Please try again in a moment.";
 
 const getLeadFieldId = (field: LeadFieldName) => `security-assessment-${field}`;
 
@@ -277,7 +275,7 @@ export default function SecurityAssessmentQuiz({
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok || !responseData?.success) {
-        setDeliveryErrorMessage(responseData?.error ?? DELIVERY_ERROR_MESSAGE);
+        setDeliveryErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
         setDeliveryStatus("error");
         return;
       }
@@ -285,7 +283,7 @@ export default function SecurityAssessmentQuiz({
       setDeliveryStatus("sent");
     } catch (error) {
       console.error("Security assessment delivery error:", error);
-      setDeliveryErrorMessage(DELIVERY_ERROR_MESSAGE);
+      setDeliveryErrorMessage(SUBMIT_FAILED_MESSAGE);
       setDeliveryStatus("error");
     }
   };

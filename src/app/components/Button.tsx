@@ -51,7 +51,9 @@ export function getButtonClassName({
 
 // /book 307s to Microsoft Bookings: next/link would prefetch it (and fetch it on
 // click) and hit a CORS error, so it gets a plain anchor.
-function linkFor(href: ComponentProps<typeof Link>["href"]): ElementType {
+function getLinkComponent(
+  href: ComponentProps<typeof Link>["href"],
+): ElementType {
   return href === "/book" ? "a" : Link;
 }
 
@@ -85,7 +87,7 @@ export function ButtonLink({
   className,
   ...linkProps
 }: ButtonLinkProps) {
-  const LinkComponent = linkFor(linkProps.href);
+  const LinkComponent = getLinkComponent(linkProps.href);
   return (
     <LinkComponent
       className={getButtonClassName({ variant, isBlock, isCompact, className })}
@@ -106,7 +108,7 @@ type UnboxLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
 // reduced motion the lid simply gives way, with no flip. Use it once per page,
 // at the end CTA: the Technical Manual rations its accents.
 export function UnboxLink({ children, peek, ...linkProps }: UnboxLinkProps) {
-  const LinkComponent = linkFor(linkProps.href);
+  const LinkComponent = getLinkComponent(linkProps.href);
   return (
     <LinkComponent
       className="group relative inline-block min-h-13 min-w-0 rounded-ctl no-underline [perspective:700px] max-sm:block sm:min-w-82"
