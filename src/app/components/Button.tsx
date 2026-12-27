@@ -5,7 +5,8 @@ import type { ComponentProps, ReactNode } from "react";
 // from 640 px (below that a long label wraps rather than clip the page),
 // 2 px corners (labels wrap only below 640 px), primary or secondary, and a ruled disabled state (cell fill,
 // --field edge, muted label) instead of a faded CTA. Hover sits behind
-// `enabled:` so it never fights the disabled look.
+// `not-disabled:` so it never fights the disabled look; `enabled:` would skip
+// links, which never match :enabled.
 
 export type ButtonVariant = "primary" | "secondary";
 
@@ -23,9 +24,9 @@ const BASE_CLASSES =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-cta text-cta-ink border-transparent enabled:hover:brightness-108",
+    "bg-cta text-cta-ink border-transparent not-disabled:hover:brightness-108",
   secondary:
-    "bg-transparent text-ink border-ink enabled:hover:bg-ink enabled:hover:text-bg",
+    "bg-transparent text-ink border-ink not-disabled:hover:bg-ink not-disabled:hover:text-bg",
 };
 
 const DEFAULT_SIZE_CLASSES = "px-5 py-3 text-body";

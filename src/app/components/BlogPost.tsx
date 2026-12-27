@@ -1,6 +1,6 @@
 import type { BlogOffer, BlogPost as BlogPostType } from "@/types/blog";
 import BlogCta, { BlogRailOffer } from "./BlogCta";
-import OptimizedImage from "./OptimizedImage";
+import BlogCover from "./BlogCover";
 import { TagChipList } from "./TagChip";
 
 interface BlogPostProps {
@@ -49,16 +49,8 @@ export default function BlogPost({ post, content, offer }: BlogPostProps) {
       </header>
 
       {frontmatter.coverImage && (
-        <div className="relative aspect-[5/2] w-full overflow-hidden border-y border-rule bg-cell">
-          <OptimizedImage
-            src={frontmatter.coverImage}
-            alt=""
-            fill
-            className="object-cover"
-            preload
-            sizes="100vw"
-          />
-        </div>
+        // Keyed so one post's failed cover does not hide the next one's.
+        <BlogCover key={frontmatter.coverImage} src={frontmatter.coverImage} />
       )}
 
       <div className="grid gap-8 px-4 pt-12 md:px-7 lg:grid-cols-[220px_minmax(0,66ch)] lg:gap-16 xl:grid-cols-[260px_minmax(0,66ch)]">

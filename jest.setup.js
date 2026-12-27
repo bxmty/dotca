@@ -83,6 +83,7 @@ jest.mock("next/image", () => ({
       width: props.width,
       height: props.height,
       className: props.className,
+      onError: props.onError,
     });
   },
 }));
