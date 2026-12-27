@@ -36,8 +36,8 @@ const content: ServiceLandingContent = {
   why: {
     heading: "Why Test Firms Need IT",
     cards: [
-      { icon: "lock", title: "Protect Test Data", body: "Data body." },
-      { icon: "clock", title: "Meet Deadlines", body: "Deadline body." },
+      { title: "Protect Test Data", body: "Data body." },
+      { title: "Meet Deadlines", body: "Deadline body." },
     ],
   },
   what: {
@@ -46,10 +46,7 @@ const content: ServiceLandingContent = {
     highlight: { title: "Test-First Approach", body: "Highlight body." },
     components: {
       heading: "Key Components",
-      tiles: [
-        { emoji: "🔒", label: "Security" },
-        { emoji: "💾", label: "Backup" },
-      ],
+      tiles: [{ label: "Security" }, { label: "Backup" }],
     },
   },
   pack: {
@@ -64,7 +61,6 @@ const content: ServiceLandingContent = {
     lead: "We cover the test region.",
     areas: [
       {
-        emoji: "🏢",
         name: "Testville",
         description: "Where the tests live.",
         coverageNote: "Onsite and remote support",

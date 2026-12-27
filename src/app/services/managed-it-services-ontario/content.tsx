@@ -23,22 +23,18 @@ export const ontarioContent: ServiceLandingContent = {
     heading: "Why Ontario Businesses Choose Managed IT Services",
     cards: [
       {
-        icon: "shieldCheck",
         title: "Reduce Business Risk",
         body: "Ontario businesses face unique cybersecurity threats and compliance requirements. Our managed IT services Ontario include advanced protection against ransomware, data breaches, and system failures that could cost your business thousands of dollars.",
       },
       {
-        icon: "bolt",
         title: "Increase Productivity",
         body: "Stop wasting valuable time troubleshooting IT issues. Our managed IT services Ontario ensure your systems work reliably so your team can focus on what matters most - serving clients and growing your Ontario business.",
       },
       {
-        icon: "dollar",
         title: "Control Costs",
         body: "Predictable monthly pricing with our managed IT services Ontario eliminates unexpected IT expenses. Know exactly what you’ll pay each month without surprise repair bills or emergency IT support costs.",
       },
       {
-        icon: "trend",
         title: "Stay Ahead of Technology",
         body: "Technology evolves rapidly, and Ontario businesses need to keep pace. Our managed IT services Ontario include regular technology assessments and upgrades to ensure you always have access to modern tools.",
       },
@@ -57,12 +53,12 @@ export const ontarioContent: ServiceLandingContent = {
     components: {
       heading: "Key Components of Our Managed IT Services Ontario",
       tiles: [
-        { emoji: "🔒", label: "Security" },
-        { emoji: "⚡", label: "Monitoring" },
-        { emoji: "💾", label: "Backup" },
-        { emoji: "🛠️", label: "Support" },
-        { emoji: "☁️", label: "Cloud" },
-        { emoji: "🔗", label: "Integration" },
+        { label: "Security" },
+        { label: "Monitoring" },
+        { label: "Backup" },
+        { label: "Support" },
+        { label: "Cloud" },
+        { label: "Integration" },
       ],
     },
   },
@@ -112,28 +108,24 @@ export const ontarioContent: ServiceLandingContent = {
     lead: "We provide managed IT services Ontario-wide, with local expertise across major business centers.",
     areas: [
       {
-        emoji: "🏢",
         name: "Toronto",
         description:
           "Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.",
         coverageNote: "Onsite and remote support",
       },
       {
-        emoji: "🏛️",
         name: "Ottawa",
         description:
           "Operations-heavy firms whose systems need connecting and supporting, remotely, wherever they are in the region.",
         coverageNote: "Remote support only",
       },
       {
-        emoji: "🏭",
         name: "Hamilton",
         description:
           "Manufacturing, wholesale and logistics firms with dispatch, ERP and accounting systems to connect.",
         coverageNote: "Onsite and remote support",
       },
       {
-        emoji: "🌾",
         name: "London",
         description:
           "Construction, agriculture and distribution firms running separate systems for jobs and billing.",

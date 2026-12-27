@@ -23,27 +23,22 @@ export const architectureFirmsContent: ServiceLandingContent = {
     heading: "Why Architecture Firms Need Specialized IT Services",
     cards: [
       {
-        icon: "building",
         title: "Connect Design to Billing",
         body: "Project data lives in CAD/BIM and again in project accounting. We connect the two, so hours, milestones and invoices follow the model instead of being retyped.",
       },
       {
-        icon: "building",
         title: "Protect Building Designs & Blueprints",
         body: "Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm’s and clients' architectural assets.",
       },
       {
-        icon: "clock",
         title: "Never Miss Construction Deadlines",
         body: "Stop wasting valuable design time troubleshooting IT issues. Our managed IT services for architecture firms ensure your CAD software, BIM tools, and project management systems work reliably so architects can focus on what matters most - delivering outstanding building designs.",
       },
       {
-        icon: "users",
         title: "Enable Design Collaboration",
         body: "Architecture projects require seamless collaboration between architects, engineers, and clients. Our IT support for architecture firms includes secure cloud collaboration tools, version control for CAD files, and integrated workflows that keep your design process flowing smoothly across distributed teams.",
       },
       {
-        icon: "lightbulb",
         title: "Stay Ahead of Building Technology Trends",
         body: "Architecture technology evolves rapidly with new BIM platforms, sustainable design tools, and construction management software. Our managed IT for architecture firms includes regular technology assessments and upgrades to ensure you always have access to cutting-edge design and building technologies.",
       },
@@ -62,12 +57,12 @@ export const architectureFirmsContent: ServiceLandingContent = {
     components: {
       heading: "Key Components of Our Architecture Firm IT Support",
       tiles: [
-        { emoji: "🔒", label: "Security" },
-        { emoji: "⚡", label: "Monitoring" },
-        { emoji: "💾", label: "Backup" },
-        { emoji: "🛠️", label: "Support" },
-        { emoji: "☁️", label: "Cloud" },
-        { emoji: "🏗️", label: "Design" },
+        { label: "Security" },
+        { label: "Monitoring" },
+        { label: "Backup" },
+        { label: "Support" },
+        { label: "Cloud" },
+        { label: "Design" },
       ],
     },
   },
