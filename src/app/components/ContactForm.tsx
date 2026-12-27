@@ -102,12 +102,15 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok) {
-        // Handle error case
-        if (responseData && responseData.error) {
-          throw new Error(`Error: ${responseData.error}`);
-        } else {
-          throw new Error(`Failed to submit form (Status: ${response.status})`);
-        }
+        // Server copy is shown as sent: it carries its own punctuation.
+        setSubmitStatus({
+          type: "error",
+          message:
+            responseData?.error ||
+            `Failed to submit form (Status: ${response.status}). Please try again.`,
+        });
+        setIsSubmitting(false);
+        return;
       }
 
       // Handle custom success message if provided by the API
@@ -138,10 +141,7 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
       console.error("Contact form submission error:", error);
       setSubmitStatus({
         type: "error",
-        message:
-          error instanceof Error
-            ? `${error.message}. Please try again.`
-            : "Failed to submit request. Please try again.",
+        message: "Failed to submit request. Please try again.",
       });
       setIsSubmitting(false);
     }

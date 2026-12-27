@@ -136,6 +136,22 @@ describe("LeadMagnetGate", () => {
     );
   });
 
+  it("shows our copy, not the browser's, when the request never arrives", async () => {
+    mockFetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const user = renderGate();
+
+    await user.type(screen.getByLabelText(/email/i), "jane@example.com");
+    await user.click(
+      screen.getByRole("button", { name: /get the checklist/i }),
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Something went wrong. Please try again in a moment.",
+    );
+    expect(alert).not.toHaveTextContent("Failed to fetch");
+  });
+
   it("unlocks the download link on success", async () => {
     const downloadUrl = "/api/lead-magnet/download?slug=test-guide&token=t";
     mockFetch.mockImplementationOnce(() =>

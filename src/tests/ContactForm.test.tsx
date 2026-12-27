@@ -135,6 +135,32 @@ describe("ContactForm Component", () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByRole("alert")).toHaveTextContent(/^Error/);
+    expect(
+      screen.getByText("Server configuration error - missing API key"),
+    ).toBeInTheDocument();
+  });
+
+  it("shows our copy, not the browser's, when the request never arrives", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    (global.fetch as jest.Mock).mockRejectedValueOnce(
+      new TypeError("Failed to fetch"),
+    );
+    render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText(/Name/i), {
+      target: { value: "Test User" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "test@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/Phone/i), {
+      target: { value: "123-456-7890" },
+    });
+    fireEvent.click(screen.getByTestId("contact-submit-button"));
+
+    expect(
+      await screen.findByText("Failed to submit request. Please try again."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Failed to fetch/)).not.toBeInTheDocument();
   });
 
   it("shows success message and does not redirect when API returns a message", async () => {

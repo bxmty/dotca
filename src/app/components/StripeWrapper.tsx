@@ -29,6 +29,8 @@ interface StripeWrapperProps {
   wantsBrief: boolean;
 }
 
+const INIT_FAILED_MESSAGE = "Failed to initialize payment. Please try again.";
+
 export default function StripeWrapper({
   children,
   plan,
@@ -80,24 +82,17 @@ export default function StripeWrapper({
           }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => null);
 
-        if (!response.ok) {
-          throw new Error(data.error || "Failed to initialize payment");
-        }
-
-        if (data.error) {
-          throw new Error(data.error);
+        if (!response.ok || !data || data.error) {
+          setError(data?.error || INIT_FAILED_MESSAGE);
+          return;
         }
 
         setClientSecret(data.clientSecret);
       } catch (err) {
         console.error("Payment initialization error:", err);
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Failed to initialize payment. Please try again.",
-        );
+        setError(INIT_FAILED_MESSAGE);
       } finally {
         setIsLoading(false);
       }

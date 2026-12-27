@@ -498,6 +498,19 @@ describe("SecurityAssessmentQuiz", () => {
     });
     expect(mockFetch).toHaveBeenCalledTimes(2);
   });
+  it("shows our copy, not the browser's, when the request never arrives", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    mockFetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    startSoloQuiz();
+    await answerSoloQuestions();
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("Something went wrong. Please try again in a moment."),
+      ).toBeInTheDocument();
+    });
+    expect(screen.queryByText("Failed to fetch")).not.toBeInTheDocument();
+  });
 });
 
 describe("SecurityAssessmentPage (server wrapper)", () => {
