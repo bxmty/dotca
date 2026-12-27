@@ -3,7 +3,8 @@ import { ImageResponse } from "next/og";
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 export const OG_IMAGE_CONTENT_TYPE = "image/png";
 
-// Colours are from docs/design/brand-sheet.html; CSS variables do not reach the renderer.
+// Colours are from docs/design/brand-sheet.html, and the band rule from
+// docs/design/component-spec.html; CSS variables do not reach the renderer.
 const OXFORD = "#03194a";
 const CULTURED = "#f8f9fb";
 const PERIWINKLE = "#e1dff2";
