@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   // The parent layout points these at the public quiz.
   alternates: { canonical: null },
   openGraph: null,
+  twitter: null,
 };
 
 /**

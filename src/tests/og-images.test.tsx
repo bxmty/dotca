@@ -46,6 +46,11 @@ import OntarioOgImage, {
   contentType as ontarioContentType,
   size as ontarioSize,
 } from "@/app/services/managed-it-services-ontario/opengraph-image";
+import BrandOgImage, {
+  alt as brandAlt,
+  contentType as brandContentType,
+  size as brandSize,
+} from "@/app/opengraph-image";
 
 const getBlogPostBySlugMock = getBlogPostBySlug as jest.MockedFunction<
   typeof getBlogPostBySlug
@@ -203,6 +208,13 @@ describe("opengraph-image route metadata", () => {
       ontarioAlt,
       "Managed IT Services Ontario - Boximity MSP",
     ],
+    [
+      "brand",
+      brandSize,
+      brandContentType,
+      brandAlt,
+      "Enter it once. Get it right. Bill it on time. - Boximity MSP",
+    ],
   ])(
     "the %s route serves a 1200x630 PNG under its own alt text",
     (_route, size, contentType, alt, expectedAlt) => {
@@ -257,5 +269,17 @@ describe("service landing page social cards", () => {
     expect(markup).toContain("SERVICES");
     expect(markup).toContain("Managed IT Services Ontario");
     expect(markup).toContain("Comprehensive Cloud Stack from $1,250/month");
+  });
+});
+
+describe("brand social card", () => {
+  it("renders the one-liner under the positioning line", () => {
+    BrandOgImage();
+
+    const { markup, size } = readRenderedCard();
+    expect(size).toEqual({ width: 1200, height: 630 });
+    expect(markup).toContain("Managed IT that connects your business");
+    expect(markup).toContain("Enter it once. Get it right. Bill it on time.");
+    expect(markup).not.toContain("$");
   });
 });
