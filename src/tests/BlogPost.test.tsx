@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import BlogPost from "@/app/components/BlogPost";
 import type { BlogOffer, BlogPost as BlogPostType } from "@/types/blog";
@@ -151,6 +151,19 @@ describe("BlogPost", () => {
     const rail = screen.getByRole("complementary", { name: "About this post" });
     // The header's next sibling is the rail-and-article grid, not an empty
     // cover frame.
+    expect(header?.nextElementSibling).toContainElement(rail);
+  });
+
+  it("drops the whole cover panel when the image fails to load", () => {
+    const { container } = renderPost({
+      coverImage: "/images/blog/missing.webp",
+    });
+
+    fireEvent.error(container.querySelector("img") as HTMLImageElement);
+
+    expect(container.querySelector("img")).toBeNull();
+    const header = screen.getByRole("heading", { level: 1 }).closest("header");
+    const rail = screen.getByRole("complementary", { name: "About this post" });
     expect(header?.nextElementSibling).toContainElement(rail);
   });
 

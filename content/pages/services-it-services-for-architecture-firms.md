@@ -63,12 +63,12 @@ Unlike traditional IT companies that focus solely on technology, our IT services
 
 ### Key Components of Our Architecture Firm IT Support
 
-- 🔒 Security
-- ⚡ Monitoring
-- 💾 Backup
-- 🛠️ Support
-- ☁️ Cloud
-- 🏗️ Design
+- Security
+- Monitoring
+- Backup
+- Support
+- Cloud
+- Design
 
 ## Comprehensive Cloud Stack: Complete IT Services for Architecture Firms
 
@@ -78,28 +78,28 @@ For 5 users • No contracts • Cancel anytime
 
 _See pricing page for full details and firm sizes_
 
-#### 🔒 Architecture Firm Cybersecurity
+#### Architecture Firm Cybersecurity
 
 - Advanced protection against building design theft
 - Secure CAD file and blueprint protection
 - BIM model security and version control
 - Architectural industry security training
 
-#### ⚡ 24/7 Proactive Monitoring
+#### 24/7 Proactive Monitoring
 
 - Real-time monitoring for CAD software and BIM tools
 - Automated maintenance for architectural software
 - Performance optimization for large CAD files
 - Construction deadline reliability and protection
 
-#### 💾 Secure Building Design Backup & Recovery
+#### Secure Building Design Backup & Recovery
 
 - Encrypted client building design backups
 - CAD drawings and BIM model secure cloud storage
 - Quick disaster recovery for construction deadlines
 - Backup testing and architectural workflow verification
 
-#### 🛠️ Unlimited Help Desk Support
+#### Unlimited Help Desk Support
 
 - Phone, email, and chat support for design teams
 - Average 15-minute response time

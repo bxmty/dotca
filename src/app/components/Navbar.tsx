@@ -77,7 +77,7 @@ export default function Navbar() {
                   aria-current={
                     isCurrentLink(href, pathname) ? "page" : undefined
                   }
-                  className="flex min-h-12 items-center px-4 text-body text-ink no-underline decoration-fig underline-offset-6 hover:underline aria-[current=page]:shadow-[inset_2px_0_0_var(--fig)] md:block md:min-h-0 md:px-0 md:py-1 md:aria-[current=page]:shadow-[inset_0_-2px_0_var(--fig)]"
+                  className="flex min-h-12 items-center px-4 text-body text-ink no-underline decoration-fig underline-offset-6 hover:underline aria-[current=page]:shadow-[inset_2px_0_0_var(--fig)] md:block md:min-h-0 md:px-0 md:py-1 md:aria-[current=page]:shadow-[inset_0_-2px_0_var(--fig)] forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-4"
                   onClick={closeMenu}
                 >
                   {label}

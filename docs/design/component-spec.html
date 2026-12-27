@@ -434,7 +434,7 @@ pre.code i{font-style:normal;color:var(--muted)}
           <li><b>Links</b><span>Four links instead of six. The in-page anchors (Solutions, Benefits, Process) fold into Services, since a nav that jumps around one page breaks on every other route.</span></li>
           <li><b>CTA</b><span>The assessment button lives in the nav on every route. It's the one primary button in view at the top.</span></li>
           <li><b>Phone</b><span>The menu button reads Menu or Close, as text rather than a hamburger icon. It's a full-width panel of ruled rows with 48 px targets. It opens instantly with no slide animation.</span></li>
-          <li><b>Current page</b><span>A 2 px accent underline marks it, with <code>aria-current="page"</code>.</span></li>
+          <li><b>Current page</b><span>A 2 px accent underline marks it, with <code>aria-current="page"</code>. In forced colours, a 4 px underline replaces it.</span></li>
         </ul>
       </div>
       <p class="note">The link labels and the CTA wording are placeholders, and copy is out of scope here. The structure (four links plus one button) is the part to react to. The CTA label must match the name §4.4 gives it.</p>
@@ -651,6 +651,7 @@ pre.code i{font-style:normal;color:var(--muted)}
           <div class="status"><b>Note</b><span>We never share your company's data.</span></div>
           <ul class="rules">
             <li><b>Fields</b><span>2 px corners (<code>--radius-ctl</code>) on a cell fill, with a <code>--field</code> edge: light <code>#7D8590</code> 3.54:1 on the ground and 3.73:1 on the cell; dark <code>#6E7583</code> 3.87:1 on the ground and 3.60:1 on the cell. That meets WCAG 1.4.11 with room to spare. <code>--rule</code> is too faint for inputs. Labels sit above the field, and the minimum height is 46 px.</span></li>
+            <li><b>Dropdown lists</b><span>Address suggestions and the phone country list: a cell fill, a 1 px <code>--field</code> border, square corners and no shadow. The country list scrolls, and its scrolling stops at the list's end.</span></li>
             <li><b>Disabled</b><span>A ruled, muted control: cell fill, <code>--field</code> edge, muted label. No 45% opacity, which made it look like a faded CTA. The second Pay button shows it.</span></li>
             <li><b>Errors</b><span>Inline under the field, tied with <code>aria-describedby</code>, worded as the fix. No browser <code>alert()</code>: the checkout's missing-fields alert becomes inline messages.</span></li>
             <li><b>Choice</b><span>Radios become a two-cell segmented choice. The selected cell gets a 2 px accent ring.</span></li>
@@ -782,7 +783,9 @@ pre.code i{font-style:normal;color:var(--muted)}
 <i>/* the highlight is a light-token island in both modes */</i>
 .hl { --ink:#191A1C; --muted:#555C67; --rule:#D3D8DF; --field:#7D8590;
       --cta:#436D97; --cta-ink:#FFF; --fig:#436D97;
-      background: var(--hl); color: var(--ink); color-scheme: light; }
+      background: var(--hl); color-scheme: light; }
+<i>/* layered, so a text colour utility on the island's own element wins */</i>
+@layer base { .hl { color: var(--ink); } }
 ::selection { background: var(--hl); color: #191A1C; }
 .hl ::selection { background: #191A1C; color: #E1DFF2; }
 .bg-band { --fig: var(--band-fig); }  <i>/* footer focus ring 6.80:1 */</i>
