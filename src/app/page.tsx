@@ -125,8 +125,8 @@ export default function Home() {
   return (
     <>
       <PageHero
-        heading="Enter it once. Get it right. Bill it on time."
-        lead="Managed IT that connects your dispatch, ERP, accounting and CRM."
+        heading="Managed IT that connects your business."
+        lead="Enter it once, get it right, bill it on time: dispatch, ERP, accounting and CRM kept in step."
         actions={
           <>
             <ButtonLink variant="primary" href="#contact">

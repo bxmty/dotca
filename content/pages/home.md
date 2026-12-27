@@ -4,9 +4,9 @@ title: "Managed IT That Connects Your Business"
 description: "Enter it once. Get it right. Bill it on time. Managed IT that connects your business."
 ---
 
-# Enter it once. Get it right. Bill it on time.
+# Managed IT that connects your business.
 
-Managed IT that connects your dispatch, ERP, accounting and CRM.
+Enter it once, get it right, bill it on time: dispatch, ERP, accounting and CRM kept in step.
 
 [Get a Business-First IT Assessment] [See the Managed Package]
 
