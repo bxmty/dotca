@@ -434,7 +434,7 @@ pre.code i{font-style:normal;color:var(--muted)}
           <li><b>Links</b><span>Four links instead of six. The in-page anchors (Solutions, Benefits, Process) fold into Services, since a nav that jumps around one page breaks on every other route.</span></li>
           <li><b>CTA</b><span>The assessment button lives in the nav on every route. It's the one primary button in view at the top.</span></li>
           <li><b>Phone</b><span>The menu button reads Menu or Close, as text rather than a hamburger icon. It's a full-width panel of ruled rows with 48 px targets. It opens instantly with no slide animation.</span></li>
-          <li><b>Current page</b><span>A 2 px accent underline marks it, with <code>aria-current="page"</code>.</span></li>
+          <li><b>Current page</b><span>A 2 px accent underline marks it, with <code>aria-current="page"</code>. In forced colours, a 4 px underline replaces it.</span></li>
         </ul>
       </div>
       <p class="note">The link labels and the CTA wording are placeholders, and copy is out of scope here. The structure (four links plus one button) is the part to react to. The CTA label must match the name §4.4 gives it.</p>
@@ -783,7 +783,9 @@ pre.code i{font-style:normal;color:var(--muted)}
 <i>/* the highlight is a light-token island in both modes */</i>
 .hl { --ink:#191A1C; --muted:#555C67; --rule:#D3D8DF; --field:#7D8590;
       --cta:#436D97; --cta-ink:#FFF; --fig:#436D97;
-      background: var(--hl); color: var(--ink); color-scheme: light; }
+      background: var(--hl); color-scheme: light; }
+<i>/* layered, so a text colour utility on the island's own element wins */</i>
+@layer base { .hl { color: var(--ink); } }
 ::selection { background: var(--hl); color: #191A1C; }
 .hl ::selection { background: #191A1C; color: #E1DFF2; }
 .bg-band { --fig: var(--band-fig); }  <i>/* footer focus ring 6.80:1 */</i>
