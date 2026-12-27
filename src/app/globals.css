@@ -56,8 +56,14 @@
   --cta-ink: #ffffff;
   --fig: #436d97;
   background: var(--hl);
-  color: var(--ink);
   color-scheme: light;
+}
+
+/* Layered, so a text colour utility on the island's own element wins. */
+@layer base {
+  .hl {
+    color: var(--ink);
+  }
 }
 
 ::selection {
