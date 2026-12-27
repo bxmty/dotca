@@ -3,6 +3,12 @@ import { ImageResponse } from "next/og";
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 export const OG_IMAGE_CONTENT_TYPE = "image/png";
 
+// Colours are from docs/design/brand-sheet.html; CSS variables do not reach the renderer.
+const OXFORD = "#03194a";
+const CULTURED = "#f8f9fb";
+const PERIWINKLE = "#e1dff2";
+const BAND_RULE = "#2a3f6b";
+
 /**
  * Render a branded 1200x630 social card. Used by the opengraph-image file
  * conventions so every shared link gets a consistent, correctly sized image
@@ -13,7 +19,6 @@ export function renderOgImage(options: {
   eyebrow: string;
   footer?: string;
 }) {
-  // Colours are from docs/design/brand-sheet.html; CSS variables do not reach the renderer.
   const { title, eyebrow, footer } = options;
   const titleFontSize = title.length > 80 ? 44 : title.length > 50 ? 52 : 64;
 
@@ -26,8 +31,8 @@ export function renderOgImage(options: {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px 72px",
-        backgroundColor: "#03194a",
-        color: "#f8f9fb",
+        backgroundColor: OXFORD,
+        color: CULTURED,
         fontFamily: "sans-serif",
       }}
     >
@@ -36,7 +41,7 @@ export function renderOgImage(options: {
           display: "flex",
           alignItems: "center",
           fontSize: 28,
-          color: "#e1dff2",
+          color: PERIWINKLE,
           letterSpacing: 1,
         }}
       >
@@ -59,13 +64,13 @@ export function renderOgImage(options: {
           justifyContent: "space-between",
           alignItems: "center",
           fontSize: 26,
-          color: "#f8f9fb",
-          borderTop: "1px solid #2a3f6b",
+          color: CULTURED,
+          borderTop: `1px solid ${BAND_RULE}`,
           paddingTop: 28,
         }}
       >
         <div style={{ display: "flex" }}>{footer ?? "boximity.ca"}</div>
-        <div style={{ display: "flex", color: "#f8f9fb", fontWeight: 500 }}>
+        <div style={{ display: "flex", color: CULTURED, fontWeight: 500 }}>
           Boximity MSP
         </div>
       </div>
