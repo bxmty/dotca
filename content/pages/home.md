@@ -74,7 +74,7 @@ We’ll email installation instructions for our management tool to your team, en
 - **Invoices go out the day the job closes**, not when someone finds time to key it in.
 - **Mistakes get caught by your systems** before the customer sees them.
 - **Nothing stalls when someone is away:** the process lives in the systems, not in one person’s head.
-- **One team owns the connections we build:** we monitor them, fix our side, and coordinate with the vendor when the cause is theirs.
+- **One team owns the connections we build:** we fix our side and coordinate with the vendor when the cause is theirs.
 
 ## What disconnected systems cost you
 
