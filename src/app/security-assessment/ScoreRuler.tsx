@@ -199,11 +199,17 @@ export default function ScoreRuler({
               .join(" "),
           }}
         >
-          {bands.map((band) => (
+          {bands.map((band, index) => (
             <span
               key={band.tier}
-              className={`min-w-0 truncate pr-1 ${
-                band.tier === tier ? "font-medium text-ink" : "max-sm:invisible"
+              className={`min-w-0 ${
+                band.tier !== tier
+                  ? "truncate pr-1 max-sm:invisible"
+                  : // The hit label may outgrow its band; the last one grows
+                    // leftwards so it never leaves the ruler
+                    `font-medium whitespace-nowrap text-ink ${
+                      index === bands.length - 1 ? "justify-self-end" : ""
+                    }`
               }`}
             >
               {tierLabels[band.tier]}
