@@ -46,9 +46,9 @@
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.0",
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/jest-runner": "10.1.1",
-    "@stryker-mutator/typescript-checker": "10.1.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/jest-runner": "10.2.0",
+    "@stryker-mutator/typescript-checker": "10.2.0",
     "@tailwindcss/postcss": "4.3.4",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -64,14 +64,15 @@
     "eslint-plugin-prettier": "5.5.7",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "lighthouse": "13.6.0",
+    "lighthouse": "13.9.1",
     "prettier": "3.10.3",
-    "puppeteer-core": "25.19.0",
+    "puppeteer-core": "26.3.0",
     "tailwindcss": "4.3.4",
     "typescript": "6.0.3"
   },
   "overrides": {
     "postcss": "8.5.35",
-    "js-yaml": "5.5.0"
+    "js-yaml": "5.5.0",
+    "parse5": "8.1.1"
   }
 }
