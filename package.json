@@ -30,7 +30,7 @@
     "@stripe/react-stripe-js": "7.1.0",
     "@stripe/stripe-js": "10.4.0",
     "js-yaml": "5.5.0",
-    "libphonenumber-js": "1.13.17",
+    "libphonenumber-js": "1.13.19",
     "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -55,7 +55,7 @@
     "@testing-library/user-event": "14.6.15",
     "@types/js-yaml": "4.0.9",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
@@ -71,7 +71,7 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "js-yaml": "5.5.0"
   }
 }
