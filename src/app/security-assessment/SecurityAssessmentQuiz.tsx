@@ -277,15 +277,15 @@ export default function SecurityAssessmentQuiz({
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok || !responseData?.success) {
-        throw new Error(responseData?.error ?? DELIVERY_ERROR_MESSAGE);
+        setDeliveryErrorMessage(responseData?.error ?? DELIVERY_ERROR_MESSAGE);
+        setDeliveryStatus("error");
+        return;
       }
 
       setDeliveryStatus("sent");
     } catch (error) {
       console.error("Security assessment delivery error:", error);
-      setDeliveryErrorMessage(
-        error instanceof Error ? error.message : DELIVERY_ERROR_MESSAGE,
-      );
+      setDeliveryErrorMessage(DELIVERY_ERROR_MESSAGE);
       setDeliveryStatus("error");
     }
   };

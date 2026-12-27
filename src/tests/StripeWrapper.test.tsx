@@ -277,32 +277,43 @@ describe("StripeWrapper", () => {
     });
   });
 
-  it("displays generic error when fetch throws an error", async () => {
-    // Mock fetch to throw error
-    global.fetch = jest.fn().mockRejectedValueOnce(new Error("Network error"));
+  it.each([
+    [
+      "the request never arrives",
+      () => Promise.reject(new TypeError("Failed to fetch")),
+    ],
+    [
+      "a 500 is empty or not JSON",
+      () =>
+        Promise.resolve({
+          ok: false,
+          json: () =>
+            Promise.reject(new SyntaxError("Unexpected end of JSON input")),
+        }),
+    ],
+    [
+      "a success response is not JSON",
+      () =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.reject(new SyntaxError("Unexpected end of JSON input")),
+        }),
+    ],
+  ])("shows our copy when %s", async (_, respond) => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    global.fetch = jest.fn().mockImplementationOnce(respond);
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
-    // Wait for error to be displayed
-    await waitFor(() => {
-      expect(screen.getByText("Something went wrong!")).toBeInTheDocument();
-      expect(screen.getByText("Network error")).toBeInTheDocument();
-    });
-  });
-
-  it("displays fallback error message for non-Error objects", async () => {
-    // Mock fetch to reject with non-Error object
-    global.fetch = jest.fn().mockRejectedValueOnce("Unknown error");
-
-    render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
-
-    // Wait for error to be displayed
-    await waitFor(() => {
-      expect(screen.getByText("Something went wrong!")).toBeInTheDocument();
-      expect(
-        screen.getByText("Failed to initialize payment. Please try again."),
-      ).toBeInTheDocument();
-    });
+    expect(
+      await screen.findByText(
+        "Failed to initialize payment. Please try again.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Failed to fetch|Unexpected end/),
+    ).not.toBeInTheDocument();
   });
 
   describe("appearance", () => {

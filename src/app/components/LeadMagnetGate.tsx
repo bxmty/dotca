@@ -21,6 +21,9 @@ interface LeadMagnetGateProps {
   assetLabel?: string;
 }
 
+const SUBMIT_FAILED_MESSAGE =
+  "Something went wrong. Please try again in a moment.";
+
 /**
  * The email gate in front of a lead magnet. Deliberately lighter than
  * ContactForm: an email, the same `website` honeypot, and one unchecked
@@ -73,20 +76,14 @@ export default function LeadMagnetGate({
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok || !responseData?.downloads?.length) {
-        throw new Error(
-          responseData?.error ??
-            "Something went wrong. Please try again in a moment.",
-        );
+        setErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
+        return;
       }
 
       setDownloads(responseData.downloads);
     } catch (error) {
       console.error("Lead magnet submission error:", error);
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again in a moment.",
-      );
+      setErrorMessage(SUBMIT_FAILED_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }
