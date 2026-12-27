@@ -16,16 +16,16 @@ test.describe("Share cards @read-only", () => {
       request,
     }) => {
       await page.goto(path);
-      const content = (selector: string) =>
+      const getMetaContent = (selector: string) =>
         page.locator(`meta${selector}`).getAttribute("content");
 
-      const title = await content('[property="og:title"]');
+      const title = await getMetaContent('[property="og:title"]');
       expect(title).toBeTruthy();
       expect(title).not.toBe("Boximity MSP — IT That Just Works");
-      expect(await content('[name="twitter:title"]')).toBe(title);
+      expect(await getMetaContent('[name="twitter:title"]')).toBe(title);
 
-      const ogImage = await content('[property="og:image"]');
-      expect(await content('[name="twitter:image"]')).toBe(ogImage);
+      const ogImage = await getMetaContent('[property="og:image"]');
+      expect(await getMetaContent('[name="twitter:image"]')).toBe(ogImage);
 
       // Image URLs are absolute and point at production: fetch the path from
       // the environment under test instead.

@@ -1,7 +1,8 @@
 import { loadQuizConfig } from "@/lib/security-assessment";
 
-const { title } = loadQuizConfig().landing;
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
+
+const { title } = loadQuizConfig().landing;
 
 export const size = OG_IMAGE_SIZE;
 export const contentType = OG_IMAGE_CONTENT_TYPE;
