@@ -462,8 +462,10 @@ export default function OnboardingPage() {
               Back
             </Button>
           )}
+          {/* Keys keep React from turning Next into Submit mid-click */}
           {step < 3 ? (
             <Button
+              key="next"
               variant="primary"
               onClick={goToNextStep}
               className="ml-auto"
@@ -472,6 +474,7 @@ export default function OnboardingPage() {
             </Button>
           ) : (
             <Button
+              key="submit"
               type="submit"
               variant="primary"
               disabled={isSubmitting}

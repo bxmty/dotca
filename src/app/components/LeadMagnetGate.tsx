@@ -8,6 +8,7 @@ import BriefOptInCheckbox from "./BriefOptInCheckbox";
 import {
   INCOMPLETE_EMAIL_MESSAGE,
   isEmailAddress,
+  SUBMIT_FAILED_MESSAGE,
 } from "../../lib/formValidation";
 import { DEFAULT_LEAD_MAGNET_ASSET_LABEL } from "../../lib/lead-magnet-labels";
 import type { LeadMagnetDownload } from "../../types/leadMagnet";
@@ -73,20 +74,14 @@ export default function LeadMagnetGate({
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok || !responseData?.downloads?.length) {
-        throw new Error(
-          responseData?.error ??
-            "Something went wrong. Please try again in a moment.",
-        );
+        setErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
+        return;
       }
 
       setDownloads(responseData.downloads);
     } catch (error) {
       console.error("Lead magnet submission error:", error);
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again in a moment.",
-      );
+      setErrorMessage(SUBMIT_FAILED_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }

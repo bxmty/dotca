@@ -8,6 +8,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const INCOMPLETE_EMAIL_MESSAGE =
   "enter the full address, like dana@company.ca";
 
+/** Shown when a submit fails and the server gives no reason. */
+export const SUBMIT_FAILED_MESSAGE =
+  "Something went wrong. Please try again in a moment.";
+
 export function isEmailAddress(value: string): boolean {
   return EMAIL_PATTERN.test(value.trim());
 }
