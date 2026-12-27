@@ -29,6 +29,11 @@ jest.mock("@/lib/blog", () => ({
   formatBlogDate: jest.fn((date: string) => `formatted(${date})`),
 }));
 
+jest.mock("@/lib/lead-magnets", () => ({
+  getLeadMagnetBySlug: jest.fn(),
+}));
+
+import { getLeadMagnetBySlug } from "@/lib/lead-magnets";
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
 import { getBlogPostBySlug } from "@/lib/blog";
 import BlogOgImage, {
@@ -46,6 +51,35 @@ import OntarioOgImage, {
   contentType as ontarioContentType,
   size as ontarioSize,
 } from "@/app/services/managed-it-services-ontario/opengraph-image";
+import BrandOgImage, {
+  alt as brandAlt,
+  contentType as brandContentType,
+  size as brandSize,
+} from "@/app/opengraph-image";
+
+import PricingOgImage, {
+  alt as pricingAlt,
+  contentType as pricingContentType,
+  size as pricingSize,
+} from "@/app/pricing/opengraph-image";
+
+import AssessmentOgImage, {
+  alt as assessmentAlt,
+  contentType as assessmentContentType,
+  size as assessmentSize,
+} from "@/app/security-assessment/opengraph-image";
+
+import ChecklistOgImage, {
+  alt as checklistAlt,
+  contentType as checklistContentType,
+  size as checklistSize,
+} from "@/app/security-assessment/checklist/opengraph-image";
+
+import ResourceOgImage, {
+  alt as resourceAlt,
+  contentType as resourceContentType,
+  size as resourceSize,
+} from "@/app/resources/[slug]/opengraph-image";
 
 const getBlogPostBySlugMock = getBlogPostBySlug as jest.MockedFunction<
   typeof getBlogPostBySlug
@@ -168,6 +202,24 @@ describe("renderOgImage", () => {
   });
 });
 
+describe("social card colours", () => {
+  // Values from docs/design/brand-sheet.html.
+  const OXFORD = "#03194a";
+  const CULTURED = "#f8f9fb";
+  const PERIWINKLE = "#e1dff2";
+
+  it("sets cultured text and a periwinkle eyebrow on an oxford ground", () => {
+    const { markup } = renderCard({ title: "A title", eyebrow: "BLOG" });
+    const textColours = [...markup.matchAll(/[;"]color:(#[0-9a-f]+)/g)].map(
+      (match) => match[1],
+    );
+
+    expect(markup).toContain(`background-color:${OXFORD}`);
+    expect(new Set(textColours)).toEqual(new Set([CULTURED, PERIWINKLE]));
+    expect(markup).toMatch(new RegExp(`color:${PERIWINKLE}[^>]*>BLOG<`));
+  });
+});
+
 describe("opengraph-image route metadata", () => {
   it.each([
     ["blog post", blogSize, blogContentType, blogAlt, "Boximity MSP blog post"],
@@ -184,6 +236,41 @@ describe("opengraph-image route metadata", () => {
       ontarioContentType,
       ontarioAlt,
       "Managed IT Services Ontario - Boximity MSP",
+    ],
+    [
+      "brand",
+      brandSize,
+      brandContentType,
+      brandAlt,
+      "Enter it once. Get it right. Bill it on time. - Boximity MSP",
+    ],
+    [
+      "pricing",
+      pricingSize,
+      pricingContentType,
+      pricingAlt,
+      "Pricing Plans - Boximity MSP",
+    ],
+    [
+      "security assessment",
+      assessmentSize,
+      assessmentContentType,
+      assessmentAlt,
+      "How exposed is your business? - Boximity MSP",
+    ],
+    [
+      "checklist",
+      checklistSize,
+      checklistContentType,
+      checklistAlt,
+      "The 10-Point Small Business Security Checklist - Boximity MSP",
+    ],
+    [
+      "resource",
+      resourceSize,
+      resourceContentType,
+      resourceAlt,
+      "Boximity MSP resource",
     ],
   ])(
     "the %s route serves a 1200x630 PNG under its own alt text",
@@ -239,5 +326,75 @@ describe("service landing page social cards", () => {
     expect(markup).toContain("SERVICES");
     expect(markup).toContain("Managed IT Services Ontario");
     expect(markup).toContain("Comprehensive Cloud Stack from $1,250/month");
+  });
+});
+
+describe("fixed-copy social cards", () => {
+  it.each([
+    [
+      "brand",
+      BrandOgImage,
+      "Managed IT that connects your business",
+      "Enter it once. Get it right. Bill it on time.",
+    ],
+    ["pricing", PricingOgImage, "PRICING", "Pricing Plans"],
+    [
+      "security assessment",
+      AssessmentOgImage,
+      "SECURITY ASSESSMENT",
+      "How exposed is your business?",
+    ],
+    [
+      "checklist",
+      ChecklistOgImage,
+      "SECURITY CHECKLIST",
+      "The 10-Point Small Business Security Checklist",
+    ],
+  ])(
+    "renders the %s eyebrow and title with no price",
+    (_card, renderImage, eyebrow, title) => {
+      renderImage();
+
+      const { markup, size } = readRenderedCard();
+      expect(size).toEqual({ width: 1200, height: 630 });
+      expect(markup).toContain(eyebrow);
+      expect(markup).toContain(title);
+      expect(markup).not.toContain("$");
+    },
+  );
+});
+
+describe("resource social card", () => {
+  const getLeadMagnetBySlugMock = jest.mocked(getLeadMagnetBySlug);
+  const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
+
+  it("renders that resource's title with no price", async () => {
+    getLeadMagnetBySlugMock.mockReturnValue({
+      slug: "a-rule",
+      content: "body",
+      frontmatter: {
+        title: "A One-Page Rule",
+        description: "description",
+        date: "2026-01-15",
+        published: true,
+        assets: [],
+      },
+    });
+
+    await ResourceOgImage(params("a-rule"));
+
+    expect(getLeadMagnetBySlugMock).toHaveBeenCalledWith("a-rule");
+    const { markup } = readRenderedCard();
+    expect(markup).toContain("RESOURCES");
+    expect(markup).toContain("A One-Page Rule");
+    expect(markup).not.toContain("$");
+  });
+
+  it("falls back to a generic card for an unknown resource", async () => {
+    getLeadMagnetBySlugMock.mockReturnValue(null);
+
+    await ResourceOgImage(params("no-such-resource"));
+
+    expect(readRenderedCard().markup).toContain("Boximity MSP Resources");
   });
 });

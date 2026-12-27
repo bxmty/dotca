@@ -32,7 +32,7 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 
 ## Where the copy lives
 
-- Rendered copy: each service route's `content.ts(x)` and `page.tsx` (meta, JSON-LD), `src/app/page.tsx`, the shared `ServiceLandingPage`, the service og-images, `src/lib/plan-catalog.ts`.
+- Rendered copy: each service route's `content.ts(x)` and `page.tsx` (meta, JSON-LD), `src/app/page.tsx`, the shared `ServiceLandingPage`, the share cards (`opengraph-image.tsx`: service pages, root brand card, pricing, security assessment, checklist, resources), `src/lib/plan-catalog.ts`.
 - `content/pages/*.md` are text copies. Nothing renders them. Update the `.md` and the rendered file in the same commit, so the two stay in step.
 
 ## Done when a copy change ships

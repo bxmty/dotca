@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
   alternates: { canonical: null },
   openGraph: null,
+  twitter: null,
 };
 
 // Resolve the token on every request: a cached render would outlive a revoked
