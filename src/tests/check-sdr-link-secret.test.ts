@@ -60,7 +60,7 @@ describe("SDR secret wiring", () => {
     readFileSync(join(repoRoot, relativePath), "utf8");
 
   it.each([
-    ".github/actions/deploy/action.yml",
+    "scripts/check-deploy-secrets.sh",
     "justfile",
     "scripts/local-deploy.sh",
   ])("%s runs the gate", (relativePath) => {
