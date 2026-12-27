@@ -29,6 +29,7 @@ test.describe("Button hover", () => {
     });
     const primaryButton = page.getByTestId("contact-submit-button");
 
+    await expect(primaryLink).toHaveCSS("filter", "none");
     expect((await hoverAndReadStyle(primaryLink)).filter).toBe(
       "brightness(1.08)",
     );
@@ -62,11 +63,11 @@ test.describe("Phone country list", () => {
     });
     await list.hover();
     const readScrollY = () => page.evaluate(() => window.scrollY);
-    const before = await readScrollY();
+    const scrollYBeforeWheel = await readScrollY();
 
     await page.mouse.wheel(0, WHEEL_DISTANCE_PX);
     await page.waitForTimeout(WHEEL_SETTLE_MS);
 
-    expect(await readScrollY()).toBe(before);
+    expect(await readScrollY()).toBe(scrollYBeforeWheel);
   });
 });
