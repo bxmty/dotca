@@ -10,23 +10,6 @@ import SectionHead from "@/app/components/SectionHead";
 import TextLink from "@/app/components/TextLink";
 import TickList from "@/app/components/TickList";
 
-/**
- * Icon names the "why" cards used to pick from. The ruled grid has no icon
- * discs (Component Spec), so the names are kept only so existing content
- * still type-checks.
- */
-export type WhyIconName =
-  | "lock"
-  | "clock"
-  | "clipboard"
-  | "trend"
-  | "lightbulb"
-  | "building"
-  | "users"
-  | "shieldCheck"
-  | "bolt"
-  | "dollar";
-
 export interface ServiceFaq {
   question: string;
   answer: string;
@@ -55,8 +38,7 @@ export interface ServiceLandingContent {
   keyFigures?: KeyFigureProps[];
   why: {
     heading: string;
-    /** `icon` is unused: the ruled grid has no icon discs. */
-    cards: { icon?: WhyIconName; title: string; body: string }[];
+    cards: { title: string; body: string }[];
   };
   what: {
     heading: string;
@@ -64,8 +46,7 @@ export interface ServiceLandingContent {
     highlight: { title: string; body: string };
     components: {
       heading: string;
-      /** `emoji` is unused: components render as a tick list. */
-      tiles: { emoji?: string; label: string }[];
+      tiles: { label: string }[];
     };
   };
   pack: {
@@ -77,8 +58,6 @@ export interface ServiceLandingContent {
     heading: string;
     lead: string;
     areas: {
-      /** Unused: the ruled grid has no icons. */
-      emoji?: string;
       name: string;
       description: string;
       /** Remote/onsite coverage note — never a response-time figure */

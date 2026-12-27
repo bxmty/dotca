@@ -57,12 +57,12 @@ Unlike traditional IT companies that focus solely on technology, our managed IT 
 
 ### Key Components of Our Managed IT Services Ontario
 
-- 🔒 Security
-- ⚡ Monitoring
-- 💾 Backup
-- 🛠️ Support
-- ☁️ Cloud
-- 🔗 Integration
+- Security
+- Monitoring
+- Backup
+- Support
+- Cloud
+- Integration
 
 ## Comprehensive Cloud Stack: Complete Managed IT Services Ontario
 
@@ -72,7 +72,7 @@ For 5 users • No contracts • Cancel anytime
 
 _See pricing page for full details and team sizes_
 
-#### 🔒 Advanced Cybersecurity
+#### Advanced Cybersecurity
 
 - Multi-layered protection against ransomware
 - Advanced endpoint protection
@@ -80,21 +80,21 @@ _See pricing page for full details and team sizes_
 - Security awareness training
 - Compliance support where you need it
 
-#### ⚡ 24/7 Proactive Monitoring
+#### 24/7 Proactive Monitoring
 
 - Real-time system monitoring
 - Automated maintenance and updates
 - Performance optimization
 - Issue prevention and alerts
 
-#### 💾 Cloud Backup & Recovery
+#### Cloud Backup & Recovery
 
 - Automated daily backups
 - Secure off-site storage
 - Quick disaster recovery
 - Backup testing and verification
 
-#### 🛠️ Unlimited Help Desk Support
+#### Unlimited Help Desk Support
 
 - Phone, email, and chat support
 - Remote troubleshooting
@@ -106,25 +106,25 @@ _See pricing page for full details and team sizes_
 
 We provide managed IT services Ontario-wide, with local expertise across major business centers.
 
-### 🏢 Toronto
+### Toronto
 
 Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.
 
 _Onsite and remote support_
 
-### 🏛️ Ottawa
+### Ottawa
 
 Operations-heavy firms whose systems need connecting and supporting, remotely, wherever they are in the region.
 
 _Remote support only_
 
-### 🏭 Hamilton
+### Hamilton
 
 Manufacturing, wholesale and logistics firms with dispatch, ERP and accounting systems to connect.
 
 _Onsite and remote support_
 
-### 🌾 London
+### London
 
 Construction, agriculture and distribution firms running separate systems for jobs and billing.
 
