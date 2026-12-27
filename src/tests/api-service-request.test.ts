@@ -178,7 +178,7 @@ describe("POST /api/service-request", () => {
     expect(mockCaptureMessage).not.toHaveBeenCalled();
   });
 
-  it("puts the new hire's personal contact details in the ticket comment and the notification", async () => {
+  it("puts the new hire’s personal contact details in the ticket comment and the notification", async () => {
     await post({
       ...joinerBody,
       fields: { ...joinerFields, newHirePersonalPhone: "(905) 555-0188" },
@@ -186,12 +186,12 @@ describe("POST /api/service-request", () => {
 
     const { comment } = mockCreateTicket.mock.calls[0][0];
     expect(comment).toContain(
-      "New hire's personal email: jane.doe@personal.example",
+      "New hire’s personal email: jane.doe@personal.example",
     );
-    expect(comment).toContain("New hire's personal phone: +19055550188");
+    expect(comment).toContain("New hire’s personal phone: +19055550188");
     expect(mockNotify.mock.calls[0][0].fields).toMatchObject({
-      "New hire's personal email": "jane.doe@personal.example",
-      "New hire's personal phone": "+19055550188",
+      "New hire’s personal email": "jane.doe@personal.example",
+      "New hire’s personal phone": "+19055550188",
     });
   });
 
@@ -220,7 +220,7 @@ describe("POST /api/service-request", () => {
     ).not.toMatch(/personal/i);
   });
 
-  describe("the new hire's Syncro contact", () => {
+  describe("the new hire’s Syncro contact", () => {
     const leaverBody = { token: TOKEN, mode: "leaver", fields: leaverFields };
 
     it("creates the contact under the organization, then files the ticket for the requester", async () => {
@@ -274,7 +274,7 @@ describe("POST /api/service-request", () => {
 
       const { comment } = mockCreateTicket.mock.calls[0][0];
       expect(comment).toMatch(
-        /\nNotes: \(not provided\)\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire's Syncro contact: #9102 https:\/\/boximity\.syncromsp\.com\/contacts\/9102$/,
+        /\nNotes: \(not provided\)\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire’s Syncro contact: #9102 https:\/\/boximity\.syncromsp\.com\/contacts\/9102$/,
       );
     });
 
@@ -284,7 +284,7 @@ describe("POST /api/service-request", () => {
       await post(joinerBody);
 
       expect(mockCreateTicket.mock.calls[0][0].comment).toMatch(
-        /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire's Syncro contact: created \(Syncro returned no id to link\)$/,
+        /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire’s Syncro contact: created \(Syncro returned no id to link\)$/,
       );
       expect(mockCaptureMessage).not.toHaveBeenCalled();
     });
@@ -303,7 +303,7 @@ describe("POST /api/service-request", () => {
         ticketNumber: "4321",
       });
       expect(mockCreateTicket.mock.calls[0][0].comment).toMatch(
-        /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire's Syncro contact: possible existing contact #733 https:\/\/boximity\.syncromsp\.com\/contacts\/733\. No contact was created or changed\.$/,
+        /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire’s Syncro contact: possible existing contact #733 https:\/\/boximity\.syncromsp\.com\/contacts\/733\. No contact was created or changed\.$/,
       );
       expect(mockCaptureMessage).not.toHaveBeenCalled();
     });
@@ -324,7 +324,7 @@ describe("POST /api/service-request", () => {
 
         expect(mockCreateTicket).toHaveBeenCalledTimes(1);
         expect(mockCreateTicket.mock.calls[0][0].comment).toMatch(
-          /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire's Syncro contact: not created\. A Boximity technician will add it manually\.$/,
+          /\n\nNote for Boximity technicians \(the requester does not need to do anything\)\nNew hire’s Syncro contact: not created\. A Boximity technician will add it manually\.$/,
         );
         expect(mockNotify).toHaveBeenCalledTimes(1);
       });
@@ -382,7 +382,7 @@ describe("POST /api/service-request", () => {
 
           const { comment } = mockCreateTicket.mock.calls[0][0];
           expect(comment).toMatch(
-            /\nNew hire's Syncro contact: may not have been created\. A Boximity technician will check the organization's contacts before adding one\.$/,
+            /\nNew hire’s Syncro contact: may not have been created\. A Boximity technician will check the organization’s contacts before adding one\.$/,
           );
           expect(comment).not.toMatch(/contact: not created/);
         },
@@ -404,7 +404,7 @@ describe("POST /api/service-request", () => {
 
         const { comment } = mockCreateTicket.mock.calls[0][0];
         expect(comment).toMatch(
-          /\nNew hire's Syncro contact: not created\. A Boximity technician will add it manually\.$/,
+          /\nNew hire’s Syncro contact: not created\. A Boximity technician will add it manually\.$/,
         );
         expect(comment).not.toMatch(/may not have been created/);
       });
@@ -420,7 +420,7 @@ describe("POST /api/service-request", () => {
         ticketNumber: "4321",
       });
       expect(mockCreateTicket.mock.calls[0][0].comment).toMatch(
-        /\nNew hire's Syncro contact: may not have been created\. A Boximity technician will check the organization's contacts before adding one\.$/,
+        /\nNew hire’s Syncro contact: may not have been created\. A Boximity technician will check the organization’s contacts before adding one\.$/,
       );
       expect(mockCaptureMessage.mock.calls).toEqual([
         [
@@ -446,7 +446,7 @@ describe("POST /api/service-request", () => {
         await expectResponse(await post(joinerBody), 200, { success: true });
 
         expect(mockNotify.mock.calls[0][0].fields).toMatchObject({
-          "New hire's Syncro contact": "created #9102",
+          "New hire’s Syncro contact": "created #9102",
         });
         expect(mockCaptureMessage.mock.calls).toEqual([
           [
@@ -491,7 +491,7 @@ describe("POST /api/service-request", () => {
           await post(joinerBody);
 
           expect(mockNotify.mock.calls[0][0].fields).toMatchObject({
-            "New hire's Syncro contact": expected,
+            "New hire’s Syncro contact": expected,
           });
           expect(mockCaptureMessage.mock.calls.at(-1)).toEqual([
             `Service request delivery failure: Syncro ticket unreachable (network_error), webmaster email ok, new hire contact ${expected}`,
@@ -520,7 +520,7 @@ describe("POST /api/service-request", () => {
       await post(joinerBody);
 
       expect(mockNotify.mock.calls[0][0].fields).toMatchObject({
-        "New hire's Syncro contact": "created #9102",
+        "New hire’s Syncro contact": "created #9102",
       });
       expect(mockCaptureMessage).not.toHaveBeenCalled();
     });
@@ -669,7 +669,7 @@ describe("POST /api/service-request", () => {
       expectNothingSent();
     });
 
-    it("returns 400 when the new hire's personal email is the requester's email", async () => {
+    it("returns 400 when the new hire’s personal email is the requester’s email", async () => {
       const response = await post({
         ...joinerBody,
         fields: {
@@ -680,7 +680,7 @@ describe("POST /api/service-request", () => {
 
       await expectResponse(response, 400, {
         error: "Please check the highlighted fields and try again.",
-        fieldErrors: { newHirePersonalEmail: "enter the new hire's own email" },
+        fieldErrors: { newHirePersonalEmail: "enter the new hire’s own email" },
       });
       expect(mockResolveToken).not.toHaveBeenCalled();
       expectNothingSent();
@@ -726,7 +726,7 @@ describe("POST /api/service-request", () => {
       expect(body).toEqual({
         code: "not_authorized",
         error:
-          "We don't recognise that email address. Please contact us directly at hi@boximity.ca or (289) 539-0098.",
+          "We don’t recognise that email address. Please contact us directly at hi@boximity.ca or (289) 539-0098.",
       });
       expect(JSON.stringify(body)).not.toContain(CLIENT_NAME);
       expect(JSON.stringify(body)).not.toContain("Placeholder");

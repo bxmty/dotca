@@ -10,23 +10,6 @@ import SectionHead from "@/app/components/SectionHead";
 import TextLink from "@/app/components/TextLink";
 import TickList from "@/app/components/TickList";
 
-/**
- * Icon names the "why" cards used to pick from. The ruled grid has no icon
- * discs (Component Spec), so the names are kept only so existing content
- * still type-checks.
- */
-export type WhyIconName =
-  | "lock"
-  | "clock"
-  | "clipboard"
-  | "trend"
-  | "lightbulb"
-  | "building"
-  | "users"
-  | "shieldCheck"
-  | "bolt"
-  | "dollar";
-
 export interface ServiceFaq {
   question: string;
   answer: string;
@@ -55,8 +38,7 @@ export interface ServiceLandingContent {
   keyFigures?: KeyFigureProps[];
   why: {
     heading: string;
-    /** `icon` is unused: the ruled grid has no icon discs. */
-    cards: { icon?: WhyIconName; title: string; body: string }[];
+    cards: { title: string; body: string }[];
   };
   what: {
     heading: string;
@@ -64,8 +46,7 @@ export interface ServiceLandingContent {
     highlight: { title: string; body: string };
     components: {
       heading: string;
-      /** `emoji` is unused: components render as a tick list. */
-      tiles: { emoji?: string; label: string }[];
+      tiles: { label: string }[];
     };
   };
   pack: {
@@ -77,8 +58,6 @@ export interface ServiceLandingContent {
     heading: string;
     lead: string;
     areas: {
-      /** Unused: the ruled grid has no icons. */
-      emoji?: string;
       name: string;
       description: string;
       /** Remote/onsite coverage note — never a response-time figure */
@@ -97,7 +76,7 @@ export interface ServiceLandingContent {
   };
 }
 
-// The Cloud 5 Pack is the one offer on every service page.
+// The Comprehensive Cloud Stack is the one offer on every service page.
 const PACK_PRICE = "$1,250";
 const PACK_TERMS =
   "No contracts · 30-day money-back guarantee · Cancel anytime";
@@ -132,7 +111,7 @@ export default function ServiceLandingPage({
               Get Free IT Assessment
             </ButtonLink>
             <ButtonLink variant="secondary" href="/pricing">
-              View Cloud 5 Pack Pricing
+              View Comprehensive Cloud Stack Pricing
             </ButtonLink>
           </>
         }
@@ -141,7 +120,7 @@ export default function ServiceLandingPage({
           <>
             <span>
               <b className="font-medium text-fig">{PACK_PRICE}</b> per month,
-              Cloud 5 Pack
+              Comprehensive Cloud Stack
             </span>
             <span>{hero.trustLine}</span>
             {trustSignal && <span>{trustSignal}</span>}
@@ -166,7 +145,7 @@ export default function ServiceLandingPage({
                 {paragraph}
               </p>
             ))}
-            {/* The spec's callout: the pale-purple highlight, no icon */}
+            {/* The spec's callout: the periwinkle highlight, no icon */}
             <div className="hl grid gap-1.5 px-5 py-4.5">
               <h3 className="m-0 text-prose font-semibold">
                 {what.highlight.title}
@@ -186,7 +165,7 @@ export default function ServiceLandingPage({
       <Section>
         <SectionHead title={pack.heading} lede={hero.card.intro} />
         <Offer
-          title="Cloud 5 Pack"
+          title="Comprehensive Cloud Stack"
           price={PACK_PRICE}
           priceUnit="per month for 5 users"
           action={{

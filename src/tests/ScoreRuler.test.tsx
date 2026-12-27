@@ -75,6 +75,29 @@ describe("ScoreRuler", () => {
     expect(screen.getByText("Exposed")).not.toHaveClass("text-ink");
   });
 
+  // jsdom has no layout, so the classes stand in for "not cut off"
+  it("lets the hit tier label run past its band instead of truncating", () => {
+    renderManagedScore();
+
+    expect(screen.getByText("Managed")).toHaveClass("whitespace-nowrap");
+    expect(screen.getByText("Managed")).not.toHaveClass("truncate");
+    expect(screen.getByText("Exposed")).toHaveClass("truncate");
+  });
+
+  it("grows the last band's hit label leftwards, inside the ruler", () => {
+    render(
+      <ScoreRuler
+        score={31}
+        maxScore={33}
+        thresholds={SMALL_TEAM_THRESHOLDS}
+        tier="resilient"
+        tierLabels={TIER_LABELS}
+      />,
+    );
+
+    expect(screen.getByText("Resilient")).toHaveClass("justify-self-end");
+  });
+
   it("labels the major ticks every 5 points on short scales", () => {
     // The counting figure would otherwise also read "0"
     mockReducedMotion(true);

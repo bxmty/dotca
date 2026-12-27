@@ -220,7 +220,7 @@ describe("SecurityAssessmentQuiz", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows only the segment's questions with a progress indicator", async () => {
+  it("shows only the segment’s questions with a progress indicator", async () => {
     startSoloQuiz();
     expect(
       screen.getByRole("heading", { level: 1, name: "First question text" }),
@@ -258,7 +258,7 @@ describe("SecurityAssessmentQuiz", () => {
     ).toBeInTheDocument();
   });
 
-  it("names each question's answers by its heading, shown once", () => {
+  it("names each question’s answers by its heading, shown once", () => {
     startSoloQuiz();
 
     expect(
@@ -267,7 +267,7 @@ describe("SecurityAssessmentQuiz", () => {
     expect(screen.getAllByText("First question text")).toHaveLength(1);
   });
 
-  it("moves focus to each new screen's heading", async () => {
+  it("moves focus to each new screen’s heading", async () => {
     goToDetails();
     expect(
       screen.getByRole("heading", { level: 1, name: /a little about you/i }),
@@ -311,7 +311,7 @@ describe("SecurityAssessmentQuiz", () => {
     expect(screen.getByText("Question 1 of 2")).toBeInTheDocument();
   });
 
-  it("fills the section's progress segment as questions advance", () => {
+  it("fills the section’s progress segment as questions advance", () => {
     goToDetails(/Growing business/i);
     fillLeadDetails();
     fireEvent.click(
@@ -441,7 +441,7 @@ describe("SecurityAssessmentQuiz", () => {
     expect(screen.getByText("CTA solo reactive")).toBeInTheDocument();
     await waitFor(() => {
       expect(
-        screen.getByText(/We'll follow up at dana@example.com/),
+        screen.getByText(/We’ll follow up at dana@example.com/),
       ).toBeInTheDocument();
     });
 
@@ -464,7 +464,7 @@ describe("SecurityAssessmentQuiz", () => {
     startSoloQuiz();
     await answerSoloQuestions();
     await waitFor(() => {
-      expect(screen.getByText(/We'll follow up at/)).toBeInTheDocument();
+      expect(screen.getByText(/We’ll follow up at/)).toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole("button", { name: /Review answers/i }));
@@ -494,9 +494,22 @@ describe("SecurityAssessmentQuiz", () => {
     fireEvent.click(screen.getByRole("button", { name: /Try again/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/We'll follow up at/)).toBeInTheDocument();
+      expect(screen.getByText(/We’ll follow up at/)).toBeInTheDocument();
     });
     expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
+  it("shows our copy, not the browser's, when the request never arrives", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    mockFetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    startSoloQuiz();
+    await answerSoloQuestions();
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("Something went wrong. Please try again in a moment."),
+      ).toBeInTheDocument();
+    });
+    expect(screen.queryByText("Failed to fetch")).not.toBeInTheDocument();
   });
 });
 

@@ -172,20 +172,19 @@ export default function OnboardingPage() {
       const responseData = await response.json().catch(() => null);
 
       if (!response.ok) {
-        throw new Error(
-          responseData?.error ||
-            `Failed to submit form (Status: ${response.status})`,
+        // Server copy is shown as sent: it carries its own punctuation.
+        setSubmitError(
+          (typeof responseData?.error === "string" && responseData.error) ||
+            `Failed to submit form (Status: ${response.status}). Please try again.`,
         );
+        setIsSubmitting(false);
+        return;
       }
 
       setIsComplete(true);
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitError(
-        error instanceof Error
-          ? `${error.message}. Please try again.`
-          : "Failed to submit form. Please try again.",
-      );
+      setSubmitError("Failed to submit form. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -219,8 +218,8 @@ export default function OnboardingPage() {
         }
       >
         <p className="m-0">
-          Thank you! We&apos;ve received your information and will be in touch
-          within one business day to get started.
+          Thank you! We’ve received your information and will be in touch within
+          one business day to get started.
         </p>
       </StatusPage>
     );
@@ -463,8 +462,10 @@ export default function OnboardingPage() {
               Back
             </Button>
           )}
+          {/* Keys keep React from turning Next into Submit mid-click */}
           {step < 3 ? (
             <Button
+              key="next"
               variant="primary"
               onClick={goToNextStep}
               className="ml-auto"
@@ -473,12 +474,13 @@ export default function OnboardingPage() {
             </Button>
           ) : (
             <Button
+              key="submit"
               type="submit"
               variant="primary"
               disabled={isSubmitting}
               className="ml-auto"
             >
-              {isSubmitting ? "Submitting..." : "Complete Onboarding"}
+              {isSubmitting ? "Submitting…" : "Complete Onboarding"}
             </Button>
           )}
         </div>

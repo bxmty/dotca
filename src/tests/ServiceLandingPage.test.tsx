@@ -36,8 +36,8 @@ const content: ServiceLandingContent = {
   why: {
     heading: "Why Test Firms Need IT",
     cards: [
-      { icon: "lock", title: "Protect Test Data", body: "Data body." },
-      { icon: "clock", title: "Meet Deadlines", body: "Deadline body." },
+      { title: "Protect Test Data", body: "Data body." },
+      { title: "Meet Deadlines", body: "Deadline body." },
     ],
   },
   what: {
@@ -46,14 +46,11 @@ const content: ServiceLandingContent = {
     highlight: { title: "Test-First Approach", body: "Highlight body." },
     components: {
       heading: "Key Components",
-      tiles: [
-        { emoji: "🔒", label: "Security" },
-        { emoji: "💾", label: "Backup" },
-      ],
+      tiles: [{ label: "Security" }, { label: "Backup" }],
     },
   },
   pack: {
-    heading: "Cloud 5 Pack for Test Firms",
+    heading: "Comprehensive Cloud Stack for Test Firms",
     groups: [
       { title: "Cybersecurity", items: ["Endpoint protection"] },
       { title: "Backup", items: ["Daily backups", "Restore testing"] },
@@ -64,13 +61,12 @@ const content: ServiceLandingContent = {
     lead: "We cover the test region.",
     areas: [
       {
-        emoji: "🏢",
         name: "Testville",
         description: "Where the tests live.",
         coverageNote: "Onsite and remote support",
       },
     ],
-    footer: "Don't see your city?",
+    footer: "Don’t see your city?",
     ctaLabel: "Check Service Availability",
   },
   faq: {
@@ -106,7 +102,9 @@ describe("ServiceLandingPage", () => {
       within(hero).getByRole("link", { name: "Get Free IT Assessment" }),
     ).toHaveAttribute("href", "/security-assessment");
     expect(
-      within(hero).getByRole("link", { name: "View Cloud 5 Pack Pricing" }),
+      within(hero).getByRole("link", {
+        name: "View Comprehensive Cloud Stack Pricing",
+      }),
     ).toHaveAttribute("href", "/pricing");
 
     // The price is the accent in the fact line; the trust lines ride along
@@ -191,14 +189,19 @@ describe("ServiceLandingPage", () => {
   it("renders one offer with the pack groups beside it", () => {
     render(<ServiceLandingPage content={content} />);
 
-    const pack = getSectionByHeading("Cloud 5 Pack for Test Firms");
+    const pack = getSectionByHeading(
+      "Comprehensive Cloud Stack for Test Firms",
+    );
     expect(
       within(pack).getByText("Everything your test team needs:"),
     ).toBeInTheDocument();
 
     // A single offer: one price, one action
     expect(
-      within(pack).getByRole("heading", { level: 3, name: "Cloud 5 Pack" }),
+      within(pack).getByRole("heading", {
+        level: 3,
+        name: "Comprehensive Cloud Stack",
+      }),
     ).toBeInTheDocument();
     expect(within(pack).getAllByText("$1,250")).toHaveLength(1);
     expect(
@@ -354,6 +357,18 @@ describe.each([
     expect(document.querySelectorAll("details")).toHaveLength(
       pageContent.faq.items.length,
     );
+  });
+
+  it("has no emoji in any card title", () => {
+    render(<Page />);
+
+    const titles = screen.getAllByRole("heading", { level: 3 });
+    expect(titles.length).toBeGreaterThan(0);
+    expect(
+      titles
+        .map((title) => title.textContent)
+        .filter((text) => /\p{Extended_Pictographic}/u.test(text!)),
+    ).toEqual([]);
   });
 
   it("keeps the FAQPage JSON-LD unchanged", () => {

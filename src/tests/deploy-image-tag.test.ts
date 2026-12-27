@@ -38,6 +38,11 @@ describe("deploy workflow image identity", () => {
       "**Image digest:** \\`${{ needs.quality-and-build.outputs.image_digest }}\\`",
     );
   });
+
+  it("writes step summaries to the real file, not one named $GITHUB_STEP_SUMMARY", () => {
+    // Every run block executes on the runner, so an escaped \$ is always literal text.
+    expect(deployWorkflow).not.toContain("\\$");
+  });
 });
 
 describe("rollback is an Ansible extra var", () => {

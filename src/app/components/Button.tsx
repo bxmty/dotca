@@ -1,10 +1,12 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ElementType, ReactNode } from "react";
 
-// Technical Manual buttons (docs/design/component-spec.html): one line each,
-// 2 px corners, primary or secondary, and a ruled disabled state (cell fill,
+// Technical Manual buttons (docs/design/component-spec.html): one line each
+// from 640 px (below that a long label wraps rather than clip the page),
+// 2 px corners (labels wrap only below 640 px), primary or secondary, and a ruled disabled state (cell fill,
 // --field edge, muted label) instead of a faded CTA. Hover sits behind
-// `enabled:` so it never fights the disabled look.
+// `not-disabled:` so it never fights the disabled look; `enabled:` would skip
+// links, which never match :enabled.
 
 export type ButtonVariant = "primary" | "secondary";
 
@@ -18,16 +20,16 @@ type ButtonStyle = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-ctl border min-h-12 font-sans font-semibold leading-none no-underline whitespace-nowrap cursor-pointer disabled:bg-cell disabled:border-field disabled:text-muted disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-ctl border min-h-12 font-sans font-semibold leading-tight text-center no-underline sm:whitespace-nowrap cursor-pointer disabled:bg-cell disabled:border-field disabled:text-muted disabled:cursor-not-allowed";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-cta text-cta-ink border-transparent enabled:hover:brightness-108",
+    "bg-cta text-cta-ink border-transparent not-disabled:hover:brightness-108",
   secondary:
-    "bg-transparent text-ink border-ink enabled:hover:bg-ink enabled:hover:text-bg",
+    "bg-transparent text-ink border-ink not-disabled:hover:bg-ink not-disabled:hover:text-bg",
 };
 
-const DEFAULT_SIZE_CLASSES = "px-5 py-3.5 text-body";
+const DEFAULT_SIZE_CLASSES = "px-5 py-3 text-body";
 const COMPACT_SIZE_CLASSES = "p-3 text-small";
 
 export function getButtonClassName({
@@ -45,6 +47,14 @@ export function getButtonClassName({
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+// /book 307s to Microsoft Bookings: next/link would prefetch it (and fetch it on
+// click) and hit a CORS error, so it gets a plain anchor.
+function getLinkComponent(
+  href: ComponentProps<typeof Link>["href"],
+): ElementType {
+  return href === "/book" ? "a" : Link;
 }
 
 type ButtonProps = ButtonStyle &
@@ -77,8 +87,9 @@ export function ButtonLink({
   className,
   ...linkProps
 }: ButtonLinkProps) {
+  const LinkComponent = getLinkComponent(linkProps.href);
   return (
-    <Link
+    <LinkComponent
       className={getButtonClassName({ variant, isBlock, isCompact, className })}
       {...linkProps}
     />
@@ -92,13 +103,14 @@ type UnboxLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
 };
 
 // The standout CTA: the button is a box. The lid carries the label; on hover
-// or focus it flips open on its back edge and the oxford interior says what
+// or focus it flips open on its back edge and the band-coloured interior says what
 // happens next. Only the lid is read aloud, the interior is decoration. Under
 // reduced motion the lid simply gives way, with no flip. Use it once per page,
 // at the end CTA: the Technical Manual rations its accents.
 export function UnboxLink({ children, peek, ...linkProps }: UnboxLinkProps) {
+  const LinkComponent = getLinkComponent(linkProps.href);
   return (
-    <Link
+    <LinkComponent
       className="group relative inline-block min-h-13 min-w-0 rounded-ctl no-underline [perspective:700px] max-sm:block sm:min-w-82"
       {...linkProps}
     >
@@ -119,6 +131,6 @@ export function UnboxLink({ children, peek, ...linkProps }: UnboxLinkProps) {
           &rarr;
         </span>
       </span>
-    </Link>
+    </LinkComponent>
   );
 }

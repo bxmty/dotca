@@ -53,7 +53,7 @@ describe("Stryker-compatible jest environments", () => {
     ).not.toHaveLength(0);
   });
 
-  it("uses Stryker's environment wrapper in every docblock", () => {
+  it("uses Stryker’s environment wrapper in every docblock", () => {
     const unwrapped = environments.filter(
       ({ environment }) =>
         environment !== undefined &&

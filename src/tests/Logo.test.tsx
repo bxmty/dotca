@@ -17,7 +17,7 @@ describe("Logo", () => {
     expect(logo).toHaveClass("text-logo");
   });
 
-  it("sizes by height and keeps the lockup's aspect ratio", () => {
+  it("sizes by height and keeps the lockup’s aspect ratio", () => {
     render(<Logo height={34} />);
 
     const logo = screen.getByRole("img", { name: "Boximity" });

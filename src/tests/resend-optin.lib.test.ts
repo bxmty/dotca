@@ -194,7 +194,7 @@ describe("subscribeToMonthlyBrief", () => {
     expect(Sentry.captureMessage).not.toHaveBeenCalled();
   });
 
-  it("fails when the existing contact's segment add fails", async () => {
+  it("fails when the existing contact’s segment add fails", async () => {
     mockCreateContact.mockResolvedValue(resendError("validation_error", 409));
     mockGetContact.mockResolvedValue(existingContact);
     mockAddContactSegment.mockResolvedValue(
@@ -212,7 +212,7 @@ describe("subscribeToMonthlyBrief", () => {
     );
   });
 
-  it("fails when the existing contact's topic update fails", async () => {
+  it("fails when the existing contact’s topic update fails", async () => {
     mockCreateContact.mockResolvedValue(resendError("validation_error", 409));
     mockGetContact.mockResolvedValue(existingContact);
     mockUpdateContactTopics.mockResolvedValue(

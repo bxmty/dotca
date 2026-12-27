@@ -129,7 +129,7 @@ describe("CheckoutPage Component", () => {
   it("shows loading state initially", () => {
     render(<CheckoutPage />);
 
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
   });
 
   it("redirects the Free plan to onboarding", async () => {
@@ -452,13 +452,13 @@ describe("CheckoutPage Component", () => {
   it("shows loading state correctly", async () => {
     render(<CheckoutPage />);
 
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
     expect(screen.queryByText("Customer Information")).not.toBeInTheDocument();
 
     selectBasicPlan();
 
     await waitFor(() => {
-      expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+      expect(screen.queryByText("Loading…")).not.toBeInTheDocument();
     });
 
     expect(screen.getByText("Customer Information")).toBeInTheDocument();
@@ -467,12 +467,12 @@ describe("CheckoutPage Component", () => {
   it("handles plan deselection", async () => {
     render(<CheckoutPage />);
 
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
 
     mockOnPlanSelected!(null);
 
     await waitFor(() => {
-      expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+      expect(screen.queryByText("Loading…")).not.toBeInTheDocument();
     });
 
     expect(screen.getByText("No Plan Selected")).toBeInTheDocument();
@@ -498,12 +498,12 @@ describe("CheckoutPage Component", () => {
       return screen.findByTestId("stripe-wrapper");
     }
 
-    it("offers an unticked checkbox naming what they'll receive", async () => {
+    it("offers an unticked checkbox naming what they’ll receive", async () => {
       await renderCustomerStep();
 
       expect(
         screen.getByRole("checkbox", {
-          name: "Send me Boximity's monthly security brief and occasional tips and offers",
+          name: "Send me Boximity’s monthly security brief and occasional tips and offers",
         }),
       ).not.toBeChecked();
     });

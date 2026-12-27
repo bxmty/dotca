@@ -1,9 +1,10 @@
 /**
- * GA4 cookie/environment helpers shared by server and client code.
+ * GA4 environment, measurement-ID and cookie helpers shared by server and
+ * client code. This is the one place environment → measurement ID is resolved.
  *
  * Kept separate from ga4.ts (the Measurement Protocol sender, which imports
- * Sentry and only makes sense server-side) so client code — like checkout,
- * which needs to read these cookies synchronously before submitting — can
+ * Sentry and only makes sense server-side) so client code — gtag.ts, and
+ * checkout, which reads these cookies synchronously before submitting — can
  * import this module without pulling server-only code into the bundle.
  */
 

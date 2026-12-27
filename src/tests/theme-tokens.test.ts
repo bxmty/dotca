@@ -50,7 +50,7 @@ function readDarkRootRule(css: string): string {
 }
 
 describe("Tailwind theme tokens", () => {
-  it("generates nothing for Tailwind's default colours, text sizes and radii", async () => {
+  it("generates nothing for Tailwind’s default colours, text sizes and radii", async () => {
     const css = await buildCss([
       "text-xl",
       "text-sm",
@@ -129,10 +129,20 @@ describe("Tailwind theme tokens", () => {
     expect(dark).toMatch(/color-scheme:\s*dark/);
   });
 
-  it("keeps the pale-purple highlight the same in both schemes", async () => {
+  it("turns the band ink navy with a top rule in dark mode only", async () => {
     const css = await buildCss([]);
 
-    expect(readRule(css, ":root")).toMatch(/--hl:\s*#E9DDE9/i);
+    expect(readRule(css, ":root")).toMatch(/--band:\s*#03194A/i);
+    expect(readDarkRootRule(css)).toMatch(/--band:\s*#0A2342/i);
+    expect(css).toMatch(
+      /prefers-color-scheme:\s*dark\)\s*\{\s*footer\.bg-band\s*\{\s*border-top:\s*1px solid var\(--band-rule\)/,
+    );
+  });
+
+  it("keeps the periwinkle highlight the same in both schemes", async () => {
+    const css = await buildCss([]);
+
+    expect(readRule(css, ":root")).toMatch(/--hl:\s*#E1DFF2/i);
     expect(readDarkRootRule(css)).not.toContain("--hl");
   });
 
@@ -146,7 +156,7 @@ describe("Tailwind theme tokens", () => {
     expect(island).toMatch(/color-scheme:\s*light/);
   });
 
-  it("colours the logo cultured and the focus accent band-fig on the oxford band", async () => {
+  it("colours the logo cultured and the focus accent band-fig on the band", async () => {
     const css = await buildCss([]);
 
     const band = readRule(css, ".bg-band");
@@ -154,13 +164,21 @@ describe("Tailwind theme tokens", () => {
     expect(band).toMatch(/--fig:\s*var\(--band-fig\)/);
   });
 
-  it("sets long-form copy in .prose at 18 px / 1.6 / 66 ch", async () => {
+  it("sets long-form copy in .prose at 18 px / 1.6 / 56 ch", async () => {
     const css = await buildCss([]);
 
     const prose = readRule(css, ".prose");
-    expect(prose).toContain("max-width: 66ch");
+    expect(prose).toContain("max-width: 56ch");
     expect(prose).toContain("font-size: 18px");
     expect(prose).toMatch(/line-height:\s*1\.6\b/);
+  });
+
+  it("balances headings, keeps lone words off paragraphs and smooths text", async () => {
+    const css = await buildCss([]);
+
+    expect(css).toMatch(/h1,\s*h2,\s*h3\s*{\s*text-wrap:\s*balance/);
+    expect(css).toMatch(/p,\s*li\s*{\s*text-wrap:\s*pretty/);
+    expect(css).toContain("-webkit-font-smoothing: antialiased");
   });
 
   it("keeps list markers in .prose, which preflight strips", async () => {

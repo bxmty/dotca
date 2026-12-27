@@ -52,7 +52,7 @@ describe("/security-assessment/call", () => {
     expect(screen.getByText(/Alex Doe/)).toBeInTheDocument();
   });
 
-  it("keeps the token out of the page's props, markup and web storage", async () => {
+  it("keeps the token out of the page’s props, markup and web storage", async () => {
     sessionCookie = signSdrToken({ name: "Alex Doe" });
 
     const page = await CallConsolePage();

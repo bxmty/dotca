@@ -37,7 +37,7 @@ describe("Offer", () => {
     expect(terms).not.toHaveClass("alert");
   });
 
-  it("lists what's included in the second ruled cell", () => {
+  it("lists what’s included in the second ruled cell", () => {
     render(<Offer {...offer} />);
 
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(

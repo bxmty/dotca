@@ -3,7 +3,10 @@
 // segments are mono labels; "(done)" is spoken, not drawn, since the rule's
 // colour carries it on screen. With `currentStepFraction`, the current
 // segment's rule fills partway in the accent and grows as the visitor moves
-// through the step (350 ms, none under reduced motion).
+// through the step (350 ms, none under reduced motion). Bars too long for a
+// phone show every number there but only the current step's name.
+
+const MAX_STEPS_LABELLED_ON_PHONE = 5;
 
 type StepState = "done" | "now" | "todo";
 
@@ -32,9 +35,14 @@ export default function StepProgress({
   currentStepFraction,
 }: StepProgressProps) {
   const hasPartialFill = currentStepFraction !== undefined;
+  // Seven equal columns overflow at 390 px; three fit
+  const hasTooManyStepsToLabelOnPhone =
+    steps.length > MAX_STEPS_LABELLED_ON_PHONE;
   return (
     <nav aria-label={`Step ${currentStep} of ${steps.length}`}>
-      <ol className="m-0 grid list-none auto-cols-fr grid-flow-col gap-1 p-0">
+      <ol
+        className={`m-0 grid list-none auto-cols-fr grid-flow-col gap-1 p-0${hasTooManyStepsToLabelOnPhone ? " max-sm:auto-cols-auto" : ""}`}
+      >
         {steps.map((title, index) => {
           const step = index + 1;
           const state = getStepState(step, currentStep);
@@ -42,7 +50,16 @@ export default function StepProgress({
             onStepSelect && state !== "todo" && step !== currentStep;
           const label = (
             <>
-              {step} {title}
+              {step}{" "}
+              <span
+                className={
+                  hasTooManyStepsToLabelOnPhone && state !== "now"
+                    ? "max-sm:sr-only"
+                    : undefined
+                }
+              >
+                {title}
+              </span>
               {state === "done" && <span className="sr-only"> (done)</span>}
             </>
           );
@@ -67,7 +84,7 @@ export default function StepProgress({
                 <button
                   type="button"
                   onClick={() => onStepSelect(step)}
-                  className="m-0 cursor-pointer border-0 bg-transparent p-0 font-inherit text-inherit"
+                  className={`m-0 cursor-pointer border-0 bg-transparent p-0 font-inherit text-inherit${hasTooManyStepsToLabelOnPhone ? " max-sm:w-full max-sm:pb-1.5 max-sm:text-left" : ""}`}
                 >
                   {label}
                 </button>

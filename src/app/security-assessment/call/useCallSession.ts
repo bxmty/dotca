@@ -12,9 +12,9 @@ import {
 } from "./callState";
 import { clearStoredCall, readStoredCall, storeCall } from "./callStorage";
 
-const SAVE_ERROR_MESSAGE = "The call didn't save. Please try again.";
+const SAVE_ERROR_MESSAGE = "The call didn’t save. Please try again.";
 const SESSION_ENDED_MESSAGE =
-  "Your session has ended, so the call didn't save. Open your SDR link again in this tab: everything you've entered will come back.";
+  "Your session has ended, so the call didn’t save. Open your SDR link again in this tab: everything you’ve entered will come back.";
 
 type CallPostOutcome = { isSaved: true } | { isSaved: false; message: string };
 

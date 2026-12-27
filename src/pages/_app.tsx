@@ -4,7 +4,8 @@ import { useRouter } from "next/router";
 import Script from "next/script";
 import "../app/globals.css";
 import { onCLS, onINP, onLCP, onFCP, onTTFB } from "web-vitals";
-import * as gtag from "../lib/gtag"; // Import your existing gtag.ts file
+import * as gtag from "../lib/gtag";
+import { resolveGa4MeasurementId } from "../lib/ga4Cookies";
 import { rootFontVariablesCss } from "../lib/fonts";
 
 // Add gtag to the Window interface
@@ -21,6 +22,7 @@ declare global {
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  const gaMeasurementId = resolveGa4MeasurementId();
 
   // Initialize Google Analytics
   useEffect(() => {
@@ -86,11 +88,11 @@ function MyApp({ Component, pageProps }: AppProps) {
         ${rootFontVariablesCss}
       `}</style>
       {/* Google Analytics Script - only load if we have a measurement ID */}
-      {gtag.GA_MEASUREMENT_ID && (
+      {gaMeasurementId && (
         <>
           <Script
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${gtag.GA_MEASUREMENT_ID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
           />
         </>
       )}

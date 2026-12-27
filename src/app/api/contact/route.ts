@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       name,
       firstName,
       lastName,
-      email,
+      email: rawEmail,
       phone,
       company,
       address,
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       name,
       firstName,
       lastName,
-      email,
+      email: rawEmail,
       phone,
       company,
       address,
@@ -79,6 +79,9 @@ export async function POST(request: Request) {
         );
       }
     }
+
+    // Normalised once here; everything below uses the trimmed address.
+    const email = rawEmail?.trim();
 
     // Determine full name based on input
     const fullName =
@@ -173,17 +176,26 @@ export async function POST(request: Request) {
       lastName: lastName || fullNameParts.lastName,
     };
 
+    // A 503 sends neither the confirmation nor the brief opt-in: the lead
+    // may not exist, and the visitor has been told the submission failed.
+    if (!isDelivered) {
+      return NextResponse.json(
+        {
+          error: SERVICE_UNAVAILABLE_MESSAGE,
+        },
+        { status: 503 },
+      );
+    }
+
     // The day-0 confirmation goes to every submitter whose lead landed,
     // opted in or not, and sits outside the delivery matrix: a failed send
     // is a Sentry warning inside sendConfirmationEmail, never a failed
-    // submission. A 503 sends none, since the lead may not exist.
-    if (isDelivered) {
-      await sendConfirmationEmail({
-        formType: "contact",
-        email,
-        firstName: submitterName.firstName,
-      });
-    }
+    // submission.
+    await sendConfirmationEmail({
+      formType: "contact",
+      email,
+      firstName: submitterName.firstName,
+    });
 
     // The brief opt-in sits outside the delivery matrix: only an explicit
     // true subscribes (never inferred), and a failed write is a Sentry
@@ -196,16 +208,7 @@ export async function POST(request: Request) {
       });
     }
 
-    if (isDelivered) {
-      return NextResponse.json({ success: true });
-    }
-
-    return NextResponse.json(
-      {
-        error: SERVICE_UNAVAILABLE_MESSAGE,
-      },
-      { status: 503 },
-    );
+    return NextResponse.json({ success: true });
   } catch (error) {
     // Error occurred during form submission
     console.error("Contact form submission error:", error);

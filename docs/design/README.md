@@ -2,7 +2,7 @@
 
 This folder is the design reference for the Tailwind cutover. It replaces Bootstrap with the
 Technical Manual system: Chivo + Chivo Mono, a neutral ground, queen blue as the one accent,
-and a pale-purple highlight in both modes. Build tickets reference this folder rather than the
+and a periwinkle highlight in both modes. Build tickets reference this folder rather than the
 original drafts.
 
 | File                                                     | What it is                                                                                                              |
@@ -35,7 +35,7 @@ state under reduced motion).
 
 Both SVGs come from the White artwork's knockout geometry with classes stripped and
 `fill="currentColor"`, so the theme colours them (`--logo`: oxford `#03194A` in light,
-cultured `#F8F9FB` in dark, cultured on the oxford footer band). The lockup is 34 px tall in the
+cultured `#F8F9FB` in dark, cultured on the footer band: oxford in light, ink navy `#0A2342` with a top rule in dark). The lockup is 34 px tall in the
 nav, with clear space equal to the cap height of the B on all sides and a minimum width of
 40 px.
 

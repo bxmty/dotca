@@ -2,11 +2,22 @@
 // The config you add here will be used whenever the server handles a request.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
+import { serveTunnelIntegration } from "@sentry/core/server";
 import * as Sentry from "@sentry/nextjs";
 import { scrubLinkTokens } from "./src/lib/sentry-scrub";
+import { createMonitoringTunnelOptions } from "./src/lib/sentry-tunnel";
 
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
+
+  // Browser envelopes use NEXT_PUBLIC_SENTRY_DSN. The managed tunnel
+  // otherwise forwards only SENTRY_DSN and answers the rest with
+  // 403 "DSN not allowed".
+  integrations: [
+    serveTunnelIntegration(
+      createMonitoringTunnelOptions(process.env.NEXT_PUBLIC_SENTRY_DSN),
+    ),
+  ],
 
   // Environment tagging for better issue organization
   environment: process.env.NEXT_PUBLIC_ENVIRONMENT,

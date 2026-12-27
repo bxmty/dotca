@@ -14,7 +14,7 @@ Enterprise-grade technology solutions without enterprise-level complexity or cos
 
 _per user per month_
 
-Ideal for startups and freelancers looking to understand their security posture
+Understand your device security posture at no cost
 
 - Syncro security agent (Windows only — Mac and Linux planned)
 - Periodic malware scans, plus a deeper scan when your security posture is poor
@@ -30,7 +30,7 @@ The Free plan is information only: it includes no antivirus, no automated alerts
 
 _per user per month_
 
-Perfect for small teams needing essential IT security and communication tools
+Essential IT security and communication tools: password manager, business email and support
 
 - Everything in Free
 - Password Manager
@@ -80,13 +80,13 @@ Complete IT management solution for businesses requiring enterprise-grade techno
 
 ## Frequently Asked Questions
 
-### What's included in the Password Manager?
+### What’s included in the Password Manager?
 
 Our Password Manager includes secure credential storage, password generation, multi-factor authentication, and admin controls to manage team access to company accounts.
 
 ### How long does implementation typically take?
 
-For most small businesses, our Basic package can be implemented within 1-2 weeks, Standard within 3-5 weeks, and Premium within 5-7 weeks, depending on your team size and existing infrastructure.
+For most small businesses, our Basic package can be implemented within 1–2 weeks, Standard within 3–5 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.
 
 ### Do these prices include all necessary software licenses?
 
@@ -94,7 +94,7 @@ Yes, all packages include the necessary licenses for the specified features. The
 
 ### What if my business needs change and I need to upgrade?
 
-You can upgrade your plan at any time. We'll prorate the difference and apply any unused portion of your current subscription to your new plan.
+You can upgrade your plan at any time. We’ll prorate the difference and apply any unused portion of your current subscription to your new plan.
 
 ## Ready to Transform Your Business Technology?
 

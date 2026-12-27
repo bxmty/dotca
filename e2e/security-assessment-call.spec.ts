@@ -25,7 +25,7 @@ const LINK_REJECTED_MESSAGE =
   `${SKIP_OPT_OUT_ENV_NAME}=1 to skip instead, if you know why.`;
 const DEPLOYED_TARGET_SKIP_REASON =
   `APP_URL targets a deployed environment, whose real ${SDR_LINK_SECRET_ENV_NAME} ` +
-  `can't verify a link signed with the fake e2e secret, so this spec can't run there.`;
+  `can’t verify a link signed with the fake e2e secret, so this spec can’t run there.`;
 const OPT_OUT_SKIP_REASON = `Skipped by ${SKIP_OPT_OUT_ENV_NAME}: the server rejected a link signed with the fake e2e secret.`;
 
 const SDR_NAME = "Marisol Testcaller";
@@ -188,7 +188,7 @@ async function readConsoleMessageAfterSync(presenter: Page): Promise<string> {
         const channel = new BroadcastChannel(channelName);
         const timeout = setTimeout(() => {
           channel.close();
-          reject(new Error("The console didn't answer a sync"));
+          reject(new Error("The console didn’t answer a sync"));
         }, 5000);
         channel.onmessage = ({ data }) => {
           if (data.kind !== "screen") return;
@@ -292,7 +292,7 @@ test.describe("Discovery call console and presenter", () => {
       });
     });
 
-    await test.step("the link becomes a cookie the page can't read", async () => {
+    await test.step("the link becomes a cookie the page can’t read", async () => {
       await consolePage.goto(link);
       await expect(
         consolePage.getByText(`Signed in as ${SDR_NAME}`),
@@ -490,7 +490,7 @@ test.describe("Discovery call console and presenter", () => {
       await expectNextStepOnlyOnConsole("results after the change");
       await expect(
         presenterMain.getByRole("radio"),
-        "the presenter's results have no answers left to click",
+        "the presenter’s results have no answers left to click",
       ).toHaveCount(0);
       await clickConsoleButton("Continue");
     });
@@ -569,5 +569,56 @@ test.describe("Discovery call console and presenter", () => {
       ]);
       expect(consolePage.url()).not.toContain(token);
     });
+  });
+});
+
+test.describe("Discovery call step bar on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("shows every number but only the current step’s name", async ({
+    page,
+  }) => {
+    const response = await page.goto(
+      `${CONSOLE_PATH}?t=${encodeURIComponent(mintTestToken())}`,
+    );
+    // The whole-call test above owns reporting a rejected link
+    test.skip(response?.status() === 404 && !!readLinkRejectedSkipReason());
+    await expect(() => readConsoleMessageAfterSync(page)).toPass({
+      timeout: 60_000,
+    });
+
+    const main = page.getByRole("main");
+    const steps = main.getByRole("listitem");
+    /** Rendered name widths (hidden ones are 1px) and overflowing segments. */
+    const readBar = () =>
+      steps.evaluateAll((items) => ({
+        shownNames: items
+          .filter((item) => item.querySelector("span")!.offsetWidth > 1)
+          .map((item) => item.querySelector("span")!.textContent),
+        overflowing: items
+          .filter((item) => item.scrollWidth > item.clientWidth)
+          .map((item) => item.textContent),
+      }));
+
+    await expect(steps).toHaveCount(7);
+    expect(await readBar()).toEqual({
+      shownNames: ["Contact"],
+      overflowing: [],
+    });
+
+    const form = page.getByRole("form", { name: "Prospect details" });
+    await form.getByRole("textbox", { name: "Name" }).fill(PROSPECT.name);
+    await form.getByRole("textbox", { name: "Email" }).fill(PROSPECT.email);
+    await form.getByRole("textbox", { name: "Company" }).fill(PROSPECT.company);
+    await main.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(steps.nth(1)).toHaveAttribute("aria-current", "step");
+    expect(await readBar()).toEqual({
+      shownNames: ["Size"],
+      overflowing: [],
+    });
+
+    // The hidden name still names the jump button
+    await main.getByRole("button", { name: /^1 Contact/ }).click();
+    await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
   });
 });

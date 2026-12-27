@@ -63,7 +63,7 @@ describe("getStripeAppearance", () => {
   });
 
   it.each(["light", "dark"] as const)(
-    "draws %s inputs like the site's fields: a --field edge and a danger bar when invalid",
+    "draws %s inputs like the site’s fields: a --field edge and a danger bar when invalid",
     (scheme) => {
       const tokens = scheme === "light" ? lightTokens : darkTokens;
       const { rules } = getStripeAppearance(scheme);

@@ -65,8 +65,8 @@ secret baked into Docker image, Umami removal.
         in all environments — gate behind development.
 17. [ ] Checkout Terms of Service / Privacy Policy links are `href="#"`; real
         pages exist at `/terms-of-service` and `/privacy-policy`.
-18. [ ] `src/lib/analytics.ts` is imported only by its own test — decide
-        whether to adopt it as the app-facing tracking API or delete it.
+18. [x] `src/lib/analytics.ts` was imported only by its own test. Deleted
+        in #774, along with that test. Callers use `gtag.ts`.
 19. [ ] Delete the now-unused `UMAMI_DB_PASSWORD`, `UMAMI_APP_SECRET`, and
         `UMAMI_ADMIN_PASSWORD` secrets from the GitHub Environment settings.
 20. [ ] Stray file `neline --no-merges` at the repo root (accidental `git log`

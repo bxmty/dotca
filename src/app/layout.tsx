@@ -10,7 +10,7 @@ import WebVitalsReporter from "./components/WebVitalsReporter";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import JsonLd from "./components/JsonLd";
 import BreadcrumbSchema from "./components/BreadcrumbSchema";
-import { GA_MEASUREMENT_ID } from "../lib/gtag";
+import { resolveGa4MeasurementId } from "../lib/ga4Cookies";
 import { getLocalBusinessSchema } from "../lib/schema";
 import { fontVariableClassNames } from "../lib/fonts";
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     default: "Boximity MSP — IT That Just Works",
   },
   description:
-    "For businesses that live outside the office, Boximity MSP replaces break-fix firefighting with technology that just works — one flat price, no surprises.",
+    "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
   keywords: [
     "IT Services",
     "MSP",
@@ -58,29 +58,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // No title, description, URL or image here: Next fills them per page from
+  // page metadata and the opengraph-image files.
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://boximity.ca",
-    title: "Boximity MSP — IT That Just Works",
-    description:
-      "For businesses that live outside the office, we replace break-fix firefighting with technology that just works — one flat price, no surprises.",
     siteName: "Boximity MSP",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Boximity MSP",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Boximity MSP — IT That Just Works",
-    description:
-      "For businesses that live outside the office, we replace break-fix firefighting with technology that just works — one flat price, no surprises.",
-    images: ["/images/twitter-image.jpg"],
   },
 };
 
@@ -89,6 +75,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaMeasurementId = resolveGa4MeasurementId();
+
   return (
     <html lang="en" className={fontVariableClassNames}>
       <head>
@@ -105,7 +93,7 @@ export default function RootLayout({
         {/* Google Analytics inline initialization script - must run immediately.
             send_page_view is disabled here: the GoogleAnalytics component sends
             exactly one page_view per navigation (including the first load). */}
-        {GA_MEASUREMENT_ID && (
+        {gaMeasurementId && (
           <Script
             id="gtag-init"
             strategy="beforeInteractive"
@@ -114,17 +102,17 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });
+                gtag('config', '${gaMeasurementId}', { send_page_view: false });
               `,
             }}
           />
         )}
 
         {/* Google Analytics script - only load the script, additional config happens in GoogleAnalytics component */}
-        {GA_MEASUREMENT_ID && (
+        {gaMeasurementId && (
           <Script
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
           />
         )}
         <Suspense fallback={null}>

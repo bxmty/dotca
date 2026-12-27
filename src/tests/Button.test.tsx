@@ -44,11 +44,11 @@ describe("Button", () => {
     expect(button.className).not.toMatch(/opacity/);
   });
 
-  it("keeps every variant on one line with 2px corners", () => {
+  it("keeps every variant on one line from 640px, with 2px corners", () => {
     for (const variant of ["primary", "secondary"] as const) {
       const classes = getButtonClassName({ variant }).split(" ");
       expect(classes).toEqual(
-        expect.arrayContaining(["whitespace-nowrap", "rounded-ctl"]),
+        expect.arrayContaining(["sm:whitespace-nowrap", "rounded-ctl"]),
       );
     }
   });

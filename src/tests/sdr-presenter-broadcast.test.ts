@@ -242,7 +242,7 @@ describe("projectPresenterScreen", () => {
     }
   });
 
-  it("doesn't send the answers' points", () => {
+  it("doesn’t send the answers' points", () => {
     const posture = projectPresenterScreen(content, {
       ...fullCall,
       screen: { name: "posture", index: 0 },
@@ -267,7 +267,7 @@ describe("an answer from the presenter", () => {
 
   it.each([
     ["another question", "q2", 0],
-    ["an answer that doesn't exist", "q1", 9],
+    ["an answer that doesn’t exist", "q1", 9],
     ["a non-integer answer", "q1", 0.5],
   ])("ignores %s", (_label, questionId, answerIndex) => {
     expect(

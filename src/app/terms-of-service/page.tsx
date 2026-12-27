@@ -4,7 +4,7 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
 export default function TermsOfService() {
   return (
     <ProsePage>
-      <h1>Boximity Inc. - Business-to-Business Terms and Conditions</h1>
+      <h1>Boximity Inc.&nbsp;– Business-to-Business Terms and Conditions</h1>
 
       <div className="callout hl" role="note">
         <p>
@@ -29,83 +29,83 @@ export default function TermsOfService() {
         </p>
         <ul>
           <li>
-            <strong>"After Hours"</strong> means from 17:30 - 09:00 hours Monday
+            <strong>“After Hours”</strong> means from 17:30 - 09:00 hours Monday
             to Friday and all day Saturday and Sunday, including Public Holidays
           </li>
           <li>
-            <strong>"Business Client"</strong> means the client is a business
+            <strong>“Business Client”</strong> means the client is a business
             entity (corporation, partnership, sole proprietorship, or other
             legal entity) purchasing Goods or Services for business purposes,
             and explicitly excludes consumers purchasing for personal, family,
             or household use
           </li>
           <li>
-            <strong>"Business Hours"</strong> means Monday to Friday from 09:00
+            <strong>“Business Hours”</strong> means Monday to Friday from 09:00
             to 17:30 hours excluding Public Holidays
           </li>
           <li>
-            <strong>"Client", "You" or "Your"</strong> means a Business Client
+            <strong>“Client”, “You” or “Your”</strong> means a Business Client
             who seeks or obtains a quote for, or who orders, Goods or Services
             from Us for business purposes
           </li>
           <li>
-            <strong>"Conditions"</strong> means these business-to-business terms
+            <strong>“Conditions”</strong> means these business-to-business terms
             and conditions
           </li>
           <li>
-            <strong>"Goods"</strong> means any goods and/or services sourced by
+            <strong>“Goods”</strong> means any goods and/or services sourced by
             Us or provided by Us in connection with any such goods and/or
             services including computer hardware and Software and any goods or
             services provided in connection with any of those things
           </li>
           <li>
-            <strong>"HST"</strong> means Harmonized Sales Tax as defined under
+            <strong>“HST”</strong> means Harmonized Sales Tax as defined under
             the Excise Tax Act (Canada), currently applicable in Ontario at the
             rate of 13%
           </li>
           <li>
-            <strong>"Order"</strong> means any order requested by You to Us for
+            <strong>“Order”</strong> means any order requested by You to Us for
             Goods or Services in any form
           </li>
           <li>
-            <strong>"Quote"</strong> means a quote provided to You by Us
+            <strong>“Quote”</strong> means a quote provided to You by Us
           </li>
           <li>
-            <strong>"Public Holidays"</strong> means any day which is a public
+            <strong>“Public Holidays”</strong> means any day which is a public
             holiday throughout Ontario, Canada
           </li>
           <li>
-            <strong>"Rates"</strong> means the hourly rates and other charges
+            <strong>“Rates”</strong> means the hourly rates and other charges
             for Services as set out in the Rates Schedule
           </li>
           <li>
-            <strong>"Rate Schedule"</strong> means the schedule of rates,
+            <strong>“Rate Schedule”</strong> means the schedule of rates,
             charges and conditions for Our services as set, and as may be varied
             by Us from time to time
           </li>
           <li>
-            <strong>"Return/Cancellation Fee"</strong> means a fee charged
+            <strong>“Return/Cancellation Fee”</strong> means a fee charged
             pursuant to clause 12.5 as set by Us from time to time
           </li>
           <li>
-            <strong>"Service request"</strong> means a request for service such
+            <strong>“Service request”</strong> means a request for service such
             as adds, moves, changes and technical assistance
           </li>
           <li>
-            <strong>"Services"</strong> means the provision of any services by
+            <strong>“Services”</strong> means the provision of any services by
             Us including Work, advice and recommendations
           </li>
           <li>
-            <strong>"Software"</strong> includes software and any installation,
+            <strong>“Software”</strong> includes software and any installation,
             update, associated software and any services provided in connection
             with any of these things
           </li>
           <li>
-            <strong>"Us", "Our" or "We"</strong> means Boximity Inc., a
+            <strong>“Us”, “Our” or “We”</strong> means Boximity Inc., a
             corporation incorporated under the laws of Ontario, Canada
           </li>
           <li>
-            <strong>"Work"</strong> means anything We may do, provide,
+            <strong>“Work”</strong> means anything We may do, provide,
             customise, produce or acquire for You
           </li>
         </ul>
@@ -142,7 +142,7 @@ export default function TermsOfService() {
         <h3>4. TERMINATION</h3>
         <p>
           <strong>4.1</strong> You may terminate upon ninety (90) days written
-          notice if We materially fail to fulfil obligations and don't cure
+          notice if We materially fail to fulfil obligations and don’t cure
           within thirty (30) days.
         </p>
         <p>
@@ -198,7 +198,7 @@ export default function TermsOfService() {
         <h3>9. VARIATION OF THESE TERMS AND CONDITIONS</h3>
         <p>
           <strong>9.1</strong> We may vary these Terms and Conditions with at
-          least thirty (30) days' written notice.
+          least thirty (30) days’ written notice.
         </p>
         <p>
           <strong>9.2</strong> You may terminate if You disagree with
@@ -258,7 +258,7 @@ export default function TermsOfService() {
           <strong>10.14</strong> Prices exclude HST.
         </p>
         <p>
-          <strong>10.15</strong> Goods covered by manufacturer's warranty.
+          <strong>10.15</strong> Goods covered by manufacturer’s warranty.
         </p>
         <p>
           <strong>10.16</strong> We may vary or withdraw quotes in Our
@@ -301,7 +301,7 @@ export default function TermsOfService() {
           <strong>12.2</strong> Payment at Rates set in Rate Schedule.
         </p>
         <p>
-          <strong>12.3</strong> We may vary Rates with thirty (30) days' notice.
+          <strong>12.3</strong> We may vary Rates with thirty (30) days’ notice.
         </p>
         <p>
           <strong>12.4</strong> Call-out fees may apply.
@@ -418,10 +418,10 @@ export default function TermsOfService() {
 
         <h3>20. WARRANTIES</h3>
         <p>
-          <strong>20.1</strong> Rely on manufacturer's warranties.
+          <strong>20.1</strong> Rely on manufacturer’s warranties.
         </p>
         <p>
-          <strong>20.2</strong> No liability for manufacturer's defaults.
+          <strong>20.2</strong> No liability for manufacturer’s defaults.
         </p>
 
         <h3>21. LIABILITY</h3>
@@ -767,7 +767,7 @@ export default function TermsOfService() {
           <li>Available for Business Clients with appropriate agreements</li>
           <li>Subject to availability and After Hours rates</li>
           <li>
-            "Emergency" determined per agreement or Our reasonable discretion
+            “Emergency” determined per agreement or Our reasonable discretion
           </li>
         </ul>
       </section>

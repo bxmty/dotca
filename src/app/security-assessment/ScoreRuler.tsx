@@ -12,7 +12,7 @@ type SegmentThresholds = QuizConfig["thresholds"][QuizSegment];
 
 // The results score (#688, direction B): a ruler with one tick per point,
 // lit up to the score, over the four tier bands with the hit band in the
-// pale-purple highlight. The figure counts up and the ticks light in order,
+// periwinkle highlight. The figure counts up and the ticks light in order,
 // once, over 1.1 s; under reduced motion both show their end state. Exposed
 // to assistive tech as one meter, so the counting figure is never read out.
 
@@ -199,11 +199,17 @@ export default function ScoreRuler({
               .join(" "),
           }}
         >
-          {bands.map((band) => (
+          {bands.map((band, index) => (
             <span
               key={band.tier}
-              className={`min-w-0 truncate pr-1 ${
-                band.tier === tier ? "font-medium text-ink" : "max-sm:invisible"
+              className={`min-w-0 ${
+                band.tier !== tier
+                  ? "truncate pr-1 max-sm:invisible"
+                  : // The hit label may outgrow its band; the last one grows
+                    // leftwards so it never leaves the ruler
+                    `font-medium whitespace-nowrap text-ink ${
+                      index === bands.length - 1 ? "justify-self-end" : ""
+                    }`
               }`}
             >
               {tierLabels[band.tier]}

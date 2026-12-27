@@ -12,14 +12,14 @@ import {
 
 const FAQ_ITEMS = [
   {
-    question: "What's included in the Password Manager?",
+    question: "What’s included in the Password Manager?",
     answer:
       "Our Password Manager includes secure credential storage, password generation, multi-factor authentication, and admin controls to manage team access to company accounts.",
   },
   {
     question: "How long does implementation typically take?",
     answer:
-      "For most small businesses, our Basic package can be implemented within 1-2 weeks, Standard within 3-5 weeks, and Premium within 5-7 weeks, depending on your team size and existing infrastructure.",
+      "For most small businesses, our Basic package can be implemented within 1–2 weeks, Standard within 3–5 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
   },
   {
     question: "Do these prices include all necessary software licenses?",
@@ -29,16 +29,16 @@ const FAQ_ITEMS = [
   {
     question: "What if my business needs change and I need to upgrade?",
     answer:
-      "You can upgrade your plan at any time. We'll prorate the difference and apply any unused portion of your current subscription to your new plan.",
+      "You can upgrade your plan at any time. We’ll prorate the difference and apply any unused portion of your current subscription to your new plan.",
   },
 ];
 
 // Pricing sheet from the Component Spec: a ruled table from 900 px, and one
 // stacked block per plan below it, both drawn from the plan catalog. The
-// Recommended plan is a pale-purple .hl island in both modes, topped by a
+// Recommended plan is a periwinkle .hl island in both modes, topped by a
 // 3 px CTA rule; it stops above the button, so each mode keeps one CTA
 // colour. Prices are mono 500 at 28 px (text-h2), never smaller: queen on
-// pale purple passes only as large text.
+// periwinkle passes only as large text.
 
 const PRICE_CLASS_NAME =
   "font-mono text-h2 leading-[1.05] font-medium tabular-nums";
@@ -95,7 +95,7 @@ function PlanAction({
   );
 }
 
-/** The Recommended plan's island head: pale purple under a 3 px CTA rule. */
+/** The Recommended plan's island head: periwinkle under a 3 px CTA rule. */
 function getIslandHeadClassName(plan: Plan): string {
   return plan.isRecommended ? `hl ${RECOMMENDED_RULE_CLASS_NAME}` : "";
 }

@@ -23,7 +23,7 @@
   --band-ink: #f8f9fb;
   --band-fig: #8ea7c1;
   --band-rule: #2a3f6b;
-  --hl: #e9dde9; /* the same in both schemes */
+  --hl: #e1dff2; /* the same in both schemes */
   --danger: #d7263d;
   color-scheme: light;
 }
@@ -40,12 +40,13 @@
     --cta-ink: #16171a;
     --fig: #7b99b6;
     --logo: #f8f9fb;
+    --band: #0a2342;
     --danger: #ff7a85;
     color-scheme: dark;
   }
 }
 
-/* The highlight is a light-token island: pale purple in both schemes. */
+/* The highlight is a light-token island: periwinkle in both schemes. */
 .hl {
   --ink: #191a1c;
   --muted: #555c67;
@@ -55,8 +56,14 @@
   --cta-ink: #ffffff;
   --fig: #436d97;
   background: var(--hl);
-  color: var(--ink);
   color-scheme: light;
+}
+
+/* Layered, so a text colour utility on the island's own element wins. */
+@layer base {
+  .hl {
+    color: var(--ink);
+  }
 }
 
 ::selection {
@@ -70,8 +77,15 @@
   color: var(--hl);
 }
 
-/* The oxford band (footer): cultured logo, and band-fig focus rings and
- * accents at 6.80:1 instead of queen blue's 3.12:1. */
+/* Ink navy sits close to the Night ground, so the footer takes a top rule. */
+@media (prefers-color-scheme: dark) {
+  footer.bg-band {
+    border-top: 1px solid var(--band-rule);
+  }
+}
+
+/* The band (footer; oxford, ink navy in dark): cultured logo, and band-fig focus rings and
+ * accents on --band-fig instead of queen blue. */
 .bg-band {
   --logo: var(--band-ink);
   --fig: var(--band-fig);
@@ -155,6 +169,21 @@
 }
 
 @layer base {
+  html {
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   body {
     background-color: var(--bg);
     color: var(--ink);
@@ -174,7 +203,7 @@
  * utility on an element inside (a chip, the end CTA's button) still wins. */
 @layer components {
   .prose {
-    @apply grid max-w-[66ch] gap-4.5 text-prose leading-[1.6];
+    @apply grid max-w-[56ch] gap-4.5 text-prose leading-[1.6];
   }
 
   .prose :where(h1, h2, h3, p, ul, ol, pre, blockquote, hr) {
@@ -238,7 +267,7 @@
     @apply grid gap-4.5;
   }
 
-  /* Callout: the pale-purple .hl island, with no icon, button or edge. A
+  /* Callout: the periwinkle .hl island, with no icon, button or edge. A
    * markdown blockquote renders as one (markdownComponents.tsx). */
   .prose :where(.callout) {
     @apply grid gap-1.5 px-5 py-4.5;
@@ -286,10 +315,47 @@
   border-radius: 2px 0 0 2px;
 }
 
-.react-tel-input.tel-field .selected-flag:hover,
-.react-tel-input.tel-field .selected-flag:focus,
+/* The vendor paints :hover and :focus, which a tap leaves behind: clear
+ * focus here and hover on touch, keeping the open and keyboard states. */
+.react-tel-input.tel-field .selected-flag:focus {
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .react-tel-input.tel-field .selected-flag:hover,
+  .react-tel-input.tel-field .country-list .country:hover {
+    background: var(--bg);
+  }
+}
+
+@media (hover: none) {
+  .react-tel-input.tel-field .selected-flag:hover,
+  .react-tel-input.tel-field .country-list .country:hover {
+    background: transparent;
+  }
+}
+
+.react-tel-input.tel-field .selected-flag:focus-visible,
 .react-tel-input.tel-field .flag-dropdown.open .selected-flag {
   background: var(--bg);
+}
+
+.react-tel-input.tel-field .flag-dropdown.open {
+  background: var(--cell);
+}
+
+.react-tel-input.tel-field .flag-dropdown.open,
+.react-tel-input.tel-field .selected-flag,
+.react-tel-input.tel-field .flag-dropdown.open .selected-flag {
+  border-radius: 2px 0 0 2px;
+}
+
+.react-tel-input.tel-field .selected-flag .arrow {
+  border-top-color: var(--muted);
+}
+
+.react-tel-input.tel-field .selected-flag .arrow.up {
+  border-bottom-color: var(--muted);
 }
 
 .react-tel-input.tel-field .form-control[aria-invalid="true"],
@@ -301,12 +367,17 @@
   box-shadow: inset 3px 0 0 var(--danger);
 }
 
+/* The dropdown list look, as in AddressAutocomplete. */
 .react-tel-input.tel-field .country-list {
   background: var(--cell);
   color: var(--ink);
+  border: 1px solid var(--field);
+  border-radius: 0;
+  box-shadow: none;
+  overscroll-behavior: contain;
 }
 
-.react-tel-input.tel-field .country-list .country:hover,
+/* After the hover rules, so the highlight also shows on touch. */
 .react-tel-input.tel-field .country-list .country.highlight {
   background: var(--bg);
 }

@@ -171,7 +171,7 @@ describe("loadSdrContent (malformed fixtures)", () => {
     ).toThrow(/sdr\.status must be draft or approved/);
   });
 
-  it("rejects a talk track for a question that doesn't exist", () => {
+  it("rejects a talk track for a question that doesn’t exist", () => {
     expect(
       loadBroken((content) => {
         content.sdr.talkTracks.retired_question = {

@@ -36,7 +36,7 @@ export default function SecurityChecklistPage() {
       <Section>
         <SectionHead
           title="Want a second pair of eyes?"
-          lede="If you'd rather have someone walk through your setup with you, we do free, no-pressure consultations for small businesses across Ontario."
+          lede="If you’d rather have someone walk through your setup with you, we do free, no-pressure consultations for small businesses across Ontario."
         />
         <div>
           <ButtonLink variant="primary" href="/#contact">

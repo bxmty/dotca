@@ -255,7 +255,7 @@ describe("POST /api/security-assessment/call", () => {
       expect(isRateLimited).not.toHaveBeenCalled();
     });
 
-    it("doesn't count rejected requests", async () => {
+    it("doesn’t count rejected requests", async () => {
       for (let attempt = 0; attempt < 8; attempt += 1) {
         const response = await POST(buildRequest({}));
         expect(response.status).toBe(401);
@@ -263,7 +263,7 @@ describe("POST /api/security-assessment/call", () => {
       expect(isRateLimited).not.toHaveBeenCalled();
     });
 
-    it("leaves the public route's limit in force for the same IP", async () => {
+    it("leaves the public route’s limit in force for the same IP", async () => {
       await postWithValidToken();
 
       const statuses: number[] = [];
@@ -471,7 +471,7 @@ describe("POST /api/security-assessment/call", () => {
   });
 
   describe("validation", () => {
-    it("rejects a body that isn't JSON", async () => {
+    it("rejects a body that isn’t JSON", async () => {
       const response = await POST(
         buildRequest({
           token: signSdrToken({ name: "Alex Doe" }),
@@ -626,7 +626,7 @@ describe("POST /api/security-assessment/call", () => {
             [textQuestion.id]: { isNotAsked: true, note: "Answered" },
           },
         }),
-        "A question marked not asked can't have an answer",
+        "A question marked not asked can’t have an answer",
       ],
       [
         "an answer both marked not asked and given a choice",
@@ -638,7 +638,7 @@ describe("POST /api/security-assessment/call", () => {
             },
           },
         }),
-        "A question marked not asked can't have an answer",
+        "A question marked not asked can’t have an answer",
       ],
     ])("rejects %s", async (_label, buildOverrides, message) => {
       await expectBadRequest(buildOverrides(), message);

@@ -222,13 +222,14 @@ export default function Checkout() {
   );
 
   if (isLoading) {
+    // Full height keeps the footer below the fold until the page is in
     return (
-      <div className="mx-auto max-w-[1120px] px-4 py-16 md:px-7">
-        <Suspense fallback={<p>Loading plans...</p>}>
+      <div className="mx-auto min-h-screen max-w-[1120px] px-4 py-16 md:px-7">
+        <Suspense fallback={<p>Loading plans…</p>}>
           <PlanSelector onPlanSelected={handlePlanSelected} />
         </Suspense>
         <p role="status" className="m-0 font-mono text-label text-muted">
-          Loading...
+          Loading…
         </p>
       </div>
     );

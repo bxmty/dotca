@@ -669,7 +669,7 @@ describe("findAuthorizedContact", () => {
     };
   }
 
-  it("finds the organization's authorized contact by email, ignoring case and whitespace", async () => {
+  it("finds the organization’s authorized contact by email, ignoring case and whitespace", async () => {
     const fetchMock = mockSyncro(() => ({ status: 200, body: contactsPage }));
     const { findAuthorizedContact } = loadSyncro();
 
@@ -813,7 +813,7 @@ describe("findAuthorizedContact", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it("keeps each organization's contacts apart", async () => {
+  it("keeps each organization’s contacts apart", async () => {
     const fetchMock = mockSyncro((url) => ({
       status: 200,
       body:
@@ -1180,7 +1180,7 @@ describe("createIntakeTicket", () => {
     );
   });
 
-  it("reports a Syncro 4xx as a rejection, with Syncro's message kept out of the summary and the log", async () => {
+  it("reports a Syncro 4xx as a rejection, with Syncro’s message kept out of the summary and the log", async () => {
     // Syncro's validation errors can quote the value they reject
     const echoingMessage = "Subject 'Leaver: John Roe' is too long";
     mockSyncro(() => ({ status: 422, body: { message: echoingMessage } }));
@@ -1267,7 +1267,7 @@ describe("createNewHireContact", () => {
     ]);
   });
 
-  it("reads the organization's contacts before it creates one", async () => {
+  it("reads the organization’s contacts before it creates one", async () => {
     const fetchMock = mockContacts({ status: 200, body: noContactsPage });
     const { createNewHireContact } = loadSyncro();
 
@@ -1408,7 +1408,7 @@ describe("createNewHireContact", () => {
 
     it.each([
       [
-        "another organization's contact with the same name",
+        "another organization’s contact with the same name",
         { id: 733, customer_id: 43, name: "Jane Doe" },
       ],
       [
@@ -1422,7 +1422,7 @@ describe("createNewHireContact", () => {
         },
       ],
       [
-        "a longer name that contains the new hire's",
+        "a longer name that contains the new hire’s",
         { id: 733, customer_id: 42, name: "Jane Doe-Smith" },
       ],
       [
@@ -1505,7 +1505,7 @@ describe("createNewHireContact", () => {
       ]);
     });
 
-    it("reports a rejection by status alone: Syncro's message reaches neither the result nor the log", async () => {
+    it("reports a rejection by status alone: Syncro’s message reaches neither the result nor the log", async () => {
       // Syncro's validation errors can quote the value they reject
       const echoingMessage =
         "Mobile +19055550188 is already taken by Jane Doe <Jane.Doe@personal.example>";

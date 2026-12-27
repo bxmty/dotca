@@ -46,6 +46,12 @@ on:
         type: boolean
         default: false
 
+# Staging pushes queue: a running deploy finishes, and a newer push replaces any
+# queued one, so a burst of merges costs one extra deploy. Other runs never share a group.
+concurrency:
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/staging' && 'deploy-staging-push' || format('deploy-{0}', github.run_id) }}
+  cancel-in-progress: false
+
 # Global environment variables
 env:
   REGISTRY: ghcr.io
@@ -244,7 +250,7 @@ jobs:
           - [ ] Environment Detection ✅
           - [ ] Quality Checks & Build ${{ steps.detect.outputs.should_build == 'true' && '⏳' || '⏭️' }}
           - [ ] Deployment ${{ steps.detect.outputs.should_deploy == 'true' && '⏳' || '⏭️' }}
-          - [ ] Integration Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
+          - [ ] Post-deploy E2E Tests ${{ steps.detect.outputs.should_test == 'true' && '⏳' || '⏭️' }}
           - [ ] Notifications ⏳
 
           ---
@@ -311,9 +317,9 @@ jobs:
 
       - name: Setup Node.js
         if: needs.detect-environment.outputs.should_build == 'true'
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           cache: "npm"
 
       - name: Install dependencies
@@ -331,6 +337,10 @@ jobs:
       - name: Validate blog content
         if: needs.detect-environment.outputs.should_build == 'true'
         run: node scripts/validate-blog-posts.js
+
+      - name: Check secret wiring
+        if: needs.detect-environment.outputs.should_build == 'true'
+        run: bash scripts/check-secret-wiring.sh
 
       - name: Run type checking
         if: needs.detect-environment.outputs.should_build == 'true' && github.event.inputs.skip_tests != 'true'
@@ -487,7 +497,7 @@ jobs:
             TEST_STATUS="⏭️ Skipped"
           fi
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ### 🔨 Build & Quality Status
           | Component | Status |
@@ -495,16 +505,47 @@ jobs:
           | Code Linting | ${{ steps.build.outcome == 'success' && '✅ Passed' || '❌ Failed' }} |
           | Type Checking | ${{ steps.build.outcome == 'success' && '✅ Passed' || '❌ Failed' }} |
           | Security Audit | ${{ steps.build.outcome == 'success' && '✅ Passed' || '⚠️ Warnings' }} |
-          | Unit Tests | \$TEST_STATUS |
-          | Docker Build | \$BUILD_STATUS |
+          | Unit Tests | $TEST_STATUS |
+          | Docker Build | $BUILD_STATUS |
 
           EOF
 
           if [ "${{ steps.build.outcome }}" = "success" ] && [ "${{ needs.detect-environment.outputs.should_build }}" = "true" ]; then
-            echo "**Image Tag:** \`${{ steps.meta.outputs.tags }}\`" >> \$GITHUB_STEP_SUMMARY
-            echo "**Image Digest:** \`${{ steps.build.outputs.digest }}\`" >> \$GITHUB_STEP_SUMMARY
-            echo "**Environment:** \`${{ needs.detect-environment.outputs.environment }}\`" >> \$GITHUB_STEP_SUMMARY
+            echo "**Image Tag:** \`${{ steps.meta.outputs.tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "**Image Digest:** \`${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "**Environment:** \`${{ needs.detect-environment.outputs.environment }}\`" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  # Report-only (#906 follow-up): findings go to the Security tab and never fail
+  # the run; a scan that cannot run does. Nothing depends on this job, and it
+  # gets no deploy secrets.
+  scan-image:
+    name: Scan image
+    runs-on: ubuntu-latest
+    needs: [detect-environment, quality-and-build]
+    if: needs.quality-and-build.outputs.image_digest != ''
+    permissions:
+      packages: read
+      security-events: write
+
+    steps:
+      - name: Scan with Trivy
+        # Pinned by digest: Trivy's release tags were hijacked in March 2026.
+        uses: docker://aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: >-
+            image --scanners vuln --severity HIGH,CRITICAL
+            --format sarif --output trivy.sarif
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ needs.quality-and-build.outputs.image_digest }}
+
+      - name: Upload findings to the Security tab
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-${{ needs.detect-environment.outputs.environment }}
 
   # Deployment job
   deploy:
@@ -524,7 +565,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform_version: "v1.17.1"
+          terraform_version: "v1.17.3"
 
       - name: Set deployment image tag
         id: image_tag
@@ -608,7 +649,7 @@ jobs:
         run: |
           DEPLOY_STATUS="${{ job.status == 'success' && '✅ Success' || job.status == 'failure' && '❌ Failed' || '⏳ Running' }}"
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ### 🚀 Deployment Status
           | Component | Details |
@@ -618,12 +659,12 @@ jobs:
           | Image Tag Used | \`${{ steps.image_tag.outputs.image_tag }}\` |
           | Image Digest | \`${{ needs.quality-and-build.outputs.image_digest }}\` |
           | Image Built For | \`${{ needs.detect-environment.outputs.environment }}\` |
-          | Deployment Status | \$DEPLOY_STATUS |
+          | Deployment Status | $DEPLOY_STATUS |
 
           EOF
 
           if [ "${{ job.status }}" = "success" ]; then
-            echo "**🌐 Application URL:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> \$GITHUB_STEP_SUMMARY
+            echo "**🌐 Application URL:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> "$GITHUB_STEP_SUMMARY"
           fi
 
   # Post-deploy E2E testing
@@ -673,14 +714,14 @@ jobs:
             TEST_URL="https://staging.boximity.ca"
           fi
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
-          ### 🧪 Integration Testing Status
+          ### 🧪 Post-deploy E2E Status
           | Test Type | Status |
           |-----------|--------|
-          | E2E Tests | \$E2E_STATUS |
+          | E2E Tests | $E2E_STATUS |
           | Test Environment | \`$DETECTED_ENV\` |
-          | Test URL | \$TEST_URL |
+          | Test URL | $TEST_URL |
 
           EOF
 
@@ -720,11 +761,11 @@ jobs:
           OVERALL_STATUS="${{ needs.deploy.result == 'success' && '✅ Success' || '❌ Failed' }}"
           DURATION="<!-- Workflow completed at ${{ github.event.head_commit.timestamp || 'unknown time' }} -->"
 
-          cat << EOF >> \$GITHUB_STEP_SUMMARY
+          cat << EOF >> "$GITHUB_STEP_SUMMARY"
 
           ## 📋 Final Deployment Summary
 
-          **Overall Status:** \$OVERALL_STATUS
+          **Overall Status:** $OVERALL_STATUS
           **Completed:** \`${{ github.event.head_commit.timestamp }}\`
 
           ### 🔄 Pipeline Results
@@ -746,8 +787,8 @@ jobs:
           EOF
 
           if [ "${{ needs.deploy.result }}" = "success" ]; then
-            echo "**🌐 Live Application:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> \$GITHUB_STEP_SUMMARY
+            echo "**🌐 Live Application:** https://${{ needs.detect-environment.outputs.environment == 'production' && 'boximity.ca' || needs.detect-environment.outputs.environment == 'staging' && 'staging.boximity.ca' || 'dev.boximity.ca' }}" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          echo "---" >> \$GITHUB_STEP_SUMMARY
-          echo "*Workflow completed* \$DURATION" >> \$GITHUB_STEP_SUMMARY
+          echo "---" >> "$GITHUB_STEP_SUMMARY"
+          echo "*Workflow completed* $DURATION" >> "$GITHUB_STEP_SUMMARY"

@@ -3,7 +3,7 @@ import { logLeadSubmission } from "@/lib/lead-log";
 describe("logLeadSubmission", () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it("writes one JSON line carrying the lead and each sink's outcome", () => {
+  it("writes one JSON line carrying the lead and each sink’s outcome", () => {
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
 
     logLeadSubmission({

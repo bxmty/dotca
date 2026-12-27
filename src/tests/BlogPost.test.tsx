@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import BlogPost from "@/app/components/BlogPost";
 import type { BlogOffer, BlogPost as BlogPostType } from "@/types/blog";
@@ -154,6 +154,19 @@ describe("BlogPost", () => {
     expect(header?.nextElementSibling).toContainElement(rail);
   });
 
+  it("drops the whole cover panel when the image fails to load", () => {
+    const { container } = renderPost({
+      coverImage: "/images/blog/missing.webp",
+    });
+
+    fireEvent.error(container.querySelector("img") as HTMLImageElement);
+
+    expect(container.querySelector("img")).toBeNull();
+    const header = screen.getByRole("heading", { level: 1 }).closest("header");
+    const rail = screen.getByRole("complementary", { name: "About this post" });
+    expect(header?.nextElementSibling).toContainElement(rail);
+  });
+
   describe("rail offer box", () => {
     function getRail() {
       return screen.getByRole("complementary", { name: "About this post" });
@@ -171,13 +184,14 @@ describe("BlogPost", () => {
       ).toHaveAttribute("href", "/book");
     });
 
-    it("offers the guide with the end CTA's label and target", () => {
+    it("offers the guide with a short label and the end CTA’s target", () => {
       renderPost(
         {},
         {
           type: "lead-magnet",
           slug: "backup-checklist",
           title: "Backup checklist",
+          assetLabel: "Download the one-page AI rule (PDF)",
         },
       );
 
@@ -189,9 +203,12 @@ describe("BlogPost", () => {
       const boxLink = within(box).getByRole("link");
       const endLink = within(endCta).getByRole("link");
       expect(boxLink).toHaveAttribute("href", "/resources/backup-checklist");
-      expect(boxLink).toHaveAccessibleName("Download the guide");
+      // The 220-260 px rail can't fit a full asset label on a one-line button.
+      expect(boxLink).toHaveAccessibleName("Get the guide");
       expect(endLink).toHaveAttribute("href", "/resources/backup-checklist");
-      expect(endLink).toHaveAccessibleName("Download the guide");
+      expect(endLink).toHaveAccessibleName(
+        "Download the one-page AI rule (PDF)",
+      );
     });
 
     it("shows no box when the cta is suppressed", () => {
@@ -207,7 +224,7 @@ describe("BlogPost", () => {
       renderPost();
 
       // bg-hl alone would leave dark-scheme ink and button colours on the
-      // pale purple; .hl switches every token to its light value.
+      // periwinkle; .hl switches every token to its light value.
       const box = within(getRail()).getByRole("region", {
         name: "Free assessment offer",
       });

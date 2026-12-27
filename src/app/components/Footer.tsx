@@ -52,9 +52,9 @@ const SHORT_COMMIT_HASH_LENGTH = 7;
 const BAND_LINK_CLASS_NAME = "text-band-ink no-underline hover:underline";
 
 /**
- * The oxford band, in both modes. bg-band re-points --logo at the cultured
+ * The band: oxford in light, ink navy in dark. bg-band re-points --logo at the cultured
  * ink and --fig at band-fig (globals.css), so the lockup, accents and focus
- * rings all read on oxford.
+ * rings all read on it.
  */
 export default function Footer() {
   // Set at build time (Dockerfile, deploy.yml) to the full commit SHA.

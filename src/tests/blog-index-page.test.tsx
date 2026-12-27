@@ -56,7 +56,7 @@ describe("blog index page", () => {
     expect(getRows(featuredList)).toHaveLength(featured.length);
   });
 
-  it("links each post's tags as chips to the tag pages", () => {
+  it("links each post’s tags as chips to the tag pages", () => {
     render(<BlogPage />);
 
     const [post] = getBlogPostSummaries();
@@ -77,7 +77,7 @@ describe("blog tag page", () => {
     render(await BlogTagPage({ params: Promise.resolve({ tag }) }));
   }
 
-  it("renders a dated list of the tag's posts with no cover images", async () => {
+  it("renders a dated list of the tag’s posts with no cover images", async () => {
     const posts = getBlogPostsByTag("Cybersecurity");
     expect(posts.length).toBeGreaterThan(0);
 

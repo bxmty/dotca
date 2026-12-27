@@ -55,7 +55,7 @@ describe("reduceCall once a save has started", () => {
     },
   );
 
-  it("still takes the save's outcome and a new call", () => {
+  it("still takes the save’s outcome and a new call", () => {
     const sending: CallState = { ...INITIAL_CALL, save: { status: "sending" } };
 
     expect(reduce(sending, { type: "saveSucceeded" }).save.status).toBe(
@@ -77,7 +77,7 @@ describe("reduceCall moves", () => {
     expect(reduce(last, { type: "goNext" }).screen).toEqual(last.screen);
   });
 
-  it("doesn't pass an unanswered posture question", () => {
+  it("doesn’t pass an unanswered posture question", () => {
     const unanswered: CallState = {
       ...INITIAL_CALL,
       screen: { name: "posture", index: 0 },
@@ -110,7 +110,7 @@ describe("selectCallResult", () => {
     expect(select(scoredContent, answers)).toBeUndefined();
   });
 
-  it("doesn't hide a scoring error behind 'not finished yet'", () => {
+  it("doesn’t hide a scoring error behind 'not finished yet'", () => {
     const withoutThresholds = {
       ...scoredContent,
       thresholds: {},

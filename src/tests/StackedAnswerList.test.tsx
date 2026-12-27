@@ -115,7 +115,7 @@ describe("StackedAnswerList", () => {
     expect(screen.getAllByText("How is security handled?")).toHaveLength(1);
   });
 
-  it("shows an option's detail line under its label", () => {
+  it("shows an option’s detail line under its label", () => {
     render(
       <StackedAnswerList
         legend="How big is your business?"

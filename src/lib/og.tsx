@@ -3,6 +3,13 @@ import { ImageResponse } from "next/og";
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 export const OG_IMAGE_CONTENT_TYPE = "image/png";
 
+// Colours are from docs/design/brand-sheet.html, and the band rule from
+// docs/design/component-spec.html; CSS variables do not reach the renderer.
+const OXFORD = "#03194a";
+const CULTURED = "#f8f9fb";
+const PERIWINKLE = "#e1dff2";
+const BAND_RULE = "#2a3f6b";
+
 /**
  * Render a branded 1200x630 social card. Used by the opengraph-image file
  * conventions so every shared link gets a consistent, correctly sized image
@@ -25,8 +32,8 @@ export function renderOgImage(options: {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px 72px",
-        backgroundColor: "#212529",
-        color: "#ffffff",
+        backgroundColor: OXFORD,
+        color: CULTURED,
         fontFamily: "sans-serif",
       }}
     >
@@ -35,7 +42,7 @@ export function renderOgImage(options: {
           display: "flex",
           alignItems: "center",
           fontSize: 28,
-          color: "#8bb9fe",
+          color: PERIWINKLE,
           letterSpacing: 1,
         }}
       >
@@ -58,13 +65,13 @@ export function renderOgImage(options: {
           justifyContent: "space-between",
           alignItems: "center",
           fontSize: 26,
-          color: "#adb5bd",
-          borderTop: "1px solid #495057",
+          color: CULTURED,
+          borderTop: `1px solid ${BAND_RULE}`,
           paddingTop: 28,
         }}
       >
         <div style={{ display: "flex" }}>{footer ?? "boximity.ca"}</div>
-        <div style={{ display: "flex", color: "#ffffff", fontWeight: 500 }}>
+        <div style={{ display: "flex", color: CULTURED, fontWeight: 500 }}>
           Boximity MSP
         </div>
       </div>

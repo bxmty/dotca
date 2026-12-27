@@ -47,7 +47,12 @@ function getCtaContent(offer: ShownBlogOffer): CtaContent {
         lede: "A free guide. Keep a copy.",
         label,
       },
-      rail: { regionName: "Free guide offer", text: offer.title, label },
+      // Fixed short label: an asset label overflows the narrow rail's one-line button.
+      rail: {
+        regionName: "Free guide offer",
+        text: offer.title,
+        label: "Get the guide",
+      },
     };
   }
 
@@ -105,7 +110,7 @@ export default function BlogCta({ offer = DEFAULT_OFFER }: BlogOfferProps) {
 }
 
 /**
- * The small pale-purple box that ends the post's left rail (Component Spec,
+ * The small periwinkle box that ends the post's left rail (Component Spec,
  * blog). It makes the same offer as the end CTA, so it is hidden on phones,
  * where the end CTA follows the body closely.
  */

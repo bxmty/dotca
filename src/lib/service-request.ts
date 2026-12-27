@@ -127,10 +127,10 @@ export const JOINER_FIELD_SPECS: readonly ServiceRequestFieldSpec<
   ...REQUESTER_FIELD_SPECS,
   {
     key: "newHireName",
-    label: "New hire's name",
+    label: "New hire’s name",
     section: "New hire",
     kind: "text",
-    requiredMessage: "enter the new hire's name",
+    requiredMessage: "enter the new hire’s name",
   },
   {
     key: "jobTitle",
@@ -147,17 +147,17 @@ export const JOINER_FIELD_SPECS: readonly ServiceRequestFieldSpec<
   },
   {
     key: "newHirePersonalEmail",
-    label: "New hire's personal email",
+    label: "New hire’s personal email",
     section: "New hire",
     kind: "email",
-    requiredMessage: "enter the new hire's personal email",
+    requiredMessage: "enter the new hire’s personal email",
   },
   {
     key: "newHirePersonalPhone",
-    label: "New hire's personal phone",
+    label: "New hire’s personal phone",
     section: "New hire",
     kind: "phone",
-    requiredMessage: "enter the new hire's personal phone",
+    requiredMessage: "enter the new hire’s personal phone",
     // Sits under the last of the two personal contact fields and covers both
     note: "Used only to send login details and to reach the new hire before day one.",
   },
@@ -213,10 +213,10 @@ export const LEAVER_FIELD_SPECS: readonly ServiceRequestFieldSpec<
   ...REQUESTER_FIELD_SPECS,
   {
     key: "employeeName",
-    label: "Departing employee's name",
+    label: "Departing employee’s name",
     section: "Departing employee",
     kind: "text",
-    requiredMessage: "enter the departing employee's name",
+    requiredMessage: "enter the departing employee’s name",
   },
   {
     key: "departureType",
@@ -301,7 +301,7 @@ export const SERVICE_REQUEST_TEXT_MAX_LENGTH = 200;
 export const SERVICE_REQUEST_LONG_TEXT_MAX_LENGTH = 2000;
 
 /** The fix when the new hire's personal email is the requester's email. */
-const NEW_HIRE_OWN_EMAIL_MESSAGE = "enter the new hire's own email";
+const NEW_HIRE_OWN_EMAIL_MESSAGE = "enter the new hire’s own email";
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DATE_TIME_PATTERN = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2})?$/;

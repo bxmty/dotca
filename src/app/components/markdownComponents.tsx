@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 // it. Only children are passed on, which drops
 // react-markdown's `node` prop before it reaches the DOM.
 
-/** A markdown blockquote (`> ...`) is a callout: the pale-purple .hl island. */
+/** A markdown blockquote (`> ...`) is a callout: the periwinkle .hl island. */
 function Callout({ children }: Pick<ComponentProps<"blockquote">, "children">) {
   return <blockquote className="callout hl">{children}</blockquote>;
 }

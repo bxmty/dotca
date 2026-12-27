@@ -3,11 +3,11 @@ import type { ServiceLandingContent } from "../ServiceLandingPage";
 export const architectureFirmsContent: ServiceLandingContent = {
   hero: {
     heading: "IT Services for Architecture Firms",
-    lead: "Specialized managed IT services designed specifically for architecture firms with 5-15 employees. Keep your design workflow running smoothly while you focus on creating exceptional buildings with our Cloud 5 Pack solution.",
+    lead: "Managed IT for architecture firms that connects CAD/BIM to project accounting. Enter the project once, and it reaches time tracking, billing and invoicing, with our Comprehensive Cloud Stack.",
     trustLine: "Serving architecture firms across Canada",
     imageAlt: "Architecture firm office with design technology",
     card: {
-      intro: "Everything your 5-10 person architecture firm needs:",
+      intro: "Everything your architecture firm needs:",
       items: [
         "24/7 Proactive Monitoring",
         "Advanced Cybersecurity",
@@ -23,22 +23,22 @@ export const architectureFirmsContent: ServiceLandingContent = {
     heading: "Why Architecture Firms Need Specialized IT Services",
     cards: [
       {
-        icon: "building",
-        title: "Protect Building Designs & Blueprints",
-        body: "Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm's and clients' architectural assets.",
+        title: "Connect Design to Billing",
+        body: "Project data lives in CAD/BIM and again in project accounting. We connect the two, so hours, milestones and invoices follow the model instead of being retyped.",
       },
       {
-        icon: "clock",
+        title: "Protect Building Designs & Blueprints",
+        body: "Architecture firms handle valuable intellectual property daily - building designs, blueprints, and construction documents. Our IT services for architecture firms include advanced data protection, secure CAD file management, and intellectual property safeguards that protect your firm’s and clients' architectural assets.",
+      },
+      {
         title: "Never Miss Construction Deadlines",
         body: "Stop wasting valuable design time troubleshooting IT issues. Our managed IT services for architecture firms ensure your CAD software, BIM tools, and project management systems work reliably so architects can focus on what matters most - delivering outstanding building designs.",
       },
       {
-        icon: "users",
         title: "Enable Design Collaboration",
         body: "Architecture projects require seamless collaboration between architects, engineers, and clients. Our IT support for architecture firms includes secure cloud collaboration tools, version control for CAD files, and integrated workflows that keep your design process flowing smoothly across distributed teams.",
       },
       {
-        icon: "lightbulb",
         title: "Stay Ahead of Building Technology Trends",
         body: "Architecture technology evolves rapidly with new BIM platforms, sustainable design tools, and construction management software. Our managed IT for architecture firms includes regular technology assessments and upgrades to ensure you always have access to cutting-edge design and building technologies.",
       },
@@ -48,7 +48,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
     heading: "What Are IT Services for Architecture Firms?",
     paragraphs: [
       "IT services for architecture firms refer to specialized technology management tailored to the unique needs of architectural practices. Unlike generic IT support, our solutions understand the critical importance of CAD file security, BIM collaboration requirements, and building design workflow reliability.",
-      "Our architecture firm IT support services are specifically designed for small to medium-sized architectural practices, providing enterprise-grade technology solutions without the complexity or cost. We become your virtual IT department, handling everything from cybersecurity to system updates to technical support.",
+      "Our architecture firm IT support services are specifically designed for architecture firms, connecting your design and project-accounting systems and keeping them supported. We become your virtual IT department, handling everything from cybersecurity to system updates to technical support.",
     ],
     highlight: {
       title: "Design-First Technology Approach",
@@ -57,20 +57,21 @@ export const architectureFirmsContent: ServiceLandingContent = {
     components: {
       heading: "Key Components of Our Architecture Firm IT Support",
       tiles: [
-        { emoji: "🔒", label: "Security" },
-        { emoji: "⚡", label: "Monitoring" },
-        { emoji: "💾", label: "Backup" },
-        { emoji: "🛠️", label: "Support" },
-        { emoji: "☁️", label: "Cloud" },
-        { emoji: "🏗️", label: "Design" },
+        { label: "Security" },
+        { label: "Monitoring" },
+        { label: "Backup" },
+        { label: "Support" },
+        { label: "Cloud" },
+        { label: "Design" },
       ],
     },
   },
   pack: {
-    heading: "Cloud 5 Pack: Complete IT Services for Architecture Firms",
+    heading:
+      "Comprehensive Cloud Stack: Complete IT Services for Architecture Firms",
     groups: [
       {
-        title: "🔒 Architecture Firm Cybersecurity",
+        title: "Architecture Firm Cybersecurity",
         items: [
           "Advanced protection against building design theft",
           "Secure CAD file and blueprint protection",
@@ -79,7 +80,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "⚡ 24/7 Proactive Monitoring",
+        title: "24/7 Proactive Monitoring",
         items: [
           "Real-time monitoring for CAD software and BIM tools",
           "Automated maintenance for architectural software",
@@ -88,7 +89,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "💾 Secure Building Design Backup & Recovery",
+        title: "Secure Building Design Backup & Recovery",
         items: [
           "Encrypted client building design backups",
           "CAD drawings and BIM model secure cloud storage",
@@ -97,7 +98,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         ],
       },
       {
-        title: "🛠️ Unlimited Help Desk Support",
+        title: "Unlimited Help Desk Support",
         items: [
           "Phone, email, and chat support for design teams",
           "Average 15-minute response time",
@@ -120,7 +121,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
         question:
           "How quickly can you implement IT services for our architecture firm?",
         answer:
-          "Most architecture firms can be up and running with our IT services within 1-2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Cloud 5 Pack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.",
+          "Most architecture firms can be up and running with our IT services within 1–2 weeks. We begin with a comprehensive design technology assessment to understand your current CAD and BIM setup, then implement our Comprehensive Cloud Stack solution. For urgent construction or design concerns, we can often provide immediate emergency support while the full implementation is underway.",
       },
       {
         question:
@@ -137,7 +138,7 @@ export const architectureFirmsContent: ServiceLandingContent = {
       {
         question: "Can you work with our existing CAD and BIM software?",
         answer:
-          "Yes, our IT support for architecture firms is designed to integrate seamlessly with AutoCAD, Revit, SketchUp, and other BIM tools. During onboarding, we assess your current technology stack and develop a migration plan that minimizes disruption to your design workflows while enhancing security and reliability for construction projects and client deliverables.",
+          "Yes, our IT support for architecture firms is designed to work with AutoCAD, Revit, SketchUp, and other BIM tools. We are vendor-neutral: we connect your CAD/BIM tools to your project accounting rather than asking you to replace either. Connections are scoped and quoted separately from the package, before you spend anything, and we plan around your design workflows to avoid disruption.",
       },
     ],
   },

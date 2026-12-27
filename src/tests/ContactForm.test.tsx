@@ -135,6 +135,32 @@ describe("ContactForm Component", () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByRole("alert")).toHaveTextContent(/^Error/);
+    expect(
+      screen.getByText("Server configuration error - missing API key"),
+    ).toBeInTheDocument();
+  });
+
+  it("shows our copy, not the browser's, when the request never arrives", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    (global.fetch as jest.Mock).mockRejectedValueOnce(
+      new TypeError("Failed to fetch"),
+    );
+    render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText(/Name/i), {
+      target: { value: "Test User" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "test@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/Phone/i), {
+      target: { value: "123-456-7890" },
+    });
+    fireEvent.click(screen.getByTestId("contact-submit-button"));
+
+    expect(
+      await screen.findByText("Failed to submit request. Please try again."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Failed to fetch/)).not.toBeInTheDocument();
   });
 
   it("shows success message and does not redirect when API returns a message", async () => {
@@ -254,7 +280,7 @@ describe("ContactForm Component", () => {
       expect(global.fetch).not.toHaveBeenCalled();
     });
 
-    it("clears a field's error once it is edited", () => {
+    it("clears a field’s error once it is edited", () => {
       render(<ContactForm />);
 
       fireEvent.click(screen.getByTestId("contact-submit-button"));
@@ -330,12 +356,12 @@ describe("ContactForm Component", () => {
 
     // Check if button is disabled and shows loading text
     expect(screen.getByTestId("contact-submit-button")).toBeDisabled();
-    expect(screen.getByText("Submitting...")).toBeInTheDocument();
+    expect(screen.getByText("Submitting…")).toBeInTheDocument();
   });
 
   describe("monthly brief opt-in", () => {
     const OPT_IN_COPY =
-      "Send me Boximity's monthly security brief and occasional tips and offers";
+      "Send me Boximity’s monthly security brief and occasional tips and offers";
 
     function fillAndSubmit() {
       fireEvent.change(screen.getByLabelText(/Name/i), {
@@ -354,7 +380,7 @@ describe("ContactForm Component", () => {
       return JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body);
     }
 
-    it("offers an unticked checkbox naming what they'll receive", () => {
+    it("offers an unticked checkbox naming what they’ll receive", () => {
       render(<ContactForm />);
 
       expect(

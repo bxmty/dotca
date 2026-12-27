@@ -41,7 +41,7 @@ describe("scripts/check-sdr-link-secret.sh", () => {
     },
   );
 
-  it("only warns for an environment that isn't deployed", () => {
+  it("only warns for an environment that isn’t deployed", () => {
     const { status, output } = runCheck("local", undefined);
 
     expect(status).toBe(0);
@@ -60,7 +60,7 @@ describe("SDR secret wiring", () => {
     readFileSync(join(repoRoot, relativePath), "utf8");
 
   it.each([
-    ".github/actions/deploy/action.yml",
+    "scripts/check-deploy-secrets.sh",
     "justfile",
     "scripts/local-deploy.sh",
   ])("%s runs the gate", (relativePath) => {

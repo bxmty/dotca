@@ -31,6 +31,12 @@ describe("/service-request/[token]", () => {
     jest.mocked(captureMessage).mockClear();
   });
 
+  it("sends no share title or image, on Twitter either", () => {
+    // null, not absent: absent would inherit the brand card and page title
+    expect(metadata.openGraph).toBeNull();
+    expect(metadata.twitter).toBeNull();
+  });
+
   it("404s on a token that matches no client", async () => {
     mockResolveIntakeToken.mockResolvedValue({ status: "no_match" });
 
@@ -95,7 +101,7 @@ describe("/service-request/[token]", () => {
       expect(captureMessage).not.toHaveBeenCalled();
     });
 
-    it("keeps the client's name out of the page", async () => {
+    it("keeps the client’s name out of the page", async () => {
       const page = await ServiceRequestPage({
         params: Promise.resolve({ token: TOKEN }),
       });

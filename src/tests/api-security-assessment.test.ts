@@ -445,9 +445,12 @@ describe("POST /api/security-assessment", () => {
     });
     mockNotify.mockResolvedValueOnce(false);
 
-    const response = await POST(buildRequest(buildSubmission()));
+    const response = await POST(
+      buildRequest(buildSubmission({ wantsBrief: true })),
+    );
 
     await expectJson(response, 503, { error: SERVICE_UNAVAILABLE_MESSAGE });
+    expect(mockCreateResendContact).not.toHaveBeenCalled();
   });
 
   it("rate limits the sixth submission from one IP", async () => {
