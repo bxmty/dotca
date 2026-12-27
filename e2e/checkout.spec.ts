@@ -98,3 +98,77 @@ test.describe("Paid Checkout Flow", () => {
     expect((await response.json()).error).toBe("Unknown plan");
   });
 });
+
+// Measured on a production build; dev mode's timing hides or invents shifts.
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+]) {
+  test.describe(`Checkout layout stability at ${viewport.width}px`, () => {
+    test.use({ viewport });
+
+    test("Direct load does not shift the page", async ({ page }) => {
+      await page.goto("/checkout?plan=Basic");
+      await page.waitForLoadState("networkidle");
+      await expect(page.getByTestId("continue-to-payment")).toBeAttached();
+
+      const cumulativeShift = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            let total = 0;
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries() as unknown as {
+                value: number;
+                hadRecentInput: boolean;
+              }[]) {
+                if (!entry.hadRecentInput) total += entry.value;
+              }
+            }).observe({ type: "layout-shift", buffered: true });
+            setTimeout(() => resolve(total), 500);
+          }),
+      );
+
+      test.info().annotations.push({
+        type: "CLS",
+        description: String(cumulativeShift),
+      });
+      expect(cumulativeShift).toBeLessThanOrEqual(0.02);
+    });
+
+    // CLS ignores shifts right after a click, so watch the footer itself
+    test("Navigation from pricing never flashes the footer", async ({
+      page,
+    }) => {
+      await page.goto("/pricing");
+      await page.waitForLoadState("networkidle");
+
+      await page.evaluate(() => {
+        const state = window as unknown as { highestFooterTop: number };
+        state.highestFooterTop = Infinity;
+        const sample = () => {
+          const footer = document.querySelector("footer");
+          if (footer && location.pathname === "/checkout") {
+            state.highestFooterTop = Math.min(
+              state.highestFooterTop,
+              footer.getBoundingClientRect().top,
+            );
+          }
+          requestAnimationFrame(sample);
+        };
+        new MutationObserver(sample).observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+        sample();
+      });
+      await page.locator('a[href="/checkout?plan=Basic"]:visible').click();
+      await expect(page.getByTestId("continue-to-payment")).toBeAttached();
+
+      const highestFooterTop = await page.evaluate(
+        () =>
+          (window as unknown as { highestFooterTop: number }).highestFooterTop,
+      );
+      expect(highestFooterTop).toBeGreaterThanOrEqual(viewport.height);
+    });
+  });
+}
