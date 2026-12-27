@@ -58,29 +58,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // No title, description, URL or image here: Next fills them per page from
+  // page metadata and the opengraph-image files.
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://boximity.ca",
-    title: "Boximity MSP — IT That Just Works",
-    description:
-      "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
     siteName: "Boximity MSP",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Boximity MSP",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Boximity MSP — IT That Just Works",
-    description:
-      "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
-    images: ["/images/twitter-image.jpg"],
   },
 };
 
