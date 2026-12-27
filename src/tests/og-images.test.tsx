@@ -168,6 +168,24 @@ describe("renderOgImage", () => {
   });
 });
 
+describe("social card colours", () => {
+  // Values from docs/design/brand-sheet.html.
+  const OXFORD = "#03194a";
+  const CULTURED = "#f8f9fb";
+  const PERIWINKLE = "#e1dff2";
+
+  it("sets cultured text and a periwinkle eyebrow on an oxford ground", () => {
+    const { markup } = renderCard({ title: "A title", eyebrow: "BLOG" });
+    const textColours = [...markup.matchAll(/[;"]color:(#[0-9a-f]+)/g)].map(
+      (match) => match[1],
+    );
+
+    expect(markup).toContain(`background-color:${OXFORD}`);
+    expect(new Set(textColours)).toEqual(new Set([CULTURED, PERIWINKLE]));
+    expect(markup).toMatch(new RegExp(`color:${PERIWINKLE}[^>]*>BLOG<`));
+  });
+});
+
 describe("opengraph-image route metadata", () => {
   it.each([
     ["blog post", blogSize, blogContentType, blogAlt, "Boximity MSP blog post"],
