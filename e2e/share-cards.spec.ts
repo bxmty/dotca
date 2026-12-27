@@ -3,7 +3,14 @@ import { test, expect } from "@playwright/test";
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 test.describe("Share cards @read-only", () => {
-  for (const path of ["/", "/blog", "/services/managed-it-services-ontario"]) {
+  for (const path of [
+    "/",
+    "/blog",
+    "/pricing",
+    "/security-assessment",
+    "/security-assessment/checklist",
+    "/services/managed-it-services-ontario",
+  ]) {
     test(`${path} shares its own title and a real image`, async ({
       page,
       request,

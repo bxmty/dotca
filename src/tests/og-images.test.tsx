@@ -29,6 +29,11 @@ jest.mock("@/lib/blog", () => ({
   formatBlogDate: jest.fn((date: string) => `formatted(${date})`),
 }));
 
+jest.mock("@/lib/lead-magnets", () => ({
+  getLeadMagnetBySlug: jest.fn(),
+}));
+
+import { getLeadMagnetBySlug } from "@/lib/lead-magnets";
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
 import { getBlogPostBySlug } from "@/lib/blog";
 import BlogOgImage, {
@@ -51,6 +56,30 @@ import BrandOgImage, {
   contentType as brandContentType,
   size as brandSize,
 } from "@/app/opengraph-image";
+
+import PricingOgImage, {
+  alt as pricingAlt,
+  contentType as pricingContentType,
+  size as pricingSize,
+} from "@/app/pricing/opengraph-image";
+
+import AssessmentOgImage, {
+  alt as assessmentAlt,
+  contentType as assessmentContentType,
+  size as assessmentSize,
+} from "@/app/security-assessment/opengraph-image";
+
+import ChecklistOgImage, {
+  alt as checklistAlt,
+  contentType as checklistContentType,
+  size as checklistSize,
+} from "@/app/security-assessment/checklist/opengraph-image";
+
+import ResourceOgImage, {
+  alt as resourceAlt,
+  contentType as resourceContentType,
+  size as resourceSize,
+} from "@/app/resources/[slug]/opengraph-image";
 
 const getBlogPostBySlugMock = getBlogPostBySlug as jest.MockedFunction<
   typeof getBlogPostBySlug
@@ -215,6 +244,34 @@ describe("opengraph-image route metadata", () => {
       brandAlt,
       "Enter it once. Get it right. Bill it on time. - Boximity MSP",
     ],
+    [
+      "pricing",
+      pricingSize,
+      pricingContentType,
+      pricingAlt,
+      "Pricing Plans - Boximity MSP",
+    ],
+    [
+      "security assessment",
+      assessmentSize,
+      assessmentContentType,
+      assessmentAlt,
+      "How exposed is your business? - Boximity MSP",
+    ],
+    [
+      "checklist",
+      checklistSize,
+      checklistContentType,
+      checklistAlt,
+      "The 10-Point Small Business Security Checklist - Boximity MSP",
+    ],
+    [
+      "resource",
+      resourceSize,
+      resourceContentType,
+      resourceAlt,
+      "Boximity MSP resource",
+    ],
   ])(
     "the %s route serves a 1200x630 PNG under its own alt text",
     (_route, size, contentType, alt, expectedAlt) => {
@@ -281,5 +338,76 @@ describe("brand social card", () => {
     expect(markup).toContain("Managed IT that connects your business");
     expect(markup).toContain("Enter it once. Get it right. Bill it on time.");
     expect(markup).not.toContain("$");
+  });
+});
+
+describe("pricing social card", () => {
+  it("renders the page title with no price", () => {
+    PricingOgImage();
+
+    const { markup, size } = readRenderedCard();
+    expect(size).toEqual({ width: 1200, height: 630 });
+    expect(markup).toContain("PRICING");
+    expect(markup).toContain("Pricing Plans");
+    expect(markup).not.toContain("$");
+  });
+});
+
+describe("security assessment social card", () => {
+  it("renders the page title with no price", () => {
+    AssessmentOgImage();
+
+    const { markup, size } = readRenderedCard();
+    expect(size).toEqual({ width: 1200, height: 630 });
+    expect(markup).toContain("SECURITY ASSESSMENT");
+    expect(markup).toContain("How exposed is your business?");
+    expect(markup).not.toContain("$");
+  });
+});
+
+describe("checklist social card", () => {
+  it("renders the page title with no price", () => {
+    ChecklistOgImage();
+
+    const { markup, size } = readRenderedCard();
+    expect(size).toEqual({ width: 1200, height: 630 });
+    expect(markup).toContain("SECURITY CHECKLIST");
+    expect(markup).toContain("The 10-Point Small Business Security Checklist");
+    expect(markup).not.toContain("$");
+  });
+});
+
+describe("resource social card", () => {
+  const getLeadMagnetBySlugMock = jest.mocked(getLeadMagnetBySlug);
+  const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
+
+  it("renders that resource's title with no price", async () => {
+    getLeadMagnetBySlugMock.mockReturnValue({
+      slug: "a-rule",
+      content: "body",
+      frontmatter: {
+        title: "A One-Page Rule",
+        description: "description",
+        date: "2026-01-15",
+        published: true,
+        assets: [],
+      },
+    });
+
+    await ResourceOgImage(params("a-rule"));
+
+    expect(getLeadMagnetBySlugMock).toHaveBeenCalledWith("a-rule");
+    const { markup } = readRenderedCard();
+    expect(markup).toContain("RESOURCES");
+    expect(markup).toContain("A One-Page Rule");
+    expect(markup).not.toContain("$");
+  });
+
+  it("falls back to a generic card for an unknown resource", async () => {
+    getLeadMagnetBySlugMock.mockReturnValue(null);
+
+    await ResourceOgImage(params("no-such-resource"));
+
+    expect(readRenderedCard().markup).toContain("Boximity MSP Resources");
   });
 });
