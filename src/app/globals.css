@@ -315,10 +315,47 @@
   border-radius: 2px 0 0 2px;
 }
 
-.react-tel-input.tel-field .selected-flag:hover,
-.react-tel-input.tel-field .selected-flag:focus,
+/* The vendor paints :hover and :focus, which a tap leaves behind: clear
+ * focus here and hover on touch, keeping the open and keyboard states. */
+.react-tel-input.tel-field .selected-flag:focus {
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .react-tel-input.tel-field .selected-flag:hover,
+  .react-tel-input.tel-field .country-list .country:hover {
+    background: var(--bg);
+  }
+}
+
+@media (hover: none) {
+  .react-tel-input.tel-field .selected-flag:hover,
+  .react-tel-input.tel-field .country-list .country:hover {
+    background: transparent;
+  }
+}
+
+.react-tel-input.tel-field .selected-flag:focus-visible,
 .react-tel-input.tel-field .flag-dropdown.open .selected-flag {
   background: var(--bg);
+}
+
+.react-tel-input.tel-field .flag-dropdown.open {
+  background: var(--cell);
+}
+
+.react-tel-input.tel-field .flag-dropdown.open,
+.react-tel-input.tel-field .selected-flag,
+.react-tel-input.tel-field .flag-dropdown.open .selected-flag {
+  border-radius: 2px 0 0 2px;
+}
+
+.react-tel-input.tel-field .selected-flag .arrow {
+  border-top-color: var(--muted);
+}
+
+.react-tel-input.tel-field .selected-flag .arrow.up {
+  border-bottom-color: var(--muted);
 }
 
 .react-tel-input.tel-field .form-control[aria-invalid="true"],
@@ -330,12 +367,17 @@
   box-shadow: inset 3px 0 0 var(--danger);
 }
 
+/* The dropdown list look, as in AddressAutocomplete. */
 .react-tel-input.tel-field .country-list {
   background: var(--cell);
   color: var(--ink);
+  border: 1px solid var(--field);
+  border-radius: 0;
+  box-shadow: none;
+  overscroll-behavior: contain;
 }
 
-.react-tel-input.tel-field .country-list .country:hover,
+/* After the hover rules, so the highlight also shows on touch. */
 .react-tel-input.tel-field .country-list .country.highlight {
   background: var(--bg);
 }

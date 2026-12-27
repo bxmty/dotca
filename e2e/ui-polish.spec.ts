@@ -40,3 +40,26 @@ test.describe("Button hover", () => {
     expect((await hoveredStyle(primaryButton)).filter).toBe("none");
   });
 });
+
+test.describe("Phone country list", () => {
+  test("scrolling past its end does not move the page", async ({ page }) => {
+    await page.goto("/");
+    const form = page.locator("form", {
+      has: page.getByTestId("contact-submit-button"),
+    });
+    await form.locator(".selected-flag").click();
+    const list = form.locator(".country-list");
+    await list.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
+    await list.hover();
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    const before = await scrollY();
+
+    await page.mouse.wheel(0, 400);
+    // A wheel scroll has no completion event: give it time to land.
+    await page.waitForTimeout(500);
+
+    expect(await scrollY()).toBe(before);
+  });
+});
