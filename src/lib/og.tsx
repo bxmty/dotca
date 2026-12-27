@@ -13,6 +13,7 @@ export function renderOgImage(options: {
   eyebrow: string;
   footer?: string;
 }) {
+  // Colours are from docs/design/brand-sheet.html; CSS variables do not reach the renderer.
   const { title, eyebrow, footer } = options;
   const titleFontSize = title.length > 80 ? 44 : title.length > 50 ? 52 : 64;
 
@@ -25,8 +26,8 @@ export function renderOgImage(options: {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px 72px",
-        backgroundColor: "#212529",
-        color: "#ffffff",
+        backgroundColor: "#03194a",
+        color: "#f8f9fb",
         fontFamily: "sans-serif",
       }}
     >
@@ -35,7 +36,7 @@ export function renderOgImage(options: {
           display: "flex",
           alignItems: "center",
           fontSize: 28,
-          color: "#8bb9fe",
+          color: "#e1dff2",
           letterSpacing: 1,
         }}
       >
@@ -58,13 +59,13 @@ export function renderOgImage(options: {
           justifyContent: "space-between",
           alignItems: "center",
           fontSize: 26,
-          color: "#adb5bd",
-          borderTop: "1px solid #495057",
+          color: "#f8f9fb",
+          borderTop: "1px solid #2a3f6b",
           paddingTop: 28,
         }}
       >
         <div style={{ display: "flex" }}>{footer ?? "boximity.ca"}</div>
-        <div style={{ display: "flex", color: "#ffffff", fontWeight: 500 }}>
+        <div style={{ display: "flex", color: "#f8f9fb", fontWeight: 500 }}>
           Boximity MSP
         </div>
       </div>
