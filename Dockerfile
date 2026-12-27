@@ -79,9 +79,6 @@ RUN if [ -n "$NEXT_PUBLIC_COMMIT_HASH" ]; then \
 # Production image
 FROM node:26.15.1-alpine AS runner
 
-# Install dependencies
-RUN apk add --no-cache curl
-
 WORKDIR /app
 
 # Set runtime environment variables with defaults.
@@ -107,6 +104,13 @@ ENV NEXT_PUBLIC_STAGING_GA_ID=$NEXT_PUBLIC_STAGING_GA_ID
 ENV NEXT_PUBLIC_PRODUCTION_GA_ID=$NEXT_PUBLIC_PRODUCTION_GA_ID
 ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN
 ENV SENTRY_DSN=$SENTRY_DSN
+
+# Pull OS security fixes newer than the base image, and drop the npm it bundles:
+# the standalone server never runs it. Keep this below the commit hash ENV, so a
+# new commit re-runs it instead of reusing a stale cached layer.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache curl && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Copy necessary files from builder stage
 COPY --from=builder /app/next.config.js ./
