@@ -7,7 +7,7 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 - **Buyer:** firms whose work runs on several business systems that do not talk (dispatch, ERP, accounting, CRM, CAD): trucking, warehousing, construction, engineering and architecture, manufacturing, wholesale.
 - **Size is a targeting filter, never public copy.** The 25-100 staff range lives in the playbook and the prospect-list filters. No headcount range, and no "around N staff", in any page, meta, JSON-LD, og-image or post. Describe the audience by situation ("firms that run on several business systems") and by the systems it runs.
 - **Category:** managed IT that connects your business.
-- **One-liner:** "Enter it once. Get it right. Bill it on time. Managed IT that connects your business." It is the meta description (home, layout, manifest). The home H1 is the outcome line, the lead says who and what.
+- **One-liner:** "Enter it once. Get it right. Bill it on time. Managed IT that connects your business." It is the meta description (home, layout, manifest). The home H1 is the category line ("Managed IT that connects your business."), and the lead carries the outcome line and the systems.
 - **Lead with** integration outcomes. Compliance and cyber-fear statistics stay secondary.
 
 ## Names and sizes
