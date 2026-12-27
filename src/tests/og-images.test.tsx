@@ -329,52 +329,39 @@ describe("service landing page social cards", () => {
   });
 });
 
-describe("brand social card", () => {
-  it("renders the one-liner under the positioning line", () => {
-    BrandOgImage();
+describe("fixed-copy social cards", () => {
+  it.each([
+    [
+      "brand",
+      BrandOgImage,
+      "Managed IT that connects your business",
+      "Enter it once. Get it right. Bill it on time.",
+    ],
+    ["pricing", PricingOgImage, "PRICING", "Pricing Plans"],
+    [
+      "security assessment",
+      AssessmentOgImage,
+      "SECURITY ASSESSMENT",
+      "How exposed is your business?",
+    ],
+    [
+      "checklist",
+      ChecklistOgImage,
+      "SECURITY CHECKLIST",
+      "The 10-Point Small Business Security Checklist",
+    ],
+  ])(
+    "renders the %s eyebrow and title with no price",
+    (_card, renderImage, eyebrow, title) => {
+      renderImage();
 
-    const { markup, size } = readRenderedCard();
-    expect(size).toEqual({ width: 1200, height: 630 });
-    expect(markup).toContain("Managed IT that connects your business");
-    expect(markup).toContain("Enter it once. Get it right. Bill it on time.");
-    expect(markup).not.toContain("$");
-  });
-});
-
-describe("pricing social card", () => {
-  it("renders the page title with no price", () => {
-    PricingOgImage();
-
-    const { markup, size } = readRenderedCard();
-    expect(size).toEqual({ width: 1200, height: 630 });
-    expect(markup).toContain("PRICING");
-    expect(markup).toContain("Pricing Plans");
-    expect(markup).not.toContain("$");
-  });
-});
-
-describe("security assessment social card", () => {
-  it("renders the page title with no price", () => {
-    AssessmentOgImage();
-
-    const { markup, size } = readRenderedCard();
-    expect(size).toEqual({ width: 1200, height: 630 });
-    expect(markup).toContain("SECURITY ASSESSMENT");
-    expect(markup).toContain("How exposed is your business?");
-    expect(markup).not.toContain("$");
-  });
-});
-
-describe("checklist social card", () => {
-  it("renders the page title with no price", () => {
-    ChecklistOgImage();
-
-    const { markup, size } = readRenderedCard();
-    expect(size).toEqual({ width: 1200, height: 630 });
-    expect(markup).toContain("SECURITY CHECKLIST");
-    expect(markup).toContain("The 10-Point Small Business Security Checklist");
-    expect(markup).not.toContain("$");
-  });
+      const { markup, size } = readRenderedCard();
+      expect(size).toEqual({ width: 1200, height: 630 });
+      expect(markup).toContain(eyebrow);
+      expect(markup).toContain(title);
+      expect(markup).not.toContain("$");
+    },
+  );
 });
 
 describe("resource social card", () => {
