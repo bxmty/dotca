@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ElementType, ReactNode } from "react";
 
 // Technical Manual buttons (docs/design/component-spec.html): one line each
 // from 640 px (below that a long label wraps rather than clip the page),
@@ -49,6 +49,12 @@ export function getButtonClassName({
     .join(" ");
 }
 
+// /book 307s to Microsoft Bookings: next/link would prefetch it (and fetch it on
+// click) and hit a CORS error, so it gets a plain anchor.
+function linkFor(href: ComponentProps<typeof Link>["href"]): ElementType {
+  return href === "/book" ? "a" : Link;
+}
+
 type ButtonProps = ButtonStyle &
   Omit<ComponentProps<"button">, "className"> & { children: ReactNode };
 
@@ -79,8 +85,9 @@ export function ButtonLink({
   className,
   ...linkProps
 }: ButtonLinkProps) {
+  const LinkComponent = linkFor(linkProps.href);
   return (
-    <Link
+    <LinkComponent
       className={getButtonClassName({ variant, isBlock, isCompact, className })}
       {...linkProps}
     />
@@ -99,8 +106,9 @@ type UnboxLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
 // reduced motion the lid simply gives way, with no flip. Use it once per page,
 // at the end CTA: the Technical Manual rations its accents.
 export function UnboxLink({ children, peek, ...linkProps }: UnboxLinkProps) {
+  const LinkComponent = linkFor(linkProps.href);
   return (
-    <Link
+    <LinkComponent
       className="group relative inline-block min-h-13 min-w-0 rounded-ctl no-underline [perspective:700px] max-sm:block sm:min-w-82"
       {...linkProps}
     >
@@ -121,6 +129,6 @@ export function UnboxLink({ children, peek, ...linkProps }: UnboxLinkProps) {
           &rarr;
         </span>
       </span>
-    </Link>
+    </LinkComponent>
   );
 }
