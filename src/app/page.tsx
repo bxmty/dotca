@@ -105,7 +105,7 @@ const experienceItems = [
   },
   {
     label:
-      "One team owns the connections we build: we monitor them, fix our side, and coordinate with the vendor when the cause is theirs.",
+      "One team owns the connections we build: we fix our side and coordinate with the vendor when the cause is theirs.",
   },
 ];
 

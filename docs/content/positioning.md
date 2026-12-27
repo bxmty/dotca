@@ -27,7 +27,7 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 - **Proof case:** one anonymised client (logistics; TMS, accounting suite, GPS tracking; invoice the day it delivers), shared with their permission, reference calls allowed. It carries no invented metric.
 - **Platforms named:** Microsoft 365, Salesforce, Sage Intacct. Name a platform only after it has been connected for a client.
 - **Assessment:** free, 30 minutes to an hour, covers IT and security. It does not cover integration; connections are scoped and quoted separately, after it.
-- **Responsibility:** "we monitor the connections we build, fix our side, and coordinate with the vendor when the cause is theirs." Promise no more than that.
+- **Responsibility:** "One team owns the connections we build: we fix our side and coordinate with the vendor when the cause is theirs." Promise no more than that: monitoring the connections is not promised.
 - **Numbers in posts:** every figure carries a source or is labelled an assumption. A shared assumption (hourly rate, firm size, price per user) is identical in every post.
 
 ## Where the copy lives

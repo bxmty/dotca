@@ -23,7 +23,6 @@ Every figure below comes from these assumptions. They are illustrative, not meas
 - **Downtime:** **8 hours a year** of significant downtime, at **$3,000/hour** (40 people × $75/hour, the same blended rate we use in our security post).
 - **Emergency help:** four call-outs a year at $250 each.
 - **What managed IT removes:** it doesn't remove all of this. We assume it removes **70%** of the time and downtime costs below; your people still have problems, and someone still owns the relationship.
-- **Managed IT price (a placeholder):** our published starting rate is $1,250/month for a 5-user package. That is a minimum, not a per-user rate, and volume pricing at 40 users will differ. For illustration only, we scale it to $250 per user, so $10,000/month for 40 users. Use your own quote.
 
 ## The Real Cost of "Just Handling It Ourselves"
 
@@ -89,9 +88,9 @@ You don't need enterprise IT. You need something designed specifically for profe
 
 **The Economics, on the Assumptions Above**
 
-At the assumed $10,000/month ($120,000/year) for 40 users, you get a team that understands legal practice requirements, 24/7 proactive monitoring, security and encryption aligned with Law Society expectations, backup that meets retention requirements, unlimited support, and technology planning for growth.
+You get a team that understands legal practice requirements, 24/7 proactive monitoring, security and encryption aligned with Law Society expectations, backup that meets retention requirements, unlimited support, and technology planning for growth.
 
-If managed IT removes 70% of the $181,000 DIY cost, that is **$126,700 a year** of cost removed, against $120,000 for the service: roughly break-even, about $6,700 ahead. That is the honest figure on these assumptions, and the price is a placeholder. Every $1,000 a month lower in your own quote adds $12,000 a year. It also leaves out compliance exposure and the cost of an incident, which is what you are really insuring against.
+If managed IT removes 70% of the $181,000 DIY cost, that is **$126,700 a year** of cost removed. Set that against your own quote for the service. The saving leaves out compliance exposure and the cost of an incident, which is what you are really insuring against.
 
 ## What This Looks Like in Practice
 
@@ -99,7 +98,7 @@ Month 1: We assess your current systems, document everything (you probably don't
 
 Months 2-3: Systems optimized, monitoring active, backups tested and compliant. You stop worrying about whether your technology is secure.
 
-Month 4+: Your informal IT handler gets about 7 of their 10 hours a week back (70%), roughly 30 hours a month, worth about $4,550 a month at the assumed $150/hour. That alone covers about 45% of the monthly cost at the placeholder price, before counting everyone else's recovered time and reduced downtime.
+Month 4+: Your informal IT handler gets about 7 of their 10 hours a week back (70%), roughly 30 hours a month, worth about $4,550 a month at the assumed $150/hour. That is before counting everyone else's recovered time and reduced downtime.
 
 For Ontario law firms specifically, we understand:
 
