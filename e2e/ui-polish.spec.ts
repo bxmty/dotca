@@ -7,7 +7,7 @@ const WHEEL_DISTANCE_PX = 400;
 const WHEEL_SETTLE_MS = 500;
 
 /** Hovers the control and returns the computed properties the hover changes. */
-async function getHoveredStyle(control: Locator) {
+async function hoverAndReadStyle(control: Locator) {
   await control.hover();
   return control.evaluate((element) => {
     const { filter, backgroundColor, color } = getComputedStyle(element);
@@ -29,10 +29,10 @@ test.describe("Button hover", () => {
     });
     const primaryButton = page.getByTestId("contact-submit-button");
 
-    expect((await getHoveredStyle(primaryLink)).filter).toBe(
+    expect((await hoverAndReadStyle(primaryLink)).filter).toBe(
       "brightness(1.08)",
     );
-    expect((await getHoveredStyle(primaryButton)).filter).toBe(
+    expect((await hoverAndReadStyle(primaryButton)).filter).toBe(
       "brightness(1.08)",
     );
 
@@ -40,12 +40,12 @@ test.describe("Button hover", () => {
     const ink = await page
       .locator("body")
       .evaluate((body) => getComputedStyle(body).color);
-    expect((await getHoveredStyle(secondaryLink)).backgroundColor).toBe(ink);
+    expect((await hoverAndReadStyle(secondaryLink)).backgroundColor).toBe(ink);
 
     await primaryButton.evaluate((button: HTMLButtonElement) => {
       button.disabled = true;
     });
-    expect((await getHoveredStyle(primaryButton)).filter).toBe("none");
+    expect((await hoverAndReadStyle(primaryButton)).filter).toBe("none");
   });
 });
 
@@ -61,12 +61,12 @@ test.describe("Phone country list", () => {
       element.scrollTop = element.scrollHeight;
     });
     await list.hover();
-    const getScrollY = () => page.evaluate(() => window.scrollY);
-    const before = await getScrollY();
+    const readScrollY = () => page.evaluate(() => window.scrollY);
+    const before = await readScrollY();
 
     await page.mouse.wheel(0, WHEEL_DISTANCE_PX);
     await page.waitForTimeout(WHEEL_SETTLE_MS);
 
-    expect(await getScrollY()).toBe(before);
+    expect(await readScrollY()).toBe(before);
   });
 });
