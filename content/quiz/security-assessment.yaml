@@ -723,8 +723,8 @@ ctas:
 # ---------------------------------------------------------------------------
 # SDR-ONLY CONTENT (discovery-call console, #710 / #712)
 #
-# DRAFT, pending sales sign-off (same status as the quiz copy above).
-# Flip `status` to "approved" once sales has signed off.
+# Signed off for sales on 2026-12-27 (#710). Set `status` back to "draft" when
+# adding copy that sales has not approved.
 #
 # Everything under `sdr` is for the SDR’s private console tab only. The
 # loader splits it off before the public quiz sees the config, so none of
@@ -742,7 +742,7 @@ ctas:
 #                 Ids must not clash with posture question ids.
 # ---------------------------------------------------------------------------
 sdr:
-  status: draft
+  status: approved
 
   talkTracks:
     password_mfa:
