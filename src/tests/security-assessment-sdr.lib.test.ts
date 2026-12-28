@@ -104,15 +104,15 @@ describe("loadSdrContent (real YAML)", () => {
     expect(whyNow).not.toHaveProperty("choices");
   });
 
-  it("is marked as draft pending sales sign-off", () => {
-    expect(loadSdrContent().status).toBe("draft");
+  it("is marked as approved by sales", () => {
+    expect(loadSdrContent().status).toBe("approved");
   });
 });
 
 describe("loadSdrContent (malformed fixtures)", () => {
   it("loads an unchanged copy of the real YAML from the override dir", () => {
     useFixture(readRealYaml());
-    expect(loadSdrContent().status).toBe("draft");
+    expect(loadSdrContent().status).toBe("approved");
   });
 
   it("rejects a posture question without a talk track", () => {

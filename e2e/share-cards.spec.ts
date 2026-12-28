@@ -21,7 +21,9 @@ test.describe("Share cards @read-only", () => {
 
       const title = await getMetaContent('[property="og:title"]');
       expect(title).toBeTruthy();
-      expect(title).not.toBe("Boximity MSP — IT That Just Works");
+      expect(title).not.toBe(
+        "Boximity MSP — Managed IT That Connects Your Business",
+      );
       expect(await getMetaContent('[name="twitter:title"]')).toBe(title);
 
       const ogImage = await getMetaContent('[property="og:image"]');

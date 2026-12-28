@@ -37,7 +37,7 @@ Ask directly whether auditing for unauthorized remote-access software is somethi
 
 A lot of IT spend gets locked in by momentum, not need — a renewal that auto-approves, a "recommended upgrade" nobody outside IT can evaluate, a vendor quote that arrives with no real basis for comparison. Ask whether your provider will look at a quote from someone else — even a competitor's — and tell you honestly whether it's worth it.
 
-**Where we land:** bring it to a free 15-minute call and we'll give you a written second opinion on any vendor quote or existing contract — whether or not you're a client. If the quote is fair, we'll say so.
+**Where we land:** bring it to a free 30-minute call and we'll give you a written second opinion on any vendor quote or existing contract — whether or not you're a client. If the quote is fair, we'll say so.
 
 ## 5. How do they prove your backups actually work — not just that they ran?
 
