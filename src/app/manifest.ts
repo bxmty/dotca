@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Boximity MSP — IT That Just Works",
+    name: "Boximity MSP — Managed IT That Connects Your Business",
     short_name: "Boximity MSP",
     description:
       "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",

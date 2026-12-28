@@ -3,7 +3,7 @@ import manifest from "@/app/manifest";
 describe("web app manifest", () => {
   it("names the installed app and starts it at the site root", () => {
     expect(manifest()).toMatchObject({
-      name: "Boximity MSP — IT That Just Works",
+      name: "Boximity MSP — Managed IT That Connects Your Business",
       short_name: "Boximity MSP",
       start_url: "/",
       display: "standalone",

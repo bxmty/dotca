@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     template: "%s | Boximity MSP",
-    default: "Boximity MSP — IT That Just Works",
+    default: "Boximity MSP — Managed IT That Connects Your Business",
   },
   description:
     "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
