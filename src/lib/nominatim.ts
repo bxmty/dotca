@@ -7,6 +7,8 @@
  * per-visitor abuse is capped separately by the API route's rate limiter.
  */
 
+import { isRecord } from "@/lib/isRecord";
+
 const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search";
 const USER_AGENT =
   "boximity-msp-website/1.0 (https://boximity.ca; hi@boximity.ca)";
@@ -51,6 +53,24 @@ interface RawNominatimResult {
   address?: RawNominatimAddress;
 }
 
+function isTextRecord(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Object.values(value).every((field) => typeof field === "string")
+  );
+}
+
+function isRawResult(value: unknown): value is RawNominatimResult {
+  return (
+    isRecord(value) &&
+    typeof value.place_id === "number" &&
+    typeof value.display_name === "string" &&
+    typeof value.lat === "string" &&
+    typeof value.lon === "string" &&
+    (value.address === undefined || isTextRecord(value.address))
+  );
+}
+
 const cache = new Map<
   string,
   { expiresAt: number; results: AddressSuggestion[] }
@@ -77,7 +97,7 @@ function normalizeResult(raw: RawNominatimResult): AddressSuggestion {
   const address = raw.address ?? {};
   const addressLine =
     [address.house_number, address.road].filter(Boolean).join(" ") ||
-    raw.display_name.split(",")[0];
+    (raw.display_name.split(",")[0] ?? "");
   const city =
     address.city ||
     address.town ||
@@ -145,8 +165,11 @@ export async function searchAddresses(
     throw new Error(`Nominatim request failed: ${response.status}`);
   }
 
-  const raw = (await response.json()) as RawNominatimResult[];
-  const results = raw.map(normalizeResult);
+  const raw: unknown = await response.json();
+  if (!Array.isArray(raw)) {
+    throw new Error("Nominatim returned an unexpected body");
+  }
+  const results = raw.filter(isRawResult).map(normalizeResult);
 
   cache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, results });
 

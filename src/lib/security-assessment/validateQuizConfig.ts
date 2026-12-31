@@ -1,8 +1,10 @@
 import {
   QUIZ_SEGMENTS,
   RISK_TIERS,
+  type QuizCategory,
   type QuizConfig,
   type QuizQuestion,
+  type QuizSection,
   type QuizSegment,
 } from "./quizTypes";
 import { getQuizConfigPath } from "./quizContentPath";
@@ -17,6 +19,19 @@ export function getQuestionsForSegment(
   );
 }
 
+// validateQuizConfig rejects dangling keys, so a miss here is a bug.
+export function getCategory(config: QuizConfig, key: string): QuizCategory {
+  const category = config.categories[key];
+  if (!category) throw new Error(`Unknown quiz category "${key}"`);
+  return category;
+}
+
+export function getSection(config: QuizConfig, key: string): QuizSection {
+  const section = config.sections[key];
+  if (!section) throw new Error(`Unknown quiz section "${key}"`);
+  return section;
+}
+
 /**
  * A segment's questions, each with its label on a lead: the category's label,
  * with " (2)" and so on when the category repeats within the segment.
@@ -27,7 +42,7 @@ export function getQuestionsWithFieldLabels(
 ): { question: QuizQuestion; fieldLabel: string }[] {
   const categoryOccurrence = new Map<string, number>();
   return getQuestionsForSegment(config, segment).map((question) => {
-    const categoryLabel = config.categories[question.category].label;
+    const categoryLabel = getCategory(config, question.category).label;
     const occurrence = (categoryOccurrence.get(categoryLabel) ?? 0) + 1;
     categoryOccurrence.set(categoryLabel, occurrence);
     return {
@@ -61,9 +76,9 @@ export function getSectionFraction(
   segment: QuizSegment,
   question: QuizQuestion,
 ): number {
-  const { section } = config.categories[question.category];
+  const { section } = getCategory(config, question.category);
   const sectionQuestions = getQuestionsForSegment(config, segment).filter(
-    ({ category }) => config.categories[category].section === section,
+    ({ category }) => getCategory(config, category).section === section,
   );
   return (sectionQuestions.indexOf(question) + 1) / sectionQuestions.length;
 }

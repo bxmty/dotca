@@ -1,10 +1,10 @@
 import {
-  RISK_TIERS,
   type QuizConfig,
   type QuizResult,
   type QuizSegment,
   type RiskTier,
 } from "@/lib/security-assessment/quizTypes";
+import { getCategory } from "@/lib/security-assessment/validateQuizConfig";
 
 /**
  * A result as display text and numbers, cut from the quiz config. It's all
@@ -37,11 +37,14 @@ export function buildQuizResultView(
     score: result.score,
     maxScore: result.maxScore,
     thresholds: config.thresholds[segment],
-    tierLabels: Object.fromEntries(
-      RISK_TIERS.map((tier) => [tier, config.tiers[tier].label]),
-    ) as Record<RiskTier, string>,
+    tierLabels: {
+      exposed: config.tiers.exposed.label,
+      reactive: config.tiers.reactive.label,
+      managed: config.tiers.managed.label,
+      resilient: config.tiers.resilient.label,
+    },
     weakAreas: result.riskCategories.map((categoryKey) => {
-      const category = config.categories[categoryKey];
+      const category = getCategory(config, categoryKey);
       return {
         sectionLabel: config.sections[category.section]?.label,
         label: category.label,

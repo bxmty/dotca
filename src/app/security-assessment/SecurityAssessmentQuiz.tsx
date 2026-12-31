@@ -5,7 +5,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
+  type SubmitEvent,
   type ReactNode,
   type Ref,
 } from "react";
@@ -27,6 +27,8 @@ import {
 import {
   getQuestionsForSegment,
   getSectionFraction,
+  getCategory,
+  getSection,
   getSectionKeysForSegment,
 } from "@/lib/security-assessment/validateQuizConfig";
 import { scoreQuizAnswers } from "@/lib/security-assessment/scoreQuizAnswers";
@@ -41,6 +43,7 @@ import PerimeterRings from "./PerimeterRings";
 import QuestionHeader from "./QuestionHeader";
 import QuizResultSummary from "./QuizResultSummary";
 import { buildQuizResultView } from "./quizResultView";
+import { readReply } from "@/lib/readReply";
 
 type QuizScreen = "landing" | "size" | "details" | "questions" | "results";
 
@@ -117,14 +120,15 @@ export default function SecurityAssessmentQuiz({
   );
 
   const sectionStepTitles = sectionKeys.map(
-    (sectionKey) => config.sections[sectionKey].label,
+    (sectionKey) => getSection(config, sectionKey).label,
   );
 
   const currentQuestion = questions[questionIndex];
-  const currentSectionKey = currentQuestion
-    ? config.categories[currentQuestion.category].section
-    : sectionKeys[0];
-  const currentSectionStep = sectionKeys.indexOf(currentSectionKey) + 1 || 1;
+  const currentSectionStep = currentQuestion
+    ? sectionKeys.indexOf(
+        getCategory(config, currentQuestion.category).section,
+      ) + 1 || 1
+    : 1;
 
   const segmentOptions = QUIZ_SEGMENTS.map((segmentKey) => ({
     value: segmentKey,
@@ -135,7 +139,8 @@ export default function SecurityAssessmentQuiz({
   const goToSectionStep = (step: number) => {
     const sectionKey = sectionKeys[step - 1];
     const targetIndex = questions.findIndex(
-      (question) => config.categories[question.category].section === sectionKey,
+      (question) =>
+        getCategory(config, question.category).section === sectionKey,
     );
     if (targetIndex >= 0) {
       setQuestionIndex(targetIndex);
@@ -208,7 +213,7 @@ export default function SecurityAssessmentQuiz({
     setLeadFieldErrors((errors) => omitFieldErrors(errors, [field]));
   };
 
-  const submitLeadDetails = (submitEvent: FormEvent<HTMLFormElement>) => {
+  const submitLeadDetails = (submitEvent: SubmitEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
 
     const errors = validateLeadFields(leadFields);
@@ -272,10 +277,11 @@ export default function SecurityAssessmentQuiz({
           answers,
         }),
       });
-      const responseData = await response.json().catch(() => null);
+      const responseData: unknown = await response.json().catch(() => null);
+      const reply = readReply(responseData);
 
-      if (!response.ok || !responseData?.success) {
-        setDeliveryErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
+      if (!response.ok || !reply.fields.success) {
+        setDeliveryErrorMessage(reply.error ?? SUBMIT_FAILED_MESSAGE);
         setDeliveryStatus("error");
         return;
       }
@@ -540,7 +546,7 @@ export default function SecurityAssessmentQuiz({
           className="grid gap-6 motion-safe:animate-rise"
         >
           <QuestionHeader
-            categoryLabel={config.categories[currentQuestion.category].label}
+            categoryLabel={getCategory(config, currentQuestion.category).label}
             position={questionIndex + 1}
             total={questions.length}
             headingId={SCREEN_HEADING_ID}

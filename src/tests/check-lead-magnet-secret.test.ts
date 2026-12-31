@@ -20,7 +20,7 @@ function runCheck(
   secret: string | undefined,
   { isGitHubActions = false } = {},
 ) {
-  const env: NodeJS.ProcessEnv = { PATH: process.env.PATH };
+  const env: NodeJS.ProcessEnv = { NODE_ENV: "test", PATH: process.env.PATH };
   if (secret !== undefined) env.LEAD_MAGNET_SIGNING_SECRET = secret;
   if (isGitHubActions) env.GITHUB_ACTIONS = "true";
   const result = spawnSync("bash", [SCRIPT, environment], {

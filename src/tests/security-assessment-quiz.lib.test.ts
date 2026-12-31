@@ -2,6 +2,9 @@
 import {
   QUIZ_SEGMENTS,
   clearQuizConfigCache,
+  getCategory,
+  requireSelectedAnswer,
+  getSection,
   getQuestionsForSegment,
   isQuizSegment,
   loadQuizConfig,
@@ -10,6 +13,7 @@ import {
   type QuizConfig,
   type QuizSegment,
 } from "@/lib/security-assessment";
+import { hasAnswerToEveryQuestion } from "@/lib/security-assessment/scoreQuizAnswers";
 
 /** Answer every question for a segment with the given answer picker. */
 function buildAnswers(
@@ -149,6 +153,41 @@ describe("quiz config", () => {
     expect(config.segments.solo.description).toMatch(/1 person/i);
     expect(config.segments.small_team.description).toMatch(/2–20/);
     expect(config.segments.growing.description).toMatch(/21–50\+/);
+  });
+});
+
+describe("quiz lookups", () => {
+  const config = loadQuizConfig();
+
+  it("names a category or section key the config does not have", () => {
+    expect(() => getCategory(config, "nope")).toThrow(
+      'Unknown quiz category "nope"',
+    );
+    expect(() => getSection(config, "nope")).toThrow(
+      'Unknown quiz section "nope"',
+    );
+  });
+
+  it("throws rather than hand back a blank for an unanswered question", () => {
+    const [question] = getQuestionsForSegment(config, "solo");
+    if (!question) throw new Error("no solo questions");
+
+    expect(() => requireSelectedAnswer(question, {})).toThrow(
+      `Missing or invalid answer for question "${question.id}"`,
+    );
+    expect(requireSelectedAnswer(question, { [question.id]: 0 })).toBe(
+      question.answers[0],
+    );
+  });
+
+  it("does not count an answer index sent as text", () => {
+    const answers = Object.fromEntries(
+      getQuestionsForSegment(config, "solo").map(({ id }) => [id, "0"]),
+    ) as unknown as Record<string, number>;
+
+    expect(hasAnswerToEveryQuestion({ config, segment: "solo", answers })).toBe(
+      false,
+    );
   });
 });
 

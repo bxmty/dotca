@@ -2,11 +2,12 @@ import fs from "fs";
 import path from "path";
 import { parseFrontmatter } from "@/lib/parseFrontmatter";
 import { DEFAULT_LEAD_MAGNET_ASSET_LABEL } from "@/lib/lead-magnet-labels";
-import {
+import type {
   LeadMagnet,
   LeadMagnetAsset,
   LeadMagnetFrontmatter,
 } from "@/types/leadMagnet";
+import { isRecord } from "@/lib/isRecord";
 
 /**
  * Lead magnets are content-as-code, mirroring content/blog. Their files live in
@@ -46,25 +47,36 @@ const ASSET_CONTENT_TYPES: Record<string, string> = {
 
 /** Content-Type for an asset filename the loader has already validated. */
 export function getAssetContentType(file: string): string {
-  return ASSET_CONTENT_TYPES[path.extname(file).slice(1)];
+  return (
+    ASSET_CONTENT_TYPES[path.extname(file).slice(1)] ??
+    "application/octet-stream"
+  );
 }
 
 export function isLeadMagnetSlug(slug: string): boolean {
   return SLUG_PATTERN.test(slug);
 }
 
-function isValidAssetList(assets: unknown): assets is LeadMagnetAsset[] {
+function isValidAssetList(
+  assets: unknown,
+): assets is [LeadMagnetAsset, ...LeadMagnetAsset[]] {
   if (!Array.isArray(assets) || assets.length === 0) return false;
-  const files = assets.map((asset) => asset?.file);
-  return (
-    assets.every(
-      (asset) =>
-        typeof asset?.file === "string" &&
-        ASSET_FILE_PATTERN.test(asset.file) &&
-        typeof asset.label === "string" &&
-        asset.label !== "",
-    ) && new Set(files).size === files.length
-  );
+  const entries: unknown[] = assets;
+  const files = new Set<string>();
+  for (const asset of entries) {
+    if (
+      !isRecord(asset) ||
+      typeof asset.file !== "string" ||
+      !ASSET_FILE_PATTERN.test(asset.file) ||
+      typeof asset.label !== "string" ||
+      asset.label === "" ||
+      files.has(asset.file)
+    ) {
+      return false;
+    }
+    files.add(asset.file);
+  }
+  return true;
 }
 
 function parseLeadMagnet(slug: string): LeadMagnet | null {
@@ -115,7 +127,7 @@ function parseLeadMagnet(slug: string): LeadMagnet | null {
     return { frontmatter, content, slug };
   } catch (error) {
     // Unknown slugs are routine on a public route; only log real failures.
-    if ((error as { code?: unknown }).code !== "ENOENT") {
+    if (!(isRecord(error) && error.code === "ENOENT")) {
       console.error(`Error parsing lead magnet ${slug}:`, error);
     }
     return null;

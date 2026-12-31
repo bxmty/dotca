@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import type { SubmitEvent } from "react";
+import { useState } from "react";
 import { Button, getButtonClassName } from "./Button";
 import { TextField } from "./Field";
 import StatusNote from "./StatusNote";
@@ -12,9 +13,24 @@ import {
 } from "../../lib/formValidation";
 import { DEFAULT_LEAD_MAGNET_ASSET_LABEL } from "../../lib/lead-magnet-labels";
 import type { LeadMagnetDownload } from "../../types/leadMagnet";
+import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 const EMAIL_FIELD_ID = "lead-magnet-email";
 const BRIEF_FIELD_ID = "lead-magnet-brief";
+
+function isDownloadList(value: unknown): value is LeadMagnetDownload[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.label === "string" &&
+        typeof item.url === "string",
+    )
+  );
+}
 
 interface LeadMagnetGateProps {
   slug: string;
@@ -42,7 +58,9 @@ export default function LeadMagnetGate({
   const [errorMessage, setErrorMessage] = useState("");
   const [downloads, setDownloads] = useState<LeadMagnetDownload[]>([]);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+  const handleSubmit = async (
+    e: SubmitEvent<HTMLFormElement>,
+  ): Promise<void> => {
     e.preventDefault();
 
     const fieldError = !email.trim()
@@ -71,14 +89,15 @@ export default function LeadMagnetGate({
           wantsBrief,
         }),
       });
-      const responseData = await response.json().catch(() => null);
+      const responseData: unknown = await response.json().catch(() => null);
+      const reply = readReply(responseData);
 
-      if (!response.ok || !responseData?.downloads?.length) {
-        setErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
+      if (!response.ok || !isDownloadList(reply.fields.downloads)) {
+        setErrorMessage(reply.error ?? SUBMIT_FAILED_MESSAGE);
         return;
       }
 
-      setDownloads(responseData.downloads);
+      setDownloads(reply.fields.downloads);
     } catch (error) {
       console.error("Lead magnet submission error:", error);
       setErrorMessage(SUBMIT_FAILED_MESSAGE);

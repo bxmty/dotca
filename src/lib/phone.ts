@@ -1,4 +1,7 @@
-import { isPossiblePhoneNumber, parsePhoneNumber } from "libphonenumber-js";
+import {
+  isPossiblePhoneNumber,
+  parsePhoneNumberWithError,
+} from "libphonenumber-js";
 
 /**
  * Format a phone number to E.164 (e.g. "+12895550123").
@@ -13,7 +16,7 @@ export function formatE164Phone(phone: string): string | null {
     if (!isPossiblePhoneNumber(phoneInput)) {
       return null;
     }
-    return parsePhoneNumber(phoneInput).format("E.164");
+    return parsePhoneNumberWithError(phoneInput).format("E.164");
   } catch {
     return null;
   }

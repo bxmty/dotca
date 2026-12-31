@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { AddressSuggestion } from "@/lib/nominatim";
 import { INPUT_CLASS_NAME } from "./Field";
 import { TEXT_LINK_CLASS_NAME } from "./TextLink";
+import { isRecord } from "@/lib/isRecord";
 
 interface AddressAutocompleteProps {
   id: string;
@@ -79,8 +80,8 @@ export default function AddressAutocomplete({
           setIsOpen(results.length > 0);
           setHighlightedIndex(-1);
         })
-        .catch((error) => {
-          if (error?.name === "AbortError") return;
+        .catch((error: unknown) => {
+          if (isRecord(error) && error.name === "AbortError") return;
           setSuggestions([]);
           setIsOpen(false);
         });
@@ -91,7 +92,7 @@ export default function AddressAutocomplete({
     function handleClickOutside(e: MouseEvent) {
       if (
         containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        !(e.target instanceof Node && containerRef.current.contains(e.target))
       ) {
         setIsOpen(false);
       }
@@ -117,7 +118,8 @@ export default function AddressAutocomplete({
       setHighlightedIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
     } else if (e.key === "Enter" && highlightedIndex >= 0) {
       e.preventDefault();
-      selectSuggestion(suggestions[highlightedIndex]);
+      const suggestion = suggestions[highlightedIndex];
+      if (suggestion) selectSuggestion(suggestion);
     } else if (e.key === "Escape") {
       setIsOpen(false);
     }

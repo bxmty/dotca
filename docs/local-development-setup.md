@@ -208,7 +208,7 @@ npm run typecheck
 
 ### Pre-commit Hooks
 
-Install pre-commit hooks to automatically run checks before commits:
+Install the git hooks. Format and secret checks run at commit; lint, typecheck and tests run at push:
 
 ```bash
 npm run pre-commit:install

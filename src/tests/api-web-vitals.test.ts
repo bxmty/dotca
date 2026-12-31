@@ -1,5 +1,5 @@
 import { POST } from "@/app/api/analytics/web-vitals/route";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 // Mock next/server
 jest.mock("next/server", () => ({
@@ -41,7 +41,7 @@ describe("Web Vitals API Route", () => {
       json: jest.fn().mockResolvedValue(mockMetric),
     };
 
-    await POST(request as unknown as Request);
+    await POST(request as unknown as NextRequest);
 
     // Verify the request.json was called
     expect(request.json).toHaveBeenCalledTimes(1);
@@ -62,7 +62,7 @@ describe("Web Vitals API Route", () => {
       json: jest.fn().mockResolvedValue(mockMetric),
     };
 
-    await POST(request as unknown as Request);
+    await POST(request as unknown as NextRequest);
 
     // In development mode, metrics should be logged
     // (Console logging is handled by jest setup, so we just verify the function completes)
@@ -75,7 +75,7 @@ describe("Web Vitals API Route", () => {
       json: jest.fn().mockRejectedValue(new Error("Invalid JSON")),
     };
 
-    await POST(request as unknown as Request);
+    await POST(request as unknown as NextRequest);
 
     // Check if NextResponse.json was called with error message and status 500
     expect(NextResponse.json).toHaveBeenCalledWith(
@@ -97,7 +97,7 @@ describe("Web Vitals API Route", () => {
         json: jest.fn().mockResolvedValue(metric),
       };
 
-      await POST(request as unknown as Request);
+      await POST(request as unknown as NextRequest);
 
       expect(NextResponse.json).toHaveBeenCalledWith({ success: true });
     }
@@ -120,13 +120,13 @@ describe("Web Vitals API Route", () => {
       json: jest.fn().mockResolvedValue(mockMetric),
     };
 
-    await POST(request as unknown as Request);
+    await POST(request as unknown as NextRequest);
 
     expect(NextResponse.json).toHaveBeenCalledWith({ success: true });
   });
 
   it("does not log metrics in production mode", async () => {
-    process.env.NODE_ENV = "production";
+    process.env = { ...originalEnv, NODE_ENV: "production" };
 
     const mockMetric = {
       name: "CLS",
@@ -139,7 +139,7 @@ describe("Web Vitals API Route", () => {
       json: jest.fn().mockResolvedValue(mockMetric),
     };
 
-    await POST(request as unknown as Request);
+    await POST(request as unknown as NextRequest);
 
     // Should still return success, just without logging
     expect(NextResponse.json).toHaveBeenCalledWith({ success: true });

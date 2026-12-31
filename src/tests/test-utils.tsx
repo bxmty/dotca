@@ -1,6 +1,7 @@
 // tests/test-utils.tsx
-import { ReactElement } from "react";
-import { render, RenderOptions } from "@testing-library/react";
+import type { ReactElement } from "react";
+import type { RenderOptions } from "@testing-library/react";
+import { render } from "@testing-library/react";
 
 // Add custom render method that could include providers, etc.
 const customRender = (
@@ -111,7 +112,7 @@ export const mockFetch = (
     statusText: "OK",
     headers: new Headers(),
     redirected: false,
-    type: "basic" as ResponseType,
+    type: "basic",
     url: "",
     clone: function () {
       return this;

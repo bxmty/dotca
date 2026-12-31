@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState, type FormEvent } from "react";
+import { Fragment, useRef, useState, type SubmitEvent } from "react";
 import { Button } from "@/app/components/Button";
 import {
   Field,
@@ -65,7 +65,10 @@ const getFieldId = (key: string) => `service-request-${key}`;
 
 /** The field table split into its labelled sections, in form order. */
 function groupBySection(specs: readonly ServiceRequestFieldSpec[]) {
-  const sections: { name: string; specs: ServiceRequestFieldSpec[] }[] = [];
+  const sections: {
+    name: string;
+    specs: [ServiceRequestFieldSpec, ...ServiceRequestFieldSpec[]];
+  }[] = [];
   for (const spec of specs) {
     const current = sections.at(-1);
     if (current?.name === spec.section) {
@@ -140,7 +143,7 @@ export default function ServiceRequestForm({ token }: { token: string }) {
     setFieldErrors((errors) => omitFieldErrors(errors, [key]));
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
 

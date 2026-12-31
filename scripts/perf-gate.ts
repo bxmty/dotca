@@ -18,6 +18,7 @@
  * docs/perf-gate.md. All gate logic lives in src/lib/perfGate.ts, which is
  * unit tested; this file only drives Chrome and does file I/O.
  */
+import { getErrorMessage } from "../src/lib/errorMessage.ts";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -72,6 +73,7 @@ function resolveChromePath(chromePath: string | undefined): string {
 }
 
 async function readPerfReport(reportPath: string): Promise<PerfReport> {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the file is a report this script wrote in measure mode
   return JSON.parse(await readFile(reportPath, "utf8")) as PerfReport;
 }
 
@@ -247,9 +249,7 @@ async function runPerfGate(): Promise<void> {
       await runCompare(command);
     }
   } catch (error) {
-    process.stderr.write(
-      `perf-gate: ${error instanceof Error ? error.message : String(error)}\n`,
-    );
+    process.stderr.write(`perf-gate: ${getErrorMessage(error)}\n`);
     process.exitCode = 2;
   }
 }

@@ -3,9 +3,7 @@
 import { useState, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import PlanSelector from "./PlanSelector";
-import StripeWrapper, {
-  type CheckoutCustomer,
-} from "../components/StripeWrapper";
+import StripeWrapper from "../components/StripeWrapper";
 import StripePaymentForm from "../components/StripePaymentForm";
 import AddressAutocomplete from "../components/AddressAutocomplete";
 import BriefOptInCheckbox from "../components/BriefOptInCheckbox";
@@ -40,6 +38,7 @@ import {
   MAX_EMPLOYEE_COUNT,
   MIN_EMPLOYEE_COUNT,
   type BillingCycle,
+  type CheckoutCustomer,
 } from "@/lib/pricing";
 
 type CustomerFields = {
@@ -69,7 +68,22 @@ const REQUIRED_FIELD_MESSAGES: Record<CustomerField, string> = {
   state: "enter your province or state",
   zip: "enter your postal code",
 };
-const CUSTOMER_FIELDS = Object.keys(REQUIRED_FIELD_MESSAGES) as CustomerField[];
+const EMPTY_CUSTOMER_FIELDS: CustomerFields = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  company: "",
+  phone: "",
+  address: "",
+  city: "",
+  state: "",
+  zip: "",
+};
+const isCustomerField = (name: string): name is CustomerField =>
+  Object.hasOwn(EMPTY_CUSTOMER_FIELDS, name);
+const CUSTOMER_FIELDS = Object.keys(EMPTY_CUSTOMER_FIELDS).filter(
+  isCustomerField,
+);
 
 // A country code is at most three digits, so anything shorter is no number
 // at all; react-phone-input-2 reports the bare country code when empty.
@@ -107,17 +121,7 @@ export default function Checkout() {
   const router = useRouter();
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [formData, setFormData] = useState<CustomerFields>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    company: "",
-    phone: "",
-    address: "",
-    city: "",
-    state: "",
-    zip: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_CUSTOMER_FIELDS);
   // Snapshot of customer info taken when the user continues to payment;
   // editing any field clears it so the subscription is created from what's
   // on screen, never a stale copy.
@@ -146,7 +150,7 @@ export default function Checkout() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setConfirmedCustomer(null);
-    clearFieldErrors([name as CustomerField]);
+    if (isCustomerField(name)) clearFieldErrors([name]);
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -187,7 +191,7 @@ export default function Checkout() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent): void => {
+  const handleSubmit = (e: React.SubmitEvent): void => {
     e.preventDefault();
 
     const errors = validateCustomerFields(formData);

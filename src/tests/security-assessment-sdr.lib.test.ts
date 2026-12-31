@@ -134,7 +134,7 @@ describe("loadSdrContent (malformed fixtures)", () => {
   it("rejects a segment and tier without a next step", () => {
     expect(
       loadBroken((content) => {
-        delete content.sdr.nextSteps.growing.managed;
+        delete content.sdr.nextSteps.growing?.managed;
       }),
     ).toThrow(/incomplete sdr\.nextSteps\.growing\.managed/);
   });
@@ -150,7 +150,10 @@ describe("loadSdrContent (malformed fixtures)", () => {
   it("rejects a next step without a service", () => {
     expect(
       loadBroken((content) => {
-        content.sdr.nextSteps.solo.exposed = { propose: "Book a call" };
+        content.sdr.nextSteps.solo = {
+          ...content.sdr.nextSteps.solo,
+          exposed: { propose: "Book a call" },
+        };
       }),
     ).toThrow(/incomplete sdr\.nextSteps\.solo\.exposed/);
   });
@@ -226,7 +229,7 @@ describe("loadSdrContent (malformed fixtures)", () => {
     expect(
       loadBroken((content) => {
         content.sdr.status = "published";
-        delete content.sdr.nextSteps.growing.managed;
+        delete content.sdr.nextSteps.growing?.managed;
       }),
     ).toThrow(
       "\n- sdr.status must be draft or approved\n- incomplete sdr.nextSteps.growing.managed",

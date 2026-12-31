@@ -7,7 +7,7 @@ import { E2E_SDR_LINK_SECRET } from "./e2e/support/sdrTestSecret";
 const DISCOVERY_CALL_SPEC = /security-assessment-call\.spec\.ts$/;
 const DISCOVERY_CALL_PORT = 3717;
 const DISCOVERY_CALL_URL = `http://localhost:${DISCOVERY_CALL_PORT}`;
-const startsLocalServers = !process.env.CI && !process.env.APP_URL;
+const shouldStartLocalServers = !process.env.CI && !process.env.APP_URL;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -35,11 +35,11 @@ export default defineConfig({
       testMatch: DISCOVERY_CALL_SPEC,
       use: {
         ...devices["Desktop Chrome"],
-        ...(startsLocalServers && { baseURL: DISCOVERY_CALL_URL }),
+        ...(shouldStartLocalServers && { baseURL: DISCOVERY_CALL_URL }),
       },
     },
   ],
-  webServer: startsLocalServers
+  webServer: shouldStartLocalServers
     ? [
         {
           command: "npm run dev",

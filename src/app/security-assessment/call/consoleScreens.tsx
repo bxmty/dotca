@@ -1,7 +1,7 @@
 import {
   useState,
   type Dispatch,
-  type FormEvent,
+  type SubmitEvent,
   type ReactNode,
   type Ref,
 } from "react";
@@ -22,7 +22,10 @@ import {
   type DiscoveryQuestion,
   type TalkTrack,
 } from "@/lib/security-assessment/sdrTypes";
-import { getQuestionsForSegment } from "@/lib/security-assessment/validateQuizConfig";
+import {
+  getCategory,
+  getQuestionsForSegment,
+} from "@/lib/security-assessment/validateQuizConfig";
 import DotGridPanel from "../DotGridPanel";
 import {
   LEAD_FIELD_NAMES,
@@ -166,7 +169,7 @@ function ProspectField({
 function DetailsScreen({ state, dispatch, headingRef }: ScreenProps) {
   const [errors, setErrors] = useState<LeadFieldErrors>({});
 
-  const handleDetailsSubmit = (submitEvent: FormEvent<HTMLFormElement>) => {
+  const handleDetailsSubmit = (submitEvent: SubmitEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
     const nextErrors = validateLeadFields(
       state.lead,
@@ -407,7 +410,7 @@ function PostureScreen({
   return (
     <div key={question.id} className="grid gap-6 motion-safe:animate-rise">
       <QuestionProgressPanel
-        categoryLabel={config.categories[question.category].label}
+        categoryLabel={getCategory(config, question.category).label}
         position={position}
         total={total}
       />
@@ -598,10 +601,12 @@ export function CurrentScreen(
       const sectionTitle = SECTIONS.find(
         ({ name }) => name === screen.name,
       )?.title;
+      const question = questions[screen.index];
+      if (!question) return null;
       return (
         <DiscoveryScreen
           {...props}
-          question={questions[screen.index]}
+          question={question}
           label={`${sectionTitle} discovery ${screen.index + 1} of ${questions.length}`}
         />
       );

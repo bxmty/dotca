@@ -1,6 +1,8 @@
 import {
   QUIZ_SEGMENTS,
+  type QuizAnswer,
   type QuizConfig,
+  type QuizQuestion,
   type QuizResult,
   type QuizSegment,
   type RiskTier,
@@ -8,7 +10,30 @@ import {
 import { getQuestionsForSegment } from "./validateQuizConfig";
 
 export function isQuizSegment(value: unknown): value is QuizSegment {
-  return QUIZ_SEGMENTS.includes(value as QuizSegment);
+  return QUIZ_SEGMENTS.some((segment) => segment === value);
+}
+
+/** The answer picked for a question, or undefined when missing or invalid. */
+export function getSelectedAnswer(
+  question: QuizQuestion,
+  answers: Record<string, unknown>,
+): QuizAnswer | undefined {
+  const answerIndex = answers[question.id];
+  return typeof answerIndex === "number"
+    ? question.answers[answerIndex]
+    : undefined;
+}
+
+// For answers already known to be complete, so a miss here is a bug.
+export function requireSelectedAnswer(
+  question: QuizQuestion,
+  answers: Record<string, unknown>,
+): QuizAnswer {
+  const answer = getSelectedAnswer(question, answers);
+  if (!answer) {
+    throw new Error(`Missing or invalid answer for question "${question.id}"`);
+  }
+  return answer;
 }
 
 /** Whether scoreQuizAnswers can score these: a real answer to every question. */
@@ -19,10 +44,10 @@ export function hasAnswerToEveryQuestion({
 }: {
   config: QuizConfig;
   segment: QuizSegment;
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
 }): boolean {
   return getQuestionsForSegment(config, segment).every(
-    ({ id, answers: options }) => options[answers[id]] !== undefined,
+    (question) => getSelectedAnswer(question, answers) !== undefined,
   );
 }
 
@@ -38,7 +63,7 @@ export function scoreQuizAnswers({
 }: {
   config: QuizConfig;
   segment: QuizSegment;
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
 }): QuizResult {
   const questions = getQuestionsForSegment(config, segment);
 
@@ -47,16 +72,7 @@ export function scoreQuizAnswers({
   const riskCategories: string[] = [];
 
   for (const question of questions) {
-    const answerIndex = answers[question.id];
-    const answer =
-      typeof answerIndex === "number"
-        ? question.answers[answerIndex]
-        : undefined;
-    if (!answer) {
-      throw new Error(
-        `Missing or invalid answer for question "${question.id}"`,
-      );
-    }
+    const answer = requireSelectedAnswer(question, answers);
     score += answer.points;
     maxScore += Math.max(...question.answers.map((option) => option.points));
     if (answer.risk && !riskCategories.includes(question.category)) {

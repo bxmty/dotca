@@ -52,7 +52,7 @@ describe("Stripe Integration", () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_client_secret" }),
-    } as unknown as Response);
+    });
   });
 
   afterAll(() => {
@@ -65,6 +65,7 @@ describe("Stripe Integration", () => {
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -109,6 +110,7 @@ describe("Stripe Integration", () => {
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -137,13 +139,14 @@ describe("Stripe Integration", () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,
       json: () => Promise.resolve({ error: "Unable to create subscription" }),
-    } as unknown as Response);
+    });
 
     render(
       <StripeWrapper
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -168,6 +171,7 @@ describe("Stripe Integration", () => {
         plan="Premium"
         employeeCount={10}
         billingCycle="annual"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -189,6 +193,7 @@ describe("Stripe Integration", () => {
       plan: "Premium",
       employeeCount: 10,
       billingCycle: "annual",
+      wantsBrief: false,
       customer: testCustomer,
       idempotencyKey: expect.any(String),
     });

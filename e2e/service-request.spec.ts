@@ -19,9 +19,9 @@ test.describe("Service request intake @read-only", () => {
     const isLocalServer = LOCAL_HOSTNAMES.includes(
       new URL(baseURL ?? "").hostname,
     );
-    const isUnchecked = isLocalServer && status !== 404;
+    const isLookupSkipped = isLocalServer && status !== 404;
 
-    if (isUnchecked) {
+    if (isLookupSkipped) {
       expect(status).toBe(200);
       await expect(
         page.getByRole("heading", {

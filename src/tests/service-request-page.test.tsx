@@ -88,7 +88,6 @@ describe("/service-request/[token]", () => {
       mockResolveIntakeToken.mockResolvedValue({
         status: "matched",
         organization: { id: 42, name: CLIENT_NAME },
-        isStale: false,
       });
     });
 

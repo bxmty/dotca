@@ -72,7 +72,7 @@ describe("AddressAutocomplete", () => {
   it("associates the input with its external label via id/name", () => {
     render(<Wrapper onSelectAddress={jest.fn()} />);
 
-    const input = screen.getByLabelText("Address") as HTMLInputElement;
+    const input = screen.getByLabelText<HTMLInputElement>("Address");
     expect(input).toHaveAttribute("id", "address");
     expect(input).toHaveAttribute("name", "address");
   });

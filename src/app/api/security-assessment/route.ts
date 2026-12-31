@@ -5,13 +5,16 @@ import { parseGa4CookieIds, sendConversionEvent } from "@/lib/ga4";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 import { subscribeToMonthlyBrief } from "@/lib/resend-optin";
 import {
+  getCategory,
   getQuestionsWithFieldLabels,
   isQuizSegment,
   loadQuizConfig,
+  requireSelectedAnswer,
   scoreQuizAnswers,
   type QuizSegment,
 } from "@/lib/security-assessment";
 import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
+import { isRecord } from "@/lib/isRecord";
 
 /**
  * Lead delivery for the security assessment: the name, email and company
@@ -31,11 +34,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const data = body as Record<string, unknown>;
+    const data: Record<string, unknown> = isRecord(body) ? body : {};
 
     // Honeypot: the "website" field is hidden from humans. A filled value
     // means a bot — return success and record nothing.
-    if (typeof data?.website === "string" && data.website.trim() !== "") {
+    if (typeof data.website === "string" && data.website.trim() !== "") {
       return NextResponse.json({ success: true });
     }
 
@@ -46,13 +49,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isQuizSegment(data?.segment)) {
+    if (!isQuizSegment(data.segment)) {
       return NextResponse.json(
         { error: "Unknown business size segment" },
         { status: 400 },
       );
     }
-    // A null body has no segment, so `data` is a real object from here on.
     const segment: QuizSegment = data.segment;
 
     const name = typeof data.name === "string" ? data.name.trim() : "";
@@ -60,9 +62,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
 
-    const rawEmail = data.email;
-    const email =
-      typeof rawEmail === "string" ? rawEmail.trim() : String(rawEmail ?? "");
+    const email = typeof data.email === "string" ? data.email.trim() : "";
     if (email === "") {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
@@ -82,11 +82,7 @@ export async function POST(request: Request) {
     }
 
     const config = loadQuizConfig();
-    const answers =
-      // Stryker disable next-line ConditionalExpression,LogicalOperator: a non-object makes scoreQuizAnswers throw below, the same 400 that {} gives
-      typeof data.answers === "object" && data.answers !== null
-        ? (data.answers as Record<string, number>)
-        : {};
+    const answers = isRecord(data.answers) ? data.answers : {};
 
     let result;
     try {
@@ -104,11 +100,14 @@ export async function POST(request: Request) {
       segment,
     )) {
       // Scoring succeeded, so every question has a valid answer index.
-      questionFields[fieldLabel] = question.answers[answers[question.id]].text;
+      questionFields[fieldLabel] = requireSelectedAnswer(
+        question,
+        answers,
+      ).text;
     }
 
     const weakAreaLabels = result.riskCategories.map(
-      (categoryKey) => config.categories[categoryKey].label,
+      (categoryKey) => getCategory(config, categoryKey).label,
     );
 
     const isHighIntent =

@@ -53,7 +53,7 @@ function findDiscoveryShapeProblems(question: DiscoveryQuestion): string[] {
   if (!question.text) {
     problems.push(`${label} has no text`);
   }
-  const choices = (question as { choices?: unknown }).choices;
+  const choices = "choices" in question ? question.choices : undefined;
   if (!DISCOVERY_KINDS.includes(question.kind)) {
     problems.push(`${label} needs kind choice or text`);
   } else if (question.kind === "text" && choices !== undefined) {

@@ -1,4 +1,6 @@
 // tests/test-utils.test.tsx
+import type NextImage from "next/image";
+import type NextLink from "next/link";
 import { screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { jest } from "@jest/globals";
@@ -48,7 +50,7 @@ describe("Test Utilities", () => {
       expect(typeof global.fetch).toBe("function");
 
       // Test the mocked fetch
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(true);
 
       const data = await response.json();
@@ -59,7 +61,7 @@ describe("Test Utilities", () => {
       const customResponse = { success: true, data: { id: 1, name: "Test" } };
       mockFetch(customResponse);
 
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(true);
 
       const data = await response.json();
@@ -69,7 +71,7 @@ describe("Test Utilities", () => {
     it("allows overriding ok status", async () => {
       mockFetch({ ok: false, status: 500 });
 
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(false);
       expect(response.status).toBe(500);
     });
@@ -197,7 +199,9 @@ describe("Test Utilities", () => {
       );
 
       // Get the mocked component - dynamic import is needed for test setup
-      const Link = require("next/link").default;
+      const { default: Link } = jest.requireMock<{ default: typeof NextLink }>(
+        "next/link",
+      );
 
       // Render using our customRender
       customRender(<Link href="/test">Test Link</Link>);
@@ -240,7 +244,9 @@ describe("Test Utilities", () => {
       );
 
       // Get the mocked component (with our custom implementation above)
-      const Image = require("next/image").default;
+      const { default: Image } = jest.requireMock<{
+        default: typeof NextImage;
+      }>("next/image");
 
       // Render using our test-utils render to avoid Next.js specific issues
       customRender(

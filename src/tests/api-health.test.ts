@@ -43,7 +43,7 @@ describe("Health API Route", () => {
     const response = await GET();
 
     // Verify it's a JSON response with the expected structure
-    expect(response.data).toEqual({ status: "ok" });
-    expect(response.options).toEqual({ status: 200 });
+    expect(response).toHaveProperty("data", { status: "ok" });
+    expect(response).toHaveProperty("options", { status: 200 });
   });
 });

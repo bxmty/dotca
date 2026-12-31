@@ -143,8 +143,10 @@ export async function POST(request: Request) {
 
   // Log billing_reason on every event: a gate correctly rejecting a manual
   // invoice is otherwise indistinguishable from a broken webhook
-  const eventObject = event.data.object as { billing_reason?: string | null };
-  const billingReason = eventObject.billing_reason ?? "n/a";
+  const billingReason =
+    "billing_reason" in event.data.object
+      ? (event.data.object.billing_reason ?? "n/a")
+      : "n/a";
   // eslint-disable-next-line no-console -- structured event line, read from the container logs
   console.log(
     `Stripe webhook received: ${event.type} (billing_reason: ${billingReason})`,
@@ -152,7 +154,7 @@ export async function POST(request: Request) {
 
   switch (event.type) {
     case "invoice.payment_succeeded": {
-      const invoice = event.data.object as Stripe.Invoice;
+      const invoice = event.data.object;
       // Renewals and one-off invoices are not new signups
       const delivery =
         invoice.billing_reason === "subscription_create"
@@ -185,7 +187,7 @@ export async function POST(request: Request) {
     }
 
     case "invoice.payment_failed": {
-      const invoice = event.data.object as Stripe.Invoice;
+      const invoice = event.data.object;
       // No customer details in this string: it goes to Sentry. The invoice
       // id is enough to find the payer in the Stripe dashboard.
       const detail = `Invoice payment failed: ${invoice.id} (billing_reason: ${billingReason})`;
@@ -195,7 +197,7 @@ export async function POST(request: Request) {
     }
 
     case "customer.subscription.deleted": {
-      const subscription = event.data.object as Stripe.Subscription;
+      const subscription = event.data.object;
       const detail = `Subscription cancelled: ${subscription.id}`;
       console.warn(detail);
       Sentry.captureMessage(detail, "warning");

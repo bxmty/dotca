@@ -1,3 +1,7 @@
+# Fast checks run at commit; lint, typecheck and tests run at push.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   # General pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -32,6 +36,7 @@ repos:
     hooks:
       - id: eslint
         name: ESLint
+        stages: [pre-push]
         entry: npm run lint
         language: system
         pass_filenames: false
@@ -42,6 +47,7 @@ repos:
     hooks:
       - id: typecheck
         name: TypeScript Type Check
+        stages: [pre-push]
         entry: npm run typecheck
         language: system
         pass_filenames: false
@@ -64,9 +70,12 @@ repos:
     hooks:
       - id: test
         name: Jest Tests
+        stages: [pre-push]
         # Only the tests related to the staged files; the PR Checks workflow
         # runs the whole suite. Scoping to staged files also keeps a commit
         # from failing on untracked test files that belong to a later one.
+        # One process: parallel runs on large commits overload the machine.
+        require_serial: true
         entry: npm test -- --watchAll=false --passWithNoTests --coverage=false --findRelatedTests
         language: system
         pass_filenames: true

@@ -227,7 +227,7 @@ describe("ContactForm Component", () => {
       expect(input).toHaveAccessibleDescription(message);
     }
 
-    it("shows an inline error per empty field, without alert() or a request", async () => {
+    it("shows an inline error per empty field, without alert() or a request", () => {
       render(<ContactForm />);
 
       fireEvent.click(screen.getByTestId("contact-submit-button"));
@@ -324,7 +324,7 @@ describe("ContactForm Component", () => {
     );
   });
 
-  it("disables the submit button while submitting", async () => {
+  it("disables the submit button while submitting", () => {
     // Mock fetch to take some time
     (global.fetch as jest.Mock).mockImplementationOnce(
       () =>

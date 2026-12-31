@@ -183,28 +183,12 @@ describe("pages-router web-vitals reporting", () => {
     });
   });
 
-  it("logs each metric in development, to make local regressions visible", () => {
+  it("keeps metrics out of the console", () => {
     setNodeEnv("development");
     const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
     renderApp();
 
-    readCapturedReporter()(
-      buildMetric({ name: "INP", delta: 18.2, value: 18.2, id: "inp-1" }),
-    );
-
-    expect(logSpy).toHaveBeenCalledWith("Web Vital: INP", {
-      id: "inp-1",
-      delta: 18.2,
-      value: 18.2,
-    });
-    logSpy.mockRestore();
-  });
-
-  it("stays quiet outside development", () => {
-    const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
-    renderApp();
-
-    readCapturedReporter()(buildMetric({ name: "INP", id: "inp-2" }));
+    readCapturedReporter()(buildMetric({ name: "INP", id: "inp-1" }));
 
     expect(logSpy).not.toHaveBeenCalled();
     logSpy.mockRestore();

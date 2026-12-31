@@ -1,15 +1,11 @@
-import {
+import type {
   CLSMetric,
   FCPMetric,
   INPMetric,
   LCPMetric,
   TTFBMetric,
-  onCLS,
-  onFCP,
-  onINP,
-  onLCP,
-  onTTFB,
 } from "web-vitals";
+import { onCLS, onFCP, onINP, onLCP, onTTFB } from "web-vitals";
 import * as gtag from "./gtag";
 import { resolveGa4MeasurementId } from "./ga4Cookies";
 
@@ -25,11 +21,6 @@ export type WebVitalsMetric =
 export const reportWebVitals = async (metric: WebVitalsMetric) => {
   // You can use this function to send metrics to your analytics service
   // For example: Google Analytics, custom endpoint, etc.
-
-  // For development purposes, we'll log to console
-  if (process.env.NODE_ENV !== "production") {
-    console.log(metric);
-  }
 
   // Example of sending to a custom analytics endpoint
   try {
@@ -52,11 +43,6 @@ export const reportWebVitals = async (metric: WebVitalsMetric) => {
           rating: metric.rating,
         },
       });
-    } else if (gaMeasurementId && process.env.NODE_ENV !== "production") {
-      console.log(
-        "GA not ready for web vitals tracking, skipping:",
-        metric.name,
-      );
     }
 
     // Also send metrics to the API endpoint
@@ -86,9 +72,13 @@ export const reportWebVitals = async (metric: WebVitalsMetric) => {
  * Initialize web vitals collection and reporting
  */
 export function initWebVitals() {
-  onCLS(reportWebVitals);
-  onINP(reportWebVitals);
-  onLCP(reportWebVitals);
-  onFCP(reportWebVitals);
-  onTTFB(reportWebVitals);
+  // web-vitals ignores what a callback returns; reportWebVitals never rejects
+  const handleMetric = (metric: WebVitalsMetric) => {
+    void reportWebVitals(metric);
+  };
+  onCLS(handleMetric);
+  onINP(handleMetric);
+  onLCP(handleMetric);
+  onFCP(handleMetric);
+  onTTFB(handleMetric);
 }

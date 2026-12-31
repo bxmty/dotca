@@ -27,7 +27,7 @@ type ScoreRulerProps = {
   tierLabels: Record<RiskTier, string>;
 };
 
-function prefersReducedMotion() {
+function shouldReduceMotion() {
   return (
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
@@ -35,13 +35,11 @@ function prefersReducedMotion() {
 }
 
 function useCountUp(target: number) {
-  const [value, setValue] = useState(() =>
-    prefersReducedMotion() ? target : 0,
-  );
+  const [value, setValue] = useState(() => (shouldReduceMotion() ? target : 0));
 
   useEffect(() => {
     // Re-scoring after a review lands on the new score the same way
-    if (prefersReducedMotion()) {
+    if (shouldReduceMotion()) {
       const frame = window.requestAnimationFrame(() => setValue(target));
       return () => window.cancelAnimationFrame(frame);
     }
@@ -70,12 +68,14 @@ function getTierBands(thresholds: SegmentThresholds, maxScore: number) {
     managed: thresholds.managed,
     resilient: thresholds.resilient,
   };
-  return RISK_TIERS.map((tier, index) => ({
-    tier,
-    start: starts[tier],
-    end:
-      index < RISK_TIERS.length - 1 ? starts[RISK_TIERS[index + 1]] : maxScore,
-  }));
+  return RISK_TIERS.map((tier, index) => {
+    const nextTier = RISK_TIERS[index + 1];
+    return {
+      tier,
+      start: starts[tier],
+      end: nextTier ? starts[nextTier] : maxScore,
+    };
+  });
 }
 
 const toPercent = (value: number, maxScore: number) =>

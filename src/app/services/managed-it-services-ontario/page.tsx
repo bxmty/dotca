@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
 import { getFAQPageSchema, getServiceSchema } from "@/lib/schema";
 import ServiceLandingPage from "../ServiceLandingPage";

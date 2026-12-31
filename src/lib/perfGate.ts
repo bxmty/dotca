@@ -8,6 +8,8 @@
  * Chrome and hands results to these functions.
  */
 import { parseArgs } from "node:util";
+// Relative with the extension: `node scripts/perf-gate.ts` loads this file
+import { isRecord } from "./isRecord.ts";
 
 /**
  * Calculates the median of a sample. Five-pass medians are the unit every
@@ -19,11 +21,15 @@ export function calculateMedian(values: number[]): number {
     throw new Error("Cannot calculate the median of an empty sample");
   }
   const sortedValues = [...values].sort((left, right) => left - right);
-  const middleIndex = Math.floor(sortedValues.length / 2);
-  if (sortedValues.length % 2 === 1) {
-    return sortedValues[middleIndex];
-  }
-  return (sortedValues[middleIndex - 1] + sortedValues[middleIndex]) / 2;
+  // One value for an odd-sized sample, the middle two for an even one.
+  const middleValues = sortedValues.slice(
+    Math.ceil(sortedValues.length / 2) - 1,
+    Math.floor(sortedValues.length / 2) + 1,
+  );
+  return (
+    middleValues.reduce((total, value) => total + value, 0) /
+    middleValues.length
+  );
 }
 
 /** Computed background colours read from the page after a dark-mode run. */
@@ -166,9 +172,27 @@ function readNumericAudit(
 function readNetworkRequests(
   lighthouseResult: LighthouseResultSubset,
 ): NetworkRequestItem[] {
-  const details = lighthouseResult.audits["network-requests"]?.details as
-    { items?: NetworkRequestItem[] } | undefined;
-  return details?.items ?? [];
+  return readDetailItems(lighthouseResult, "network-requests").filter(
+    isNetworkRequestItem,
+  );
+}
+
+function readDetailItems(
+  lighthouseResult: LighthouseResultSubset,
+  auditId: string,
+): unknown[] {
+  const details = lighthouseResult.audits[auditId]?.details;
+  return isRecord(details) && Array.isArray(details.items) ? details.items : [];
+}
+
+function isNetworkRequestItem(value: unknown): value is NetworkRequestItem {
+  if (!isRecord(value)) return false;
+  const { url, resourceType, transferSize } = value;
+  return (
+    typeof url === "string" &&
+    (resourceType === undefined || typeof resourceType === "string") &&
+    (transferSize === undefined || typeof transferSize === "number")
+  );
 }
 
 // Two views of the same requests:
@@ -220,14 +244,17 @@ function calculateByteTotals(
 function findLcpElement(
   lighthouseResult: LighthouseResultSubset,
 ): LcpElement | undefined {
-  const details = lighthouseResult.audits["lcp-breakdown-insight"]?.details as
-    | { items?: Array<{ type?: string; selector?: string; snippet?: string }> }
-    | undefined;
-  const nodeItem = details?.items?.find((item) => item.type === "node");
+  const nodeItem = readDetailItems(lighthouseResult, "lcp-breakdown-insight")
+    .filter(isRecord)
+    .find((item) => item.type === "node");
   if (!nodeItem) {
     return undefined;
   }
-  return { selector: nodeItem.selector ?? "", snippet: nodeItem.snippet ?? "" };
+  const { selector, snippet } = nodeItem;
+  return {
+    selector: typeof selector === "string" ? selector : "",
+    snippet: typeof snippet === "string" ? snippet : "",
+  };
 }
 
 /** Reduces one Lighthouse result to the values the gate compares. */

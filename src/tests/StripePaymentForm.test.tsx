@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import StripePaymentForm from "@/app/components/StripePaymentForm";
@@ -89,7 +88,7 @@ describe("StripePaymentForm", () => {
     });
   });
 
-  it("calls stripe.confirmPayment with correct parameters on click", async () => {
+  it("calls stripe.confirmPayment with correct parameters on click", () => {
     render(<StripePaymentForm onSuccess={mockOnSuccess} />);
 
     clickPayButton();

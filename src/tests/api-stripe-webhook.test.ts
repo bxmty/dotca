@@ -741,13 +741,13 @@ describe("POST /api/stripe/webhook", () => {
 
     it("flags a contact the checkout opt-in has just created", async () => {
       const calls: string[] = [];
-      mockCreateResendContact.mockImplementation(async () => {
+      mockCreateResendContact.mockImplementation(() => {
         calls.push("create");
-        return { data: { id: "contact_1" }, error: null };
+        return Promise.resolve({ data: { id: "contact_1" }, error: null });
       });
-      mockGetResendContact.mockImplementation(async () => {
+      mockGetResendContact.mockImplementation(() => {
         calls.push("get");
-        return existingContact();
+        return Promise.resolve(existingContact());
       });
 
       await deliverInvoice({
