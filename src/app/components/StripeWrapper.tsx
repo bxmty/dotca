@@ -3,27 +3,24 @@
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { getStripe } from "../../lib/stripe";
+import type {
+  BillingCycle,
+  CheckoutCustomer,
+  PlanName,
+  SubscriptionPayload,
+} from "../../lib/pricing";
 import { parseGa4CookieIds } from "../../lib/ga4Cookies";
 import { getStripeAppearance, STRIPE_FONTS } from "../../lib/stripeAppearance";
 import { useColorScheme } from "../../lib/useColorScheme";
 import StatusNote from "./StatusNote";
 
-export interface CheckoutCustomer {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  address: string;
-  city: string;
-  state: string;
-  zip: string;
-}
+export type { CheckoutCustomer };
 
 interface StripeWrapperProps {
   children: ReactNode;
-  plan: string;
+  plan: PlanName;
   employeeCount: number;
-  billingCycle: string;
+  billingCycle: BillingCycle;
   customer: CheckoutCustomer;
   /** The monthly brief opt-in; create-subscription carries it in metadata. */
   wantsBrief: boolean;
@@ -65,21 +62,23 @@ export default function StripeWrapper({
         const { clientId: gaClientId, sessionId: gaSessionId } =
           parseGa4CookieIds(document.cookie);
 
+        const payload: SubscriptionPayload = {
+          plan,
+          employeeCount,
+          billingCycle,
+          customer,
+          wantsBrief,
+          idempotencyKey,
+          ...(gaClientId ? { ga_client_id: gaClientId } : {}),
+          ...(gaSessionId ? { ga_session_id: gaSessionId } : {}),
+        };
+
         // The server resolves the price from these order details;
         // no amount is sent from the client.
         const response = await fetch("/api/stripe/create-subscription", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            plan,
-            employeeCount,
-            billingCycle,
-            customer,
-            wantsBrief,
-            idempotencyKey,
-            ...(gaClientId ? { ga_client_id: gaClientId } : {}),
-            ...(gaSessionId ? { ga_session_id: gaSessionId } : {}),
-          }),
+          body: JSON.stringify(payload),
         });
 
         const data = await response.json().catch(() => null);

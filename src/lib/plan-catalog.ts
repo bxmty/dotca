@@ -8,10 +8,10 @@
  * Price resolved server-side (see lib/pricing.ts), never from this file.
  */
 
-import type { BillingCycle } from "./pricing";
+import type { BillingCycle, PlanName } from "./pricing";
 
 export interface Plan {
-  name: string;
+  name: PlanName;
   /** Display price per user per month, in dollars. */
   monthlyUnitPriceInDollars: number;
   description: string;
