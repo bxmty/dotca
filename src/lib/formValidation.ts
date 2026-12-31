@@ -16,6 +16,12 @@ export function isEmailAddress(value: string): boolean {
   return EMAIL_PATTERN.test(value.trim());
 }
 
+export function isMissingOrString(
+  value: unknown,
+): value is string | null | undefined {
+  return value === undefined || value === null || typeof value === "string";
+}
+
 /** A copy of a field-error map without the given fields' errors. */
 export function omitFieldErrors<Field extends string>(
   errors: Partial<Record<Field, string>>,

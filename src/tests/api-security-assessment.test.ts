@@ -324,6 +324,7 @@ describe("POST /api/security-assessment", () => {
     ["blank", "   "],
     ["missing", undefined],
     ["null", null],
+    ["an object", { toString: 1 }],
   ])("returns 400 when the email is %s", async (_label, email) => {
     const response = await POST(buildRequest(buildSubmission({ email })));
 
