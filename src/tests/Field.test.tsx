@@ -117,10 +117,7 @@ describe("PhoneField", () => {
     );
 
     expect(
-      (screen.getByLabelText("Phone") as HTMLInputElement).value.replace(
-        /\D/g,
-        "",
-      ),
+      screen.getByLabelText<HTMLInputElement>("Phone").value.replace(/\D/g, ""),
     ).toBe("12895550142");
   });
 });

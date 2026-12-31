@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import type { SubmitEvent } from "react";
+import { useState } from "react";
 import AddressAutocomplete from "../components/AddressAutocomplete";
 import BriefOptInCheckbox from "../components/BriefOptInCheckbox";
 import { Button, ButtonLink } from "../components/Button";
@@ -20,6 +21,7 @@ import {
   omitFieldErrors,
 } from "@/lib/formValidation";
 import type { AddressSuggestion } from "@/lib/nominatim";
+import { readReply } from "@/lib/readReply";
 
 interface FormData {
   companyName: string;
@@ -74,14 +76,31 @@ const REQUIRED_FIELD_MESSAGES: Partial<Record<FormField, string>>[] = [
 // The same phone rule the onboarding API applies
 const MIN_PHONE_DIGITS = 10;
 
+const EMPTY_FORM: FormData = {
+  companyName: "",
+  industry: "",
+  employeeCount: "",
+  contactName: "",
+  contactEmail: "",
+  contactPhone: "",
+  address: "",
+  city: "",
+  state: "",
+  zipCode: "",
+  currentITProviders: "",
+  softwareUsed: "",
+  painPoints: "",
+  goals: "",
+  website: "",
+};
+const isFormField = (name: string): name is FormField =>
+  Object.hasOwn(EMPTY_FORM, name);
+
 function validateStep(step: number, formData: FormData): FieldErrors {
-  const messages = REQUIRED_FIELD_MESSAGES[step - 1];
+  const messages = REQUIRED_FIELD_MESSAGES[step - 1] ?? {};
   const errors: FieldErrors = {};
-  for (const [field, message] of Object.entries(messages) as [
-    FormField,
-    string,
-  ][]) {
-    if (!formData[field].trim()) errors[field] = message;
+  for (const [field, message] of Object.entries(messages)) {
+    if (isFormField(field) && !formData[field].trim()) errors[field] = message;
   }
   if (step === 2) {
     if (!errors.contactEmail && !isEmailAddress(formData.contactEmail)) {
@@ -104,23 +123,7 @@ export default function OnboardingPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   // Never pre-checked: brief consent must be express (CASL)
   const [wantsBrief, setWantsBrief] = useState(false);
-  const [formData, setFormData] = useState<FormData>({
-    companyName: "",
-    industry: "",
-    employeeCount: "",
-    contactName: "",
-    contactEmail: "",
-    contactPhone: "",
-    address: "",
-    city: "",
-    state: "",
-    zipCode: "",
-    currentITProviders: "",
-    softwareUsed: "",
-    painPoints: "",
-    goals: "",
-    website: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const clearFieldErrors = (fields: FormField[]) =>
     setFieldErrors((errors) => omitFieldErrors(errors, fields));
@@ -131,7 +134,7 @@ export default function OnboardingPage() {
     >,
   ) => {
     const { name, value } = e.target;
-    clearFieldErrors([name as FormField]);
+    if (isFormField(name)) clearFieldErrors([name]);
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -154,7 +157,7 @@ export default function OnboardingPage() {
     }));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitError("");
@@ -169,12 +172,12 @@ export default function OnboardingPage() {
         body: JSON.stringify({ ...formData, wantsBrief }),
       });
 
-      const responseData = await response.json().catch(() => null);
+      const responseData: unknown = await response.json().catch(() => null);
 
       if (!response.ok) {
         // Server copy is shown as sent: it carries its own punctuation.
         setSubmitError(
-          (typeof responseData?.error === "string" && responseData.error) ||
+          readReply(responseData).error ||
             `Failed to submit form (Status: ${response.status}). Please try again.`,
         );
         setIsSubmitting(false);
@@ -193,8 +196,10 @@ export default function OnboardingPage() {
     const errors = validateStep(step, formData);
     setFieldErrors(errors);
     const firstInvalidField = Object.keys(
-      REQUIRED_FIELD_MESSAGES[step - 1],
-    ).find((field) => errors[field as FormField]);
+      REQUIRED_FIELD_MESSAGES[step - 1] ?? {},
+    )
+      .filter(isFormField)
+      .find((field) => errors[field]);
     if (firstInvalidField) {
       document.getElementById(firstInvalidField)?.focus();
       return;

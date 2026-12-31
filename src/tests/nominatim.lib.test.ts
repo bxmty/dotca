@@ -149,7 +149,7 @@ describe("searchAddresses", () => {
     ["village", { village: "Ancaster" }],
     ["hamlet", { hamlet: "Cataraqui" }],
     ["municipality", { municipality: "Markham" }],
-  ])("normalizes the %s address field", async (fieldName, addressOverride) => {
+  ])("normalizes the %s address field", async (_fieldName, addressOverride) => {
     (global.fetch as jest.Mock).mockReturnValueOnce(
       mockResponse([
         rawResult({
@@ -176,7 +176,7 @@ describe("searchAddresses", () => {
     ["state", { state: "Ontario" }],
     ["province", { province: "Quebec" }],
     ["region", { region: "Nunavut" }],
-  ])("normalizes the %s address field", async (fieldName, addressOverride) => {
+  ])("normalizes the %s address field", async (_fieldName, addressOverride) => {
     (global.fetch as jest.Mock).mockReturnValueOnce(
       mockResponse([
         rawResult({
@@ -248,6 +248,22 @@ describe("searchAddresses", () => {
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("drops results that are not in Nominatim's shape", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(
+      mockResponse([null, { display_name: 1 }, rawResult()]),
+    );
+
+    await expect(searchAddresses("123 Main")).resolves.toHaveLength(1);
+  });
+
+  it("rejects a body that is not a list", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(mockResponse({}));
+
+    await expect(searchAddresses("123 Main")).rejects.toThrow(
+      "unexpected body",
+    );
+  });
+
   it("caches repeat queries and skips a second fetch", async () => {
     (global.fetch as jest.Mock).mockReturnValue(mockResponse([rawResult()]));
 
@@ -315,5 +331,20 @@ describe("searchAddresses", () => {
     );
     await jest.advanceTimersByTimeAsync(1200);
     await assertion;
+  });
+
+  it("drops a result whose address field is not text", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(
+      mockResponse([
+        rawResult({ address: { road: 12 } }),
+        rawResult({ place_id: 2, address: "123 Main St" }),
+        rawResult({ place_id: 3 }),
+      ]),
+    );
+
+    const promise = searchAddresses("123 Main");
+    await jest.advanceTimersByTimeAsync(1200);
+
+    expect((await promise).map(({ id }) => id)).toEqual(["3"]);
   });
 });

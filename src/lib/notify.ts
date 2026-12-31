@@ -21,11 +21,11 @@ export type NotificationFormType =
   | "Service request";
 
 /**
- * Whether a service request's submitter was checked against the client's
+ * Whether a service request's Requester was checked against the client's
  * authorized contacts. "unverified": Syncro could not say, so the request
  * went out by email alone and its subject line is flagged.
  */
-export type SubmitterAuthorization = "verified" | "unverified";
+export type RequesterAuthorization = "verified" | "unverified";
 
 /**
  * Leads the subject line, not the body, so a service request nobody could
@@ -104,7 +104,7 @@ export async function sendWebmasterNotification({
   submitterName: string;
   fields: Record<string, string>;
   /** Service requests only; every other form leaves it out. */
-  authorization?: SubmitterAuthorization;
+  authorization?: RequesterAuthorization;
 }): Promise<boolean> {
   const subject = `New ${formType} submission — ${submitterName}`;
   const rows = Object.entries(fields).filter(([, value]) => value !== "");
@@ -157,13 +157,11 @@ export async function sendLeadMagnetDeliveryEmail({
   const { links, expiry } =
     downloads.length === 1
       ? {
-          links: [
-            {
-              ...downloads[0],
-              label: `Download ${title}`,
-              textLine: downloads[0].url,
-            },
-          ],
+          links: downloads.map((download) => ({
+            ...download,
+            label: `Download ${title}`,
+            textLine: download.url,
+          })),
           expiry:
             "The link works for 24 hours. If it has expired, enter your email on the guide’s page again and we’ll send a fresh one.",
         }

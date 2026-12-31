@@ -28,6 +28,10 @@ Sentry.init({
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 1.0,
 
+  // Spans are sent one by one, through beforeSendSpan. Pinned because
+  // SENTRY_TRACE_LIFECYCLE=static would send transactions unscrubbed.
+  traceLifecycle: "stream",
+
   // v11 collects user info, cookies, and request data by default, which
   // matches the previous sendDefaultPii: true setting.
 
@@ -35,8 +39,7 @@ Sentry.init({
   // segment), which spans and events record. The scrubber also drops the
   // request body the SDK captures for the intake submission route.
   beforeSend: (event) => scrubLinkTokens(event),
-  beforeSendTransaction: (event) => scrubLinkTokens(event),
-  beforeSendSpan: Sentry.withStreamedSpan((span) => scrubLinkTokens(span)),
+  beforeSendSpan: (span) => scrubLinkTokens(span),
 
   // Bots/scanners probe for Next.js Server Actions with a bogus Next-Action
   // header even though this app defines none; Next.js's fallback error

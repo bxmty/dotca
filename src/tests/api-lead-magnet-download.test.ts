@@ -148,15 +148,16 @@ describe("GET /api/lead-magnet/download", () => {
   it("returns 500 and alerts when the magnet’s PDF is missing from disk", async () => {
     const token = signLeadMagnetToken({ slug: SLUG, email: EMAIL });
     const realReadFileSync = fs.readFileSync;
-    const readSpy = jest.spyOn(fs, "readFileSync").mockImplementation(((
-      file: fs.PathOrFileDescriptor,
-      options?: unknown,
-    ) => {
-      if (String(file).endsWith(".pdf")) {
-        throw Object.assign(new Error("ENOENT"), { code: "ENOENT" });
-      }
-      return realReadFileSync(file, options as BufferEncoding);
-    }) as typeof fs.readFileSync);
+    const readSpy = jest
+      .spyOn(fs, "readFileSync")
+      .mockImplementation(
+        (file: fs.PathOrFileDescriptor, options?: unknown) => {
+          if (String(file).endsWith(".pdf")) {
+            throw Object.assign(new Error("ENOENT"), { code: "ENOENT" });
+          }
+          return realReadFileSync(file, options as BufferEncoding);
+        },
+      );
     jest.spyOn(console, "error").mockImplementation(() => {});
 
     try {

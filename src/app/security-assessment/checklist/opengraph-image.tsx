@@ -8,6 +8,6 @@ export const alt = `${metadata.title} - Boximity MSP`;
 export default function Image() {
   return renderOgImage({
     eyebrow: "SECURITY CHECKLIST",
-    title: String(metadata.title),
+    title: metadata.title,
   });
 }

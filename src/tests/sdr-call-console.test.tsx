@@ -572,12 +572,13 @@ describe("CallConsole", () => {
         callSummary: "Warm lead",
       });
 
-      await act(async () => {
+      await act(() => {
         resolveSave({
           ok: true,
           status: 200,
           json: () => Promise.resolve({ success: true }),
         });
+        return Promise.resolve();
       });
       expect(screen.getByText("Saved")).toBeInTheDocument();
     });
@@ -919,6 +920,7 @@ describe("CallConsole", () => {
     it.each([
       ["a non-object", () => sessionStorage.setItem("sdr-call", '"x"')],
       ["bad JSON", () => sessionStorage.setItem("sdr-call", "{oops")],
+      ["a missing screen", () => storedCall({ screen: undefined })],
       ["an unknown segment", () => storedCall({ segment: "huge" })],
       ["a bad lead", () => storedCall({ lead: { name: "Pat" } })],
       ["a bad answers map", () => storedCall({ answers: { q1: "0" } })],

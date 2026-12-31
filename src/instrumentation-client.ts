@@ -42,8 +42,7 @@ Sentry.init({
 
   // Link tokens sit in the page URL, which events, breadcrumbs and spans record.
   beforeSend: (event) => scrubLinkTokens(event),
-  beforeSendTransaction: (event) => scrubLinkTokens(event),
-  beforeSendSpan: Sentry.withStreamedSpan((span) => scrubLinkTokens(span)),
+  beforeSendSpan: (span) => scrubLinkTokens(span),
 });
 
 /**

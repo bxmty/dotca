@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
-import type Stripe from "stripe";
 import {
   getServerStripe,
   resolvePriceId,
   MissingStripePriceError,
 } from "@/lib/stripe";
 import { isEmailAddress } from "@/lib/formValidation";
-import { validateOrder } from "@/lib/pricing";
+import {
+  validateOrder,
+  type CheckoutCustomer,
+  type SubscriptionPayload,
+} from "@/lib/pricing";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
+import { isRecord } from "@/lib/isRecord";
 
 // Stryker disable next-line StringLiteral: Next.js route-segment config, not read under jest
 export const runtime = "nodejs";
@@ -20,40 +24,38 @@ function parseOptionalMetadataString(value: unknown): string | undefined {
   return text || undefined;
 }
 
-interface CustomerInput {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  address: string;
-  city: string;
-  state: string;
-  zip: string;
-}
+const CUSTOMER_KEYS = [
+  "name",
+  "email",
+  "phone",
+  "company",
+  "address",
+  "city",
+  "state",
+  "zip",
+] as const;
 
-function parseCustomer(value: unknown): CustomerInput | { error: string } {
-  if (typeof value !== "object" || value === null) {
+function parseCustomer(value: unknown): CheckoutCustomer | { error: string } {
+  if (!isRecord(value)) {
     return { error: "Customer information is required" };
   }
-  const raw = value as Record<string, unknown>;
-  const fields: Partial<CustomerInput> = {};
-  for (const key of [
-    "name",
-    "email",
-    "phone",
-    "company",
-    "address",
-    "city",
-    "state",
-    "zip",
-  ] as const) {
-    const field = raw[key];
+  const customer: CheckoutCustomer = {
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    address: "",
+    city: "",
+    state: "",
+    zip: "",
+  };
+  for (const key of CUSTOMER_KEYS) {
+    const field = value[key];
     if (field !== undefined && typeof field !== "string") {
       return { error: `Field "${key}" must be a string` };
     }
-    fields[key] = (field as string | undefined)?.trim() ?? "";
+    customer[key] = field?.trim() ?? "";
   }
-  const customer = fields as CustomerInput;
   if (!customer.name) {
     return { error: "Name is required" };
   }
@@ -66,9 +68,11 @@ function parseCustomer(value: unknown): CustomerInput | { error: string } {
 // The price is resolved server-side from the plan + billing cycle; neither
 // an amount nor a Price ID is ever accepted from the client.
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+  // The form's field names, every value still unchecked.
+  let body: Partial<Record<keyof SubscriptionPayload, unknown>>;
   try {
-    body = await request.json();
+    const json: unknown = await request.json();
+    body = isRecord(json) ? json : {};
   } catch {
     return NextResponse.json(
       { error: "Request body must be valid JSON" },
@@ -77,16 +81,15 @@ export async function POST(request: Request) {
   }
 
   const result = validateOrder({
-    plan: body?.plan,
-    employeeCount: body?.employeeCount,
-    billingCycle: body?.billingCycle,
+    plan: body.plan,
+    employeeCount: body.employeeCount,
+    billingCycle: body.billingCycle,
   });
   if ("error" in result) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
   const { order } = result;
 
-  // A null body has no valid order, so `body` is a real object from here on.
   const customer = parseCustomer(body.customer);
   if ("error" in customer) {
     return NextResponse.json({ error: customer.error }, { status: 400 });
@@ -158,7 +161,10 @@ export async function POST(request: Request) {
         : {},
     );
 
-    const latestInvoice = subscription.latest_invoice as Stripe.Invoice | null;
+    const latestInvoice =
+      typeof subscription.latest_invoice === "string"
+        ? null
+        : subscription.latest_invoice;
     const clientSecret = latestInvoice?.confirmation_secret?.client_secret;
     if (!clientSecret) {
       console.error(

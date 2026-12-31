@@ -156,7 +156,7 @@ async function readJson(response: Response): Promise<unknown> {
 
 function readErrorMessage(body: unknown): string | undefined {
   if (!isRecord(body)) return undefined;
-  const { message, error, errors } = body as Record<string, unknown>;
+  const { message, error, errors } = body;
   const raw = message ?? error ?? errors;
   if (typeof raw === "string") return raw;
   if (Array.isArray(raw)) return raw.map(String).join("; ");
@@ -190,7 +190,7 @@ function readWrittenRecordId(
 export interface IntakeOrganization {
   /** Syncro customer id */
   id: number;
-  /** Never shown to a submitter: a token alone must not name its client */
+  /** Never shown to a Requester: a token alone must not name its client */
   name: string;
 }
 
@@ -322,10 +322,11 @@ async function fetchSyncroListPages({
       return { ok: false, detail: "network_error" };
     }
     const pageBody = isRecord(body) ? body : {};
-    const pageRecords = pageBody[listKey];
-    if (!Array.isArray(pageRecords)) {
+    const listed = pageBody[listKey];
+    if (!Array.isArray(listed)) {
       return { ok: false, detail: "invalid_response" };
     }
+    const pageRecords: unknown[] = listed;
     records.push(...pageRecords);
 
     // The list ends at an empty page, or at the last page Syncro counts.
@@ -637,7 +638,7 @@ export function describeNewHireContactFailure(
  * landed (the caveat createIntakeTicket documents for tickets). A rejection,
  * a missing config and a failed existing-contact read created nothing.
  */
-function mayHaveCreatedContact(failure: NewHireContactFailure): boolean {
+function isContactPossiblyCreated(failure: NewHireContactFailure): boolean {
   return failure.reason === "unreachable" && failure.code !== "missing_config";
 }
 
@@ -659,7 +660,7 @@ export function describeNewHireContactOutcome(
       return `possible existing #${result.contact.id} (not created or changed)`;
     default:
       return `${
-        mayHaveCreatedContact(result.failure)
+        isContactPossiblyCreated(result.failure)
           ? "may not have been created"
           : "not created"
       } (${describeNewHireContactFailure(result.failure)})`;
@@ -676,7 +677,7 @@ function describeNewHireContact(result: CreateNewHireContactResult): string {
     case "existing":
       return `possible existing contact #${result.contact.id} ${result.contact.url}. No contact was created or changed.`;
     default:
-      return mayHaveCreatedContact(result.failure)
+      return isContactPossiblyCreated(result.failure)
         ? "may not have been created. A Boximity technician will check the organization’s contacts before adding one."
         : "not created. A Boximity technician will add it manually.";
   }
@@ -921,7 +922,7 @@ function normalizePersonName(name: string): string {
 }
 
 /** Does free text (a contact's notes) mention this normalized email address? */
-function mentionsEmailAddress(text: string, emailAddress: string): boolean {
+function hasEmailAddressMention(text: string, emailAddress: string): boolean {
   return text
     .toLowerCase()
     .split(/[\s,;:<>()]+/)
@@ -946,7 +947,7 @@ function findExistingContactId(
     if (
       normalizePersonName(readTrimmedText(record.name)) === name ||
       normalizeEmailAddress(readTrimmedText(record.email)) === personalEmail ||
-      mentionsEmailAddress(readTrimmedText(record.notes), personalEmail)
+      hasEmailAddressMention(readTrimmedText(record.notes), personalEmail)
     ) {
       return record.id;
     }
@@ -1045,7 +1046,7 @@ async function postNewHireContact(
  * timeout to itself.
  *
  * A create that times out or loses its connection reads as not created
- * although Syncro may still create the contact: see mayHaveCreatedContact.
+ * although Syncro may still create the contact: see isContactPossiblyCreated.
  */
 export async function createNewHireContact(
   contactRequest: NewHireContactRequest,

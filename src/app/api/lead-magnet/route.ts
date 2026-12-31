@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getLeadMagnetBySlug } from "@/lib/lead-magnets";
@@ -10,6 +11,7 @@ import { subscribeToMonthlyBrief } from "@/lib/resend-optin";
 import { SITE_URL } from "@/lib/schema";
 import type { LeadMagnetDownload } from "@/types/leadMagnet";
 import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
+import { isRecord } from "@/lib/isRecord";
 
 /**
  * Email gate for a lead magnet: delivers the lead, then hands back a signed
@@ -21,7 +23,7 @@ const NOT_A_SLUG = "";
 
 export async function POST(request: Request) {
   try {
-    let body;
+    let body: unknown;
     try {
       body = await request.json();
     } catch {
@@ -31,7 +33,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const { slug, email: rawEmail, website, wantsBrief } = body ?? {};
+    const submission: Record<string, unknown> = isRecord(body) ? body : {};
+    const { slug, email: rawEmail, website, wantsBrief } = submission;
 
     // Honeypot: the "website" field is hidden from humans. A filled value
     // means a bot — return success and record nothing.
@@ -116,9 +119,9 @@ export async function POST(request: Request) {
     try {
       token = signLeadMagnetToken({ slug: magnet.slug, email });
     } catch (error) {
-      const detail = `Lead magnet download link unavailable (${magnet.slug}): ${
-        (error as Error).message
-      }`;
+      const detail = `Lead magnet download link unavailable (${magnet.slug}): ${getErrorMessage(
+        error,
+      )}`;
       console.error(detail);
       Sentry.captureMessage(detail, "error");
       return NextResponse.json(
@@ -153,7 +156,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      downloadUrl: downloads[0].url,
+      downloadUrl: downloads[0]?.url,
       downloads,
     });
   } catch (error) {

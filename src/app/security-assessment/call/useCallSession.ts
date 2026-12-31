@@ -1,5 +1,4 @@
 import { useEffect, useReducer, useRef, useState } from "react";
-import type { SdrCallLeadResponse } from "@/lib/security-assessment/sdrTypes";
 import {
   buildCallLeadRequest,
   INITIAL_CALL,
@@ -11,6 +10,7 @@ import {
   type CallState,
 } from "./callState";
 import { clearStoredCall, readStoredCall, storeCall } from "./callStorage";
+import { readReply } from "@/lib/readReply";
 
 const SAVE_ERROR_MESSAGE = "The call didn’t save. Please try again.";
 const SESSION_ENDED_MESSAGE =
@@ -30,13 +30,12 @@ async function postCall(body: unknown): Promise<CallPostOutcome> {
       body: JSON.stringify(body),
     });
     if (response.status === 401) return failWith(SESSION_ENDED_MESSAGE);
-    const responseBody: SdrCallLeadResponse = await response
+    const responseBody: unknown = await response
       .json()
       .catch(() => ({ error: SAVE_ERROR_MESSAGE }));
-    if (response.ok && "success" in responseBody) return { isSaved: true };
-    return failWith(
-      "error" in responseBody ? responseBody.error : SAVE_ERROR_MESSAGE,
-    );
+    const reply = readReply(responseBody);
+    if (response.ok && "success" in reply.fields) return { isSaved: true };
+    return failWith(reply.error ?? SAVE_ERROR_MESSAGE);
   } catch {
     return failWith(SAVE_ERROR_MESSAGE);
   }

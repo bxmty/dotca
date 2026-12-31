@@ -109,7 +109,7 @@ describe("OnboardingPage Component", () => {
     expect(screen.getByRole("button", { name: /Next/i })).toBeInTheDocument();
   });
 
-  it("navigates to step 2 when Next button is clicked", async () => {
+  it("navigates to step 2 when Next button is clicked", () => {
     render(<OnboardingPage />);
 
     fillCompanyStep();
@@ -132,7 +132,7 @@ describe("OnboardingPage Component", () => {
     expect(screen.getByRole("button", { name: /Next/i })).toBeInTheDocument();
   });
 
-  it("navigates to step 3 and back", async () => {
+  it("navigates to step 3 and back", () => {
     render(<OnboardingPage />);
 
     goToItEnvironmentStep();
@@ -247,7 +247,7 @@ describe("OnboardingPage Component", () => {
     ).toHaveAttribute("href", "/");
   });
 
-  it("shows loading state while submitting", async () => {
+  it("shows loading state while submitting", () => {
     // Mock fetch to take some time
     (global.fetch as jest.Mock).mockImplementationOnce(
       () =>

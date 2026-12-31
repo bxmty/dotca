@@ -18,8 +18,9 @@ if (typeof Request === "undefined") {
       this.body = (init?.body as string) || "";
     }
 
-    async json() {
-      return JSON.parse(this.body);
+    json() {
+      // then() so that bad JSON rejects, as the real Request does
+      return Promise.resolve().then(() => JSON.parse(this.body) as unknown);
     }
   } as unknown as typeof Request;
 }
@@ -130,7 +131,9 @@ describe("POST /api/stripe/create-subscription", () => {
       },
       { idempotencyKey: "key-1-subscription" },
     );
-    expect(response.data).toEqual({ clientSecret: "test_client_secret" });
+    expect(response).toHaveProperty("data", {
+      clientSecret: "test_client_secret",
+    });
   });
 
   it("threads ga_client_id and ga_session_id into subscription metadata when both are present", async () => {

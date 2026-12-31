@@ -9,7 +9,7 @@ const repoRoot = join(__dirname, "..", "..");
 const SCRIPT = join(repoRoot, "scripts", "check-sdr-link-secret.sh");
 
 function runCheck(environment: string, secret: string | undefined) {
-  const env: NodeJS.ProcessEnv = { PATH: process.env.PATH };
+  const env: NodeJS.ProcessEnv = { NODE_ENV: "test", PATH: process.env.PATH };
   if (secret !== undefined) env.SDR_LINK_SIGNING_SECRET = secret;
   const result = spawnSync("bash", [SCRIPT, environment], {
     env,

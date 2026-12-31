@@ -186,7 +186,7 @@ describe("SecurityAssessmentQuiz", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockFetch.mockReset();
-    global.fetch = mockFetch as unknown as typeof fetch;
+    global.fetch = mockFetch;
   });
 
   afterEach(() => {

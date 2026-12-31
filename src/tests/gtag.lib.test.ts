@@ -4,14 +4,6 @@ import { event, initGA, pageview, resetGAConfigured } from "@/lib/gtag";
 const mockGtag = jest.fn();
 const mockDataLayer: Array<IArguments | unknown[]> = [];
 
-// Extend window interface for testing
-declare global {
-  interface Window {
-    gtag: typeof mockGtag;
-    dataLayer: Array<IArguments | unknown[]>;
-  }
-}
-
 Object.defineProperty(window, "gtag", {
   writable: true,
   value: mockGtag,
@@ -114,7 +106,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       });
 
       it("sets up nothing on init", () => {
-        window.gtag = undefined;
+        Object.assign(window, { gtag: undefined });
         initGA();
 
         expect(window.gtag).toBeUndefined();
@@ -159,7 +151,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("keeps commands already queued in the dataLayer", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
       const queuedCommand = ["consent", "default"];
       window.dataLayer = [queuedCommand];
 
@@ -172,7 +164,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("creates the dataLayer when the page has none yet", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
       (window as unknown as { dataLayer: undefined }).dataLayer = undefined;
 
       initGA();
@@ -189,9 +181,6 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       initGA();
 
-      expect(console.log).toHaveBeenCalledWith(
-        "GA script already loaded, configuring directly…",
-      );
       expect(mockGtag).toHaveBeenCalledWith("js", expect.any(Date));
     });
 
@@ -201,7 +190,7 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       // Remove gtag initially (delete is not possible: the property is
       // defined non-configurable in this test file)
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       initGA();
 
@@ -274,7 +263,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("warns when gtag is not available", () => {
       // Temporarily set window.gtag to undefined
       const originalGtag = window.gtag;
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       pageview("/test-page");
 
@@ -296,20 +285,15 @@ describe("gtag.ts Google Analytics utilities", () => {
         page_path: "/test-page",
         page_location: `${window.location.origin}/test-page`,
       });
-      expect(console.log).toHaveBeenCalledWith(
-        "Tracked pageview in production: /test-page",
-      );
     });
 
-    it("logs debug info in development", () => {
+    it("keeps tracking out of the console in development", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
       pageview("/test-page");
 
-      expect(console.log).toHaveBeenCalledWith(
-        "[DEV] Tracking pageview: /test-page",
-      );
+      expect(console.log).not.toHaveBeenCalled();
     });
 
     it("handles errors gracefully", () => {
@@ -337,7 +321,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("warns when gtag is not available", () => {
       // Temporarily set window.gtag to undefined
       const originalGtag = window.gtag;
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       event({
         action: "test_action",
@@ -407,7 +391,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       });
     });
 
-    it("logs debug info in development", () => {
+    it("keeps tracking out of the console in development", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
@@ -417,9 +401,7 @@ describe("gtag.ts Google Analytics utilities", () => {
         label: "test_label",
       });
 
-      expect(console.log).toHaveBeenCalledWith(
-        "[DEV] Tracking event: test_action in category test_category",
-      );
+      expect(console.log).not.toHaveBeenCalled();
     });
 
     it("handles errors gracefully", () => {
@@ -499,7 +481,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
 
       // Remove gtag initially
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       initGA();
 

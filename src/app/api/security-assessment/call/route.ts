@@ -7,10 +7,12 @@ import { checkSdrSession } from "@/lib/sdr-session";
 import {
   DISCOVERY_GROUPS,
   getDiscoveryQuestions,
+  getCategory,
   getQuestionsWithFieldLabels,
   isQuizSegment,
   loadQuizConfig,
   loadSdrContent,
+  requireSelectedAnswer,
   scoreQuizAnswers,
   SDR_CALL_SUMMARY_MAX_LENGTH,
   SDR_NOTE_MAX_LENGTH,
@@ -83,7 +85,7 @@ function buildPostureFields({
   notes,
   labelledQuestions,
 }: {
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
   notes: Record<string, unknown>;
   labelledQuestions: ReturnType<typeof getQuestionsWithFieldLabels>;
 }): Record<string, string> {
@@ -96,7 +98,7 @@ function buildPostureFields({
 
   const fields: Record<string, string> = {};
   for (const { question, fieldLabel } of labelledQuestions) {
-    fields[fieldLabel] = question.answers[answers[question.id]].text;
+    fields[fieldLabel] = requireSelectedAnswer(question, answers).text;
     const note = readNote(notes[question.id]);
     if (note !== "") fields[`${fieldLabel} note`] = note;
   }
@@ -148,10 +150,11 @@ function buildDiscoveryFields(
   const inCallOrder = DISCOVERY_GROUPS.flatMap((group) =>
     getDiscoveryQuestions({ discovery: questions }, group),
   );
-  return Object.assign(
-    {},
-    ...inCallOrder.map((question) =>
-      buildDiscoveryAnswerFields(question, answers[question.id]),
+  return Object.fromEntries(
+    inCallOrder.flatMap((question) =>
+      Object.entries(
+        buildDiscoveryAnswerFields(question, answers[question.id]),
+      ),
     ),
   );
 }
@@ -180,9 +183,7 @@ function buildCallLead(body: unknown, sdrName: string): LeadDetails {
   const company = readRequiredText(submission.company, "Company");
 
   const config = loadQuizConfig();
-  const answers = (
-    isRecord(submission.answers) ? submission.answers : {}
-  ) as Record<string, number>;
+  const answers = isRecord(submission.answers) ? submission.answers : {};
   const result = scoreSubmittedAnswers({ config, segment, answers });
 
   const postureFields = buildPostureFields({
@@ -211,7 +212,7 @@ function buildCallLead(body: unknown, sdrName: string): LeadDetails {
       "Risk tier": config.tiers[result.tier].label,
       Score: `${result.score}/${result.maxScore}`,
       "Weak areas": result.riskCategories
-        .map((categoryKey) => config.categories[categoryKey].label)
+        .map((categoryKey) => getCategory(config, categoryKey).label)
         .join(", "),
       ...postureFields,
       ...discoveryFields,

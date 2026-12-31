@@ -10,7 +10,7 @@ const SECRET = "c".repeat(64);
 const originalEnv = process.env;
 
 function runCli(args: string[], secret: string | undefined = SECRET) {
-  const env: NodeJS.ProcessEnv = { PATH: process.env.PATH };
+  const env: NodeJS.ProcessEnv = { NODE_ENV: "test", PATH: process.env.PATH };
   if (secret !== undefined) env.SDR_LINK_SIGNING_SECRET = secret;
   const result = spawnSync(
     process.execPath,

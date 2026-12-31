@@ -41,7 +41,7 @@ export function createRateLimiter({
 
   function makeRoomForNewIp(now: number): void {
     for (const [ip, times] of hitTimesByIp) {
-      if (now - times[times.length - 1] >= windowMs) {
+      if (now - (times.at(-1) ?? 0) >= windowMs) {
         hitTimesByIp.delete(ip);
       }
     }
@@ -90,7 +90,7 @@ const formSubmissionLimiter = createRateLimiter({
 export function getClientIp(request: Request): string {
   const forwardedFor = request.headers.get("x-forwarded-for");
   if (forwardedFor) {
-    return forwardedFor.split(",")[0].trim();
+    return (forwardedFor.split(",")[0] ?? "").trim();
   }
   return "unknown";
 }

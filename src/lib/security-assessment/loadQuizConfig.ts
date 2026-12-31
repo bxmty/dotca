@@ -23,6 +23,7 @@ function loadAssessmentContent(): AssessmentContent {
   }
   const raw = fs.readFileSync(getQuizConfigPath(), "utf8");
   // Split the SDR block off here so the public config never carries it.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the two validators below check the parsed file and throw on a bad one
   const { sdr, ...config } = load(raw) as AssessmentFile;
   validateQuizConfig(config);
   validateSdrContent({ config, sdr });

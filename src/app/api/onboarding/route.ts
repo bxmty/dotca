@@ -1,5 +1,7 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import { NextResponse } from "next/server";
-import { isEmailAddress, isMissingOrString } from "@/lib/formValidation";
+import { isEmailAddress, parseStringFields } from "@/lib/formValidation";
+import { isRecord } from "@/lib/isRecord";
 import { formatE164Phone } from "@/lib/phone";
 import { deliverLead } from "@/lib/lead-delivery";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
@@ -21,7 +23,7 @@ function tryBuildInstallUrl(email: string): string | undefined {
     return buildInstallUrl(email);
   } catch (error) {
     Sentry.captureMessage(
-      `Onboarding install link not signed: ${(error as Error).message}`,
+      `Onboarding install link not signed: ${getErrorMessage(error)}`,
       "warning",
     );
     return undefined;
@@ -31,7 +33,7 @@ function tryBuildInstallUrl(email: string): string | undefined {
 export async function POST(request: Request) {
   try {
     // Parse the JSON request body
-    let data;
+    let data: unknown;
     try {
       data = await request.json();
     } catch {
@@ -41,8 +43,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Not isRecord: its type guard would turn every field below into unknown.
-    if (typeof data !== "object" || data === null || Array.isArray(data)) {
+    if (!isRecord(data)) {
       return NextResponse.json(
         { success: false, error: "Request body must be a JSON object" },
         { status: 400 },
@@ -91,8 +92,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // contactEmail and contactPhone have their own checks below
-    const stringFields = [
+    // employeeCount, contactEmail and contactPhone have their own checks below
+    const parsed = parseStringFields(data, [
       "companyName",
       "industry",
       "contactName",
@@ -104,23 +105,19 @@ export async function POST(request: Request) {
       "softwareUsed",
       "painPoints",
       "goals",
-    ];
-    const nonStringField = stringFields.find(
-      (field) => !isMissingOrString(data[field]),
-    );
-    if (nonStringField) {
+    ]);
+    if (!parsed.ok) {
       return NextResponse.json(
-        {
-          success: false,
-          error: `Field "${nonStringField}" must be a string`,
-        },
+        { success: false, error: parsed.error },
         { status: 400 },
       );
     }
+    const { values } = parsed;
+    const { employeeCount, contactEmail, contactPhone, wantsBrief } = data;
 
     if (
-      typeof data.employeeCount !== "string" &&
-      typeof data.employeeCount !== "number"
+      typeof employeeCount !== "string" &&
+      typeof employeeCount !== "number"
     ) {
       return NextResponse.json(
         {
@@ -131,10 +128,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (
-      typeof data.contactEmail !== "string" ||
-      !isEmailAddress(data.contactEmail)
-    ) {
+    if (typeof contactEmail !== "string" || !isEmailAddress(contactEmail)) {
       return NextResponse.json(
         { success: false, error: "Please enter a valid email address" },
         { status: 400 },
@@ -142,9 +136,9 @@ export async function POST(request: Request) {
     }
 
     // Normalised once here; everything below uses the trimmed address.
-    const email = data.contactEmail.trim();
+    const email = contactEmail.trim();
 
-    if (typeof data.contactPhone !== "string") {
+    if (typeof contactPhone !== "string") {
       return NextResponse.json(
         { success: false, error: 'Field "contactPhone" must be a string' },
         { status: 400 },
@@ -152,7 +146,7 @@ export async function POST(request: Request) {
     }
 
     // Basic phone validation
-    const phoneDigits = data.contactPhone.replace(/\D/g, "");
+    const phoneDigits = contactPhone.replace(/\D/g, "");
     if (phoneDigits.length < 10) {
       return NextResponse.json(
         {
@@ -172,22 +166,22 @@ export async function POST(request: Request) {
     // Every submitted field, shared by the Syncro ticket description and the
     // webmaster email so the two sinks always carry the same lead
     const leadFields = {
-      "Contact name": data.contactName,
+      "Contact name": values.contactName,
       Email: email,
-      Phone: data.contactPhone,
-      Company: data.companyName,
-      Industry: data.industry,
-      "Employee count": String(data.employeeCount),
-      Address: data.address,
-      City: data.city,
-      "Province/State": data.state,
-      "Postal code": data.zipCode,
-      "Current IT providers": data.currentITProviders || "",
-      "Software used": data.softwareUsed || "",
-      "Pain points": data.painPoints || "",
-      Goals: data.goals || "",
+      Phone: contactPhone,
+      Company: values.companyName,
+      Industry: values.industry,
+      "Employee count": String(employeeCount),
+      Address: values.address,
+      City: values.city,
+      "Province/State": values.state,
+      "Postal code": values.zipCode,
+      "Current IT providers": values.currentITProviders,
+      "Software used": values.softwareUsed,
+      "Pain points": values.painPoints,
+      Goals: values.goals,
     };
-    const phone = formatE164Phone(data.contactPhone) ?? data.contactPhone;
+    const phone = formatE164Phone(contactPhone) ?? contactPhone;
 
     // Validation is done; from here on the lead exists. Syncro (PSA lead)
     // and the webmaster email (Resend) fire in parallel, and the submission
@@ -195,12 +189,12 @@ export async function POST(request: Request) {
     const { isDelivered } = await deliverLead({
       lead: {
         formType: "Onboarding",
-        name: data.contactName,
+        name: values.contactName,
         email,
         phone,
-        company: data.companyName,
+        company: values.companyName,
         fields: leadFields,
-        hasOptedInToBrief: data.wantsBrief === true,
+        hasOptedInToBrief: wantsBrief === true,
       },
       failureSummary: "Onboarding delivery failure",
       // sendConversionEvent never throws — it swallows and reports its own
@@ -217,7 +211,7 @@ export async function POST(request: Request) {
       ],
     });
 
-    const contactName = splitFullName(String(data.contactName));
+    const contactName = splitFullName(values.contactName);
 
     // A 503 sends neither the confirmation nor the brief opt-in: the lead
     // may not exist, and the visitor has been told the submission failed.
@@ -245,7 +239,7 @@ export async function POST(request: Request) {
     // The brief opt-in sits outside the delivery matrix: only an explicit
     // true subscribes (never inferred), and a failed write is a Sentry
     // warning inside subscribeToMonthlyBrief, never a failed submission.
-    if (data.wantsBrief === true) {
+    if (wantsBrief === true) {
       await subscribeToMonthlyBrief({
         email,
         ...contactName,

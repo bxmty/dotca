@@ -80,6 +80,10 @@ function assembleToken({
   return `${expiresAt}.${signedValue}.${signature}`;
 }
 
+function isTokenParts(parts: string[]): parts is [string, string, string] {
+  return parts.length === 3;
+}
+
 /** Checks shape, signature and expiry; returns the signed middle part. */
 function verifyTokenParts({
   secret,
@@ -93,7 +97,7 @@ function verifyTokenParts({
   | { isValid: true; signedValue: string }
   | { isValid: false; reason: LinkTokenFailureReason } {
   const parts = token.split(".");
-  if (parts.length !== 3 || !/^\d+$/.test(parts[0])) {
+  if (!isTokenParts(parts) || !/^\d+$/.test(parts[0])) {
     return { isValid: false, reason: "malformed" };
   }
   const [expiresAtText, signedValue, signature] = parts;

@@ -36,6 +36,7 @@ const SECRET_VALUE = "secret-value-never-printed";
 
 function allSet(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {
+    NODE_ENV: "test",
     PATH: process.env.PATH,
     LEAD_MAGNET_SIGNING_SECRET: "a".repeat(64),
     SDR_LINK_SIGNING_SECRET: "a".repeat(64),

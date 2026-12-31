@@ -30,13 +30,13 @@ describe("sendWebmasterNotification", () => {
   });
 
   it("sends a labeled notification and returns true", async () => {
-    const result = await sendWebmasterNotification({
+    const isSent = await sendWebmasterNotification({
       formType: "Contact",
       submitterName: "Test User",
       fields: { Name: "Test User", Email: "test@example.com" },
     });
 
-    expect(result).toBe(true);
+    expect(isSent).toBe(true);
     expect(mockSend).toHaveBeenCalledWith(
       expect.objectContaining({
         from: "Boximity Website <noreply@boximity.ca>",
@@ -147,38 +147,38 @@ describe("sendWebmasterNotification", () => {
   it("returns false without throwing when env is missing", async () => {
     delete process.env.RESEND_API_KEY;
 
-    const result = await sendWebmasterNotification({
+    const isSent = await sendWebmasterNotification({
       formType: "Contact",
       submitterName: "Test User",
       fields: {},
     });
 
-    expect(result).toBe(false);
+    expect(isSent).toBe(false);
     expect(mockSend).not.toHaveBeenCalled();
   });
 
   it("returns false when Resend reports an error", async () => {
     mockSend.mockResolvedValueOnce({ error: { message: "domain not found" } });
 
-    const result = await sendWebmasterNotification({
+    const isSent = await sendWebmasterNotification({
       formType: "Paid signup",
       submitterName: "Test User",
       fields: {},
     });
 
-    expect(result).toBe(false);
+    expect(isSent).toBe(false);
   });
 
   it("returns false when Resend throws", async () => {
     mockSend.mockRejectedValueOnce(new Error("network down"));
 
-    const result = await sendWebmasterNotification({
+    const isSent = await sendWebmasterNotification({
       formType: "Contact",
       submitterName: "Test User",
       fields: {},
     });
 
-    expect(result).toBe(false);
+    expect(isSent).toBe(false);
   });
 });
 
@@ -211,9 +211,9 @@ describe("sendLeadMagnetDeliveryEmail", () => {
   });
 
   it("emails the submitter the download link and returns true", async () => {
-    const result = await sendLeadMagnetDeliveryEmail(delivery);
+    const isSent = await sendLeadMagnetDeliveryEmail(delivery);
 
-    expect(result).toBe(true);
+    expect(isSent).toBe(true);
     expect(mockSend).toHaveBeenCalledWith(
       expect.objectContaining({
         from: "Boximity <noreply@boximity.ca>",
