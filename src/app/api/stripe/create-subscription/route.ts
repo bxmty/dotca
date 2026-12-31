@@ -6,7 +6,11 @@ import {
   MissingStripePriceError,
 } from "@/lib/stripe";
 import { isEmailAddress } from "@/lib/formValidation";
-import { validateOrder } from "@/lib/pricing";
+import {
+  validateOrder,
+  type CheckoutCustomer,
+  type SubscriptionPayload,
+} from "@/lib/pricing";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
 
 // Stryker disable next-line StringLiteral: Next.js route-segment config, not read under jest
@@ -20,23 +24,12 @@ function parseOptionalMetadataString(value: unknown): string | undefined {
   return text || undefined;
 }
 
-interface CustomerInput {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  address: string;
-  city: string;
-  state: string;
-  zip: string;
-}
-
-function parseCustomer(value: unknown): CustomerInput | { error: string } {
+function parseCustomer(value: unknown): CheckoutCustomer | { error: string } {
   if (typeof value !== "object" || value === null) {
     return { error: "Customer information is required" };
   }
   const raw = value as Record<string, unknown>;
-  const fields: Partial<CustomerInput> = {};
+  const fields: Partial<CheckoutCustomer> = {};
   for (const key of [
     "name",
     "email",
@@ -53,7 +46,7 @@ function parseCustomer(value: unknown): CustomerInput | { error: string } {
     }
     fields[key] = (field as string | undefined)?.trim() ?? "";
   }
-  const customer = fields as CustomerInput;
+  const customer = fields as CheckoutCustomer;
   if (!customer.name) {
     return { error: "Name is required" };
   }
@@ -66,7 +59,8 @@ function parseCustomer(value: unknown): CustomerInput | { error: string } {
 // The price is resolved server-side from the plan + billing cycle; neither
 // an amount nor a Price ID is ever accepted from the client.
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+  // The form's field names, every value still unchecked.
+  let body: Partial<Record<keyof SubscriptionPayload, unknown>>;
   try {
     body = await request.json();
   } catch {

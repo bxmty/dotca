@@ -31,6 +31,35 @@ export const PLAN_CYCLE_LOOKUP_KEY = {
 
 export type PaidPlanName = keyof typeof PLAN_CYCLE_LOOKUP_KEY;
 
+/** A plan's name as the catalog spells it and checkout sends it. */
+export type PlanName = Capitalize<PaidPlanName | "free">;
+
+export interface CheckoutCustomer {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+}
+
+/**
+ * What the checkout form posts to create-subscription. A compile-time
+ * contract only: the route still checks every field it receives.
+ */
+export interface SubscriptionPayload {
+  plan: PlanName;
+  employeeCount: number;
+  billingCycle: BillingCycle;
+  customer: CheckoutCustomer;
+  wantsBrief: boolean;
+  idempotencyKey: string;
+  ga_client_id?: string;
+  ga_session_id?: string;
+}
+
 export interface ValidatedOrder {
   planName: PaidPlanName;
   employeeCount: number;

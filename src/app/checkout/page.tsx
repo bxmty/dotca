@@ -3,9 +3,7 @@
 import { useState, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import PlanSelector from "./PlanSelector";
-import StripeWrapper, {
-  type CheckoutCustomer,
-} from "../components/StripeWrapper";
+import StripeWrapper from "../components/StripeWrapper";
 import StripePaymentForm from "../components/StripePaymentForm";
 import AddressAutocomplete from "../components/AddressAutocomplete";
 import BriefOptInCheckbox from "../components/BriefOptInCheckbox";
@@ -40,6 +38,7 @@ import {
   MAX_EMPLOYEE_COUNT,
   MIN_EMPLOYEE_COUNT,
   type BillingCycle,
+  type CheckoutCustomer,
 } from "@/lib/pricing";
 
 type CustomerFields = {
