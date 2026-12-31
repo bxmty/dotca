@@ -65,6 +65,15 @@ describe("validateOrder", () => {
     ).toEqual({ error: "Unknown plan" });
   });
 
+  it.each(["constructor", "__proto__"])(
+    "rejects %p, which every object inherits, as a plan",
+    (plan) => {
+      expect(
+        validateOrder({ plan, employeeCount: 5, billingCycle: "monthly" }),
+      ).toEqual({ error: "Unknown plan" });
+    },
+  );
+
   it("rejects non-string plans", () => {
     expect(
       validateOrder({ plan: 42, employeeCount: 5, billingCycle: "monthly" }),
