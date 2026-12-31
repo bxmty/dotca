@@ -158,6 +158,19 @@ describe("Contact API Route", () => {
     expect(lead.fields.Name).toBe(expectedName);
   });
 
+  it.each([null, "a string", ["an", "array"]])(
+    "treats the non-object JSON body %p as having no fields",
+    async (body) => {
+      await POST(buildRequest(body));
+
+      expect(NextResponse.json).toHaveBeenCalledWith(
+        { error: "Email is required" },
+        { status: 400 },
+      );
+      expect(mockCreateLead).not.toHaveBeenCalled();
+    },
+  );
+
   it("returns 400 if phone is missing", async () => {
     await POST(buildRequest({ name: "Test User", email: "test@example.com" }));
 
