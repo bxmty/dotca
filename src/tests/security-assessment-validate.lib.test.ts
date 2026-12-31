@@ -90,11 +90,12 @@ function buildConfig(): QuizConfig {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- tests break the config's shape on purpose, which its real type forbids
+type LooseConfig = Record<string, any>;
+
 /** A config with one change, typed loosely so a test can break its shape. */
-function breakConfig(
-  mutate: (config: Record<string, any>) => void,
-): QuizConfig {
-  const config = buildConfig() as Record<string, any>;
+function breakConfig(mutate: (config: LooseConfig) => void): QuizConfig {
+  const config = buildConfig() as LooseConfig;
   mutate(config);
   return config as QuizConfig;
 }

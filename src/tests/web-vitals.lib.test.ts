@@ -42,7 +42,7 @@ describe("web-vitals.ts web performance tracking", () => {
     mockFetch.mockResolvedValue({
       ok: true,
       json: () => Promise.resolve({ success: true }),
-    } as Response);
+    });
 
     // Setup default environment
     process.env = { ...originalEnv, NODE_ENV: "production" };

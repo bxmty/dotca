@@ -1,3 +1,4 @@
+import type * as StripeLib from "@/lib/stripe";
 // Mock the Stripe modules
 const mockLoadStripe = jest.fn();
 
@@ -41,6 +42,9 @@ jest.doMock("stripe", () => ({
   default: MockStripeConstructor,
 }));
 
+const loadStripeLib = () =>
+  jest.requireActual<typeof StripeLib>("@/lib/stripe");
+
 describe("stripe.ts utility", () => {
   const originalEnv = process.env;
 
@@ -67,12 +71,12 @@ describe("stripe.ts utility", () => {
 
   describe("getStripe", () => {
     it("returns a function", () => {
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
       expect(typeof getStripe).toBe("function");
     });
 
     it("loads Stripe with publishable key on first call", () => {
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
       const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
@@ -84,7 +88,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("returns the same promise on subsequent calls (singleton)", () => {
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
       const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
@@ -97,7 +101,7 @@ describe("stripe.ts utility", () => {
 
     it("throws error when NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is not set", () => {
       delete process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
 
       expect(() => getStripe()).toThrow(
         "Payment processing is temporarily unavailable",
@@ -106,7 +110,7 @@ describe("stripe.ts utility", () => {
 
     it("throws error when NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is empty", () => {
       process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = "";
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
 
       expect(() => getStripe()).toThrow(
         "Payment processing is temporarily unavailable",
@@ -114,7 +118,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("handles loadStripe promise resolution", async () => {
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
       const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
@@ -124,7 +128,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("handles loadStripe promise rejection", async () => {
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
       const error = new Error("Stripe loading failed");
       mockLoadStripe.mockRejectedValue(error);
 
@@ -134,12 +138,12 @@ describe("stripe.ts utility", () => {
 
   describe("getServerStripe", () => {
     it("returns a function", () => {
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
       expect(typeof getServerStripe).toBe("function");
     });
 
     it("returns a Stripe instance with correct configuration", async () => {
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
       const mockStripeInstance = { id: "server-stripe-instance" };
       mockStripeConstructor.mockImplementation(() => mockStripeInstance);
 
@@ -153,7 +157,7 @@ describe("stripe.ts utility", () => {
 
     it("throws error when STRIPE_SECRET_KEY is not set", async () => {
       delete process.env.STRIPE_SECRET_KEY;
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
 
       await expect(getServerStripe()).rejects.toThrow(
         "STRIPE_SECRET_KEY is not set in environment variables",
@@ -162,7 +166,7 @@ describe("stripe.ts utility", () => {
 
     it("throws error when STRIPE_SECRET_KEY is empty", async () => {
       process.env.STRIPE_SECRET_KEY = "";
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
 
       await expect(getServerStripe()).rejects.toThrow(
         "STRIPE_SECRET_KEY is not set in environment variables",
@@ -170,7 +174,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("handles Stripe constructor errors", async () => {
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
       // Mock the stripe constructor to throw an error
       const originalMock = MockStripeConstructor.getMockImplementation();
       MockStripeConstructor.mockImplementationOnce(() => {
@@ -186,7 +190,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("uses dynamic import for Stripe module", async () => {
-      const { getServerStripe } = require("@/lib/stripe");
+      const { getServerStripe } = loadStripeLib();
       const mockStripeInstance = { id: "dynamic-import-stripe" };
       mockStripeConstructor.mockImplementation(() => mockStripeInstance);
 
@@ -208,7 +212,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("resolves a plan and cycle to the active Price by lookup key", async () => {
-      const { resolvePriceId } = require("@/lib/stripe");
+      const { resolvePriceId } = loadStripeLib();
       pricesList.mockResolvedValue({ data: [{ id: "price_123" }] });
 
       const priceId = await resolvePriceId({ plan: "basic", cycle: "monthly" });
@@ -222,7 +226,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("memoizes the resolved Price per lookup key", async () => {
-      const { resolvePriceId } = require("@/lib/stripe");
+      const { resolvePriceId } = loadStripeLib();
       pricesList.mockResolvedValue({ data: [{ id: "price_123" }] });
 
       await resolvePriceId({ plan: "basic", cycle: "monthly" });
@@ -232,10 +236,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("throws MissingStripePriceError when no active Price matches", async () => {
-      const {
-        resolvePriceId,
-        MissingStripePriceError,
-      } = require("@/lib/stripe");
+      const { resolvePriceId, MissingStripePriceError } = loadStripeLib();
       pricesList.mockResolvedValue({ data: [] });
 
       await expect(
@@ -247,7 +248,7 @@ describe("stripe.ts utility", () => {
     });
 
     it("does not cache failed lookups", async () => {
-      const { resolvePriceId } = require("@/lib/stripe");
+      const { resolvePriceId } = loadStripeLib();
       pricesList.mockRejectedValueOnce(new Error("stripe down"));
       pricesList.mockResolvedValueOnce({ data: [{ id: "price_456" }] });
 
@@ -263,12 +264,12 @@ describe("stripe.ts utility", () => {
   });
 
   describe("error handling and environment variables", () => {
-    it("handles missing environment variables gracefully", () => {
+    it("handles missing environment variables gracefully", async () => {
       // Remove all Stripe environment variables
       delete process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
       delete process.env.STRIPE_SECRET_KEY;
 
-      const { getStripe, getServerStripe } = require("@/lib/stripe");
+      const { getStripe, getServerStripe } = loadStripeLib();
 
       // getStripe should throw with user-friendly message
       expect(() => getStripe()).toThrow(
@@ -276,7 +277,7 @@ describe("stripe.ts utility", () => {
       );
 
       // getServerStripe should throw with technical message (async)
-      expect(getServerStripe()).rejects.toThrow(
+      await expect(getServerStripe()).rejects.toThrow(
         "STRIPE_SECRET_KEY is not set in environment variables",
       );
     });
@@ -286,7 +287,7 @@ describe("stripe.ts utility", () => {
         string | undefined;
       process.env.STRIPE_SECRET_KEY = undefined as string | undefined;
 
-      const { getStripe } = require("@/lib/stripe");
+      const { getStripe } = loadStripeLib();
 
       expect(() => getStripe()).toThrow(
         "Payment processing is temporarily unavailable",

@@ -339,12 +339,13 @@ describe("ServiceRequestForm", () => {
       fireEvent.click(button);
       expect(mockFetch).toHaveBeenCalledTimes(1);
 
-      await act(async () => {
+      await act(() => {
         resolveFetch({
           ok: false,
           status: 503,
           json: () => Promise.resolve({ error: "Down." }),
         });
+        return Promise.resolve();
       });
 
       expect(

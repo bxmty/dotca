@@ -114,7 +114,8 @@ const PRIVATE_STRINGS = [
  * fails too. A run the public copy also uses says nothing, so it's left out.
  */
 function buildPrivateFragments(): string[] {
-  const { sdr: _sdr, ...publicContent } = content;
+  // JSON.stringify drops the undefined key
+  const publicContent = { ...content, sdr: undefined };
   const publicCopy = normalizeForSearch(
     JSON.stringify(publicContent),
   ).toLowerCase();

@@ -45,14 +45,14 @@ describe("pages-router error page", () => {
 
 describe("pages-router error page getInitialProps", () => {
   it("reports the error to Sentry before resolving, so serverless does not exit first", async () => {
-    let sentryResolved = false;
+    let hasSentryResolved = false;
     captureMock.mockImplementation(() =>
       Promise.resolve().then(() => {
-        sentryResolved = true;
+        hasSentryResolved = true;
       }),
     );
     nextErrorGetInitialProps.mockImplementation(() => {
-      expect(sentryResolved).toBe(true);
+      expect(hasSentryResolved).toBe(true);
       return { statusCode: 503 };
     });
     const context = buildContext(503);

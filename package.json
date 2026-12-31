@@ -10,7 +10,7 @@
     "dev": "NEXT_PUBLIC_COMMIT_HASH=${NEXT_PUBLIC_COMMIT_HASH:-$(node get-commit-hash.js)} next dev -H 0.0.0.0",
     "build": "NEXT_PUBLIC_COMMIT_HASH=${NEXT_PUBLIC_COMMIT_HASH:-$(node get-commit-hash.js)} next build",
     "start": "next start -H 0.0.0.0",
-    "lint": "eslint src scripts/perf-gate.ts",
+    "lint": "eslint \"**/*.{ts,tsx,mts,cts}\"",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/tests",
     "check": "npm run lint && npm run typecheck && npm run format:check && npm run test:coverage",

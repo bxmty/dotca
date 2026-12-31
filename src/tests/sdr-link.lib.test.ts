@@ -265,8 +265,8 @@ describe("SDR link token", () => {
       ["local", true],
       ["dev", false],
       ["toString", false],
-    ])("treats %p as an environment: %p", (value, expected) => {
-      expect(isSdrLinkEnvironment(value)).toBe(expected);
+    ])("treats %p as an environment: %p", (value, isExpected) => {
+      expect(isSdrLinkEnvironment(value)).toBe(isExpected);
     });
   });
 });

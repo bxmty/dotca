@@ -52,7 +52,7 @@ describe("Stripe Integration", () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_client_secret" }),
-    } as unknown as Response);
+    });
   });
 
   afterAll(() => {
@@ -139,7 +139,7 @@ describe("Stripe Integration", () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,
       json: () => Promise.resolve({ error: "Unable to create subscription" }),
-    } as unknown as Response);
+    });
 
     render(
       <StripeWrapper

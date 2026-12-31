@@ -15,12 +15,13 @@ jest.mock("next/navigation", () => ({
 
 let sessionCookie: string | undefined;
 jest.mock("next/headers", () => ({
-  cookies: async () => ({
-    get: (name: string) =>
-      name === "sdr_session" && sessionCookie !== undefined
-        ? { name, value: sessionCookie }
-        : undefined,
-  }),
+  cookies: () =>
+    Promise.resolve({
+      get: (name: string) =>
+        name === "sdr_session" && sessionCookie !== undefined
+          ? { name, value: sessionCookie }
+          : undefined,
+    }),
 }));
 
 const DAY_MS = 24 * 60 * 60 * 1000;

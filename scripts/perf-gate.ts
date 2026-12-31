@@ -72,6 +72,7 @@ function resolveChromePath(chromePath: string | undefined): string {
 }
 
 async function readPerfReport(reportPath: string): Promise<PerfReport> {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the file is a report this script wrote in measure mode
   return JSON.parse(await readFile(reportPath, "utf8")) as PerfReport;
 }
 

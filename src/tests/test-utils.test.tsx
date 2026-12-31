@@ -1,4 +1,6 @@
 // tests/test-utils.test.tsx
+import type NextImage from "next/image";
+import type NextLink from "next/link";
 import { screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { jest } from "@jest/globals";
@@ -197,7 +199,9 @@ describe("Test Utilities", () => {
       );
 
       // Get the mocked component - dynamic import is needed for test setup
-      const Link = require("next/link").default;
+      const { default: Link } = jest.requireMock<{ default: typeof NextLink }>(
+        "next/link",
+      );
 
       // Render using our customRender
       customRender(<Link href="/test">Test Link</Link>);
@@ -240,7 +244,9 @@ describe("Test Utilities", () => {
       );
 
       // Get the mocked component (with our custom implementation above)
-      const Image = require("next/image").default;
+      const { default: Image } = jest.requireMock<{
+        default: typeof NextImage;
+      }>("next/image");
 
       // Render using our test-utils render to avoid Next.js specific issues
       customRender(

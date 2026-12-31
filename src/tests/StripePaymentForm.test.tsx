@@ -88,7 +88,7 @@ describe("StripePaymentForm", () => {
     });
   });
 
-  it("calls stripe.confirmPayment with correct parameters on click", async () => {
+  it("calls stripe.confirmPayment with correct parameters on click", () => {
     render(<StripePaymentForm onSuccess={mockOnSuccess} />);
 
     clickPayButton();
