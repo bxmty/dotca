@@ -27,7 +27,7 @@ type ScoreRulerProps = {
   tierLabels: Record<RiskTier, string>;
 };
 
-function prefersReducedMotion() {
+function shouldReduceMotion() {
   return (
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
@@ -35,13 +35,11 @@ function prefersReducedMotion() {
 }
 
 function useCountUp(target: number) {
-  const [value, setValue] = useState(() =>
-    prefersReducedMotion() ? target : 0,
-  );
+  const [value, setValue] = useState(() => (shouldReduceMotion() ? target : 0));
 
   useEffect(() => {
     // Re-scoring after a review lands on the new score the same way
-    if (prefersReducedMotion()) {
+    if (shouldReduceMotion()) {
       const frame = window.requestAnimationFrame(() => setValue(target));
       return () => window.cancelAnimationFrame(frame);
     }

@@ -12,7 +12,7 @@ alwaysApply: true
 ## Module Design Rules
 
 ### Rule 1: Create Deep Modules
-- Functions should be 20-100 lines with simple interfaces (max 3-4 parameters)
+- Functions should be at most 50 lines, with simple interfaces (max 3-4 parameters)
 - Classes should have 3-7 public methods but can contain complex internal logic
 - AVOID: Thin wrapper functions that just call another function with different parameter names
 - PREFER: Modules that encapsulate significant functionality behind simple APIs
