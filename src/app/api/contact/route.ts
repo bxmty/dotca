@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { isEmailAddress, isMissingOrString } from "@/lib/formValidation";
+import {
+  isEmailAddress,
+  isMissingOrString,
+  parseStringFields,
+} from "@/lib/formValidation";
+import { isRecord } from "@/lib/isRecord";
 import { formatE164Phone } from "@/lib/phone";
 import { deliverLead } from "@/lib/lead-delivery";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
@@ -11,7 +16,7 @@ import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
 
 export async function POST(request: Request) {
   try {
-    let body;
+    let body: unknown;
     try {
       body = await request.json();
     } catch {
@@ -21,23 +26,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const {
-      name,
-      firstName,
-      lastName,
-      email: rawEmail,
-      phone,
-      company,
-      address,
-      city,
-      state,
-      zip,
-      plan,
-      billingCycle,
-      employeeCount,
-      website,
-      wantsBrief,
-    } = body ?? {};
+    // A non-object body has no fields, so it fails the required checks below
+    const data = isRecord(body) ? body : {};
+    const { employeeCount, website, wantsBrief } = data;
 
     // Honeypot: the "website" field is hidden from humans. A filled value
     // means a bot — return success and send nothing.
@@ -53,7 +44,24 @@ export async function POST(request: Request) {
     }
 
     // Reject non-string values up front so they surface as 400s, not 500s
-    const stringFields = {
+    const parsed = parseStringFields(data, [
+      "name",
+      "firstName",
+      "lastName",
+      "email",
+      "phone",
+      "company",
+      "address",
+      "city",
+      "state",
+      "zip",
+      "plan",
+      "billingCycle",
+    ]);
+    if (!parsed.ok) {
+      return NextResponse.json({ error: parsed.error }, { status: 400 });
+    }
+    const {
       name,
       firstName,
       lastName,
@@ -66,15 +74,7 @@ export async function POST(request: Request) {
       zip,
       plan,
       billingCycle,
-    };
-    for (const [field, value] of Object.entries(stringFields)) {
-      if (!isMissingOrString(value)) {
-        return NextResponse.json(
-          { error: `Field "${field}" must be a string` },
-          { status: 400 },
-        );
-      }
-    }
+    } = parsed.values;
 
     if (
       !isMissingOrString(employeeCount) &&
@@ -87,12 +87,11 @@ export async function POST(request: Request) {
     }
 
     // Normalised once here; everything below uses the trimmed address.
-    const email = rawEmail?.trim();
+    const email = rawEmail.trim();
 
     // Determine full name based on input
     const fullName =
-      name ||
-      (firstName && lastName ? `${firstName} ${lastName}` : firstName || "");
+      name || (firstName && lastName ? `${firstName} ${lastName}` : firstName);
 
     // Validate required fields
     if (!email) {
@@ -137,13 +136,13 @@ export async function POST(request: Request) {
       Name: fullName,
       Email: email,
       Phone: formattedPhone,
-      Company: company || "",
-      Address: address || "",
-      City: city || "",
-      "Province/State": state || "",
-      "Postal code": zip || "",
-      Plan: plan || "",
-      "Billing cycle": billingCycle || "",
+      Company: company,
+      Address: address,
+      City: city,
+      "Province/State": state,
+      "Postal code": zip,
+      Plan: plan,
+      "Billing cycle": billingCycle,
       "Employee count": employeeCount ? employeeCount.toString() : "",
     };
 
@@ -158,7 +157,7 @@ export async function POST(request: Request) {
         name: fullName,
         email,
         phone: formattedPhone,
-        company: company || "",
+        company,
         fields: leadFields,
         hasOptedInToBrief: wantsBrief === true,
       },
