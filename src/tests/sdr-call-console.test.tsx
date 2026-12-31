@@ -919,6 +919,7 @@ describe("CallConsole", () => {
     it.each([
       ["a non-object", () => sessionStorage.setItem("sdr-call", '"x"')],
       ["bad JSON", () => sessionStorage.setItem("sdr-call", "{oops")],
+      ["a missing screen", () => storedCall({ screen: undefined })],
       ["an unknown segment", () => storedCall({ segment: "huge" })],
       ["a bad lead", () => storedCall({ lead: { name: "Pat" } })],
       ["a bad answers map", () => storedCall({ answers: { q1: "0" } })],

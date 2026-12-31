@@ -6,6 +6,14 @@ import tsparser from "@typescript-eslint/parser";
 // exactOptionalPropertyTypes rejects passing an optional prop through as
 // undefined, and noPropertyAccessFromIndexSignature only changes how keys are
 // written. They are noted here because tsconfig.json must stay plain JSON.
+//
+// Lint rules left out as mostly style or noise (#920): strictTypeChecked,
+// stylisticTypeChecked and strict-boolean-expressions. no-unnecessary-condition
+// is left out too, because it flags needed guards on cast data.
+const PRODUCTION_FILES = {
+  files: ["src/**/*.ts", "src/**/*.tsx"],
+  ignores: ["src/tests/**", "**/*.test.ts", "**/*.test.tsx"],
+};
 const BOOLEAN_NAME_PREFIXES = [
   "is",
   "has",
@@ -88,7 +96,7 @@ export default [
     },
     rules: {
       "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": "warn",
+      "@typescript-eslint/no-unused-vars": "error",
       // console.warn and console.error are how server code logs. console.log
       // is a leftover unless it writes a deliberate log line, which says so
       // in an eslint-disable comment.
@@ -99,13 +107,16 @@ export default [
       reportUnusedDisableDirectives: false,
     },
   },
+  ...tseslint.configs["flat/recommended-type-checked"].map((config) => ({
+    ...config,
+    ...PRODUCTION_FILES,
+  })),
   {
     // Boolean names read as a yes/no question (naming-conventions.mdc) and
     // name the positive case. The rule needs type information, which is why this block alone turns on
     // typed linting. Names fixed by a wire format or by HTML are exempt.
     // Tests are skipped: tsconfig excludes them, so they have no type info.
-    files: ["src/**/*.ts", "src/**/*.tsx"],
-    ignores: ["src/tests/**", "**/*.test.ts", "**/*.test.tsx"],
+    ...PRODUCTION_FILES,
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -113,6 +124,23 @@ export default [
       },
     },
     rules: {
+      "@typescript-eslint/no-deprecated": "error",
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/switch-exhaustiveness-check": [
+        "error",
+        { considerDefaultExhaustiveForUnions: true },
+      ],
+      "@typescript-eslint/no-unsafe-type-assertion": "error",
+      "@typescript-eslint/no-non-null-assertion": "error",
+      "@typescript-eslint/restrict-template-expressions": [
+        "error",
+        { allowNumber: true },
+      ],
+      // React ignores what a handler returns, so an async one is safe
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: { attributes: false } },
+      ],
       "@typescript-eslint/naming-convention": [
         "error",
         {
@@ -137,20 +165,6 @@ export default [
     files: ["scripts/**", "*.js", "*.cjs", "*.mjs"],
     rules: {
       "no-console": "off",
-    },
-  },
-  {
-    // Known debt: analytics debug logging that also runs in the browser.
-    // Kept at "warn" so it stays visible until it is removed or gated; do not
-    // add files here.
-    files: [
-      "src/lib/gtag.ts",
-      "src/lib/web-vitals.ts",
-      "src/pages/_app.tsx",
-      "src/app/api/analytics/web-vitals/route.ts",
-    ],
-    rules: {
-      "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
   {

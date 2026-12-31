@@ -15,7 +15,7 @@ interface PageProps {
 }
 
 // Generate static params for all blog posts
-export async function generateStaticParams() {
+export function generateStaticParams() {
   const posts = getBlogPostSummaries();
   return posts.map((post) => ({
     slug: post.slug,

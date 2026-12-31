@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState, type FormEvent } from "react";
+import { Fragment, useRef, useState, type SubmitEvent } from "react";
 import { Button } from "@/app/components/Button";
 import {
   Field,
@@ -143,7 +143,7 @@ export default function ServiceRequestForm({ token }: { token: string }) {
     setFieldErrors((errors) => omitFieldErrors(errors, [key]));
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
 

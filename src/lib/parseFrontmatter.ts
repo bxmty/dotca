@@ -12,17 +12,14 @@ export function parseFrontmatter<T extends object = Record<string, unknown>>(
   fileContents: string,
 ): ParsedFrontmatter<T> {
   const match = fileContents.match(FRONTMATTER_PATTERN);
-
-  if (!match) {
-    return { data: {} as T, content: fileContents };
-  }
-
-  const [, yaml = "", content = ""] = match;
-  const parsedData = load(yaml);
+  const [, yaml = "", content = ""] = match ?? [];
+  const parsedData = match ? load(yaml) : null;
   const data =
-    parsedData !== null && typeof parsedData === "object"
-      ? (parsedData as T)
-      : ({} as T);
+    parsedData !== null && typeof parsedData === "object" ? parsedData : {};
 
-  return { data, content };
+  return {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- T is the caller's claim about its own content files; callers check the fields they need
+    data: data as T,
+    content: match ? content : fileContents,
+  };
 }

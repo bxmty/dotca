@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { loadQuizConfig } from "@/lib/security-assessment";
 
 const config = loadQuizConfig();

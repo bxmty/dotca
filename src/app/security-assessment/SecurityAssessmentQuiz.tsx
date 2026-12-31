@@ -5,7 +5,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
+  type SubmitEvent,
   type ReactNode,
   type Ref,
 } from "react";
@@ -43,6 +43,7 @@ import PerimeterRings from "./PerimeterRings";
 import QuestionHeader from "./QuestionHeader";
 import QuizResultSummary from "./QuizResultSummary";
 import { buildQuizResultView } from "./quizResultView";
+import { isRecord } from "@/lib/isRecord";
 
 type QuizScreen = "landing" | "size" | "details" | "questions" | "results";
 
@@ -212,7 +213,7 @@ export default function SecurityAssessmentQuiz({
     setLeadFieldErrors((errors) => omitFieldErrors(errors, [field]));
   };
 
-  const submitLeadDetails = (submitEvent: FormEvent<HTMLFormElement>) => {
+  const submitLeadDetails = (submitEvent: SubmitEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
 
     const errors = validateLeadFields(leadFields);
@@ -276,10 +277,13 @@ export default function SecurityAssessmentQuiz({
           answers,
         }),
       });
-      const responseData = await response.json().catch(() => null);
+      const responseData: unknown = await response.json().catch(() => null);
+      const reply = isRecord(responseData) ? responseData : {};
 
-      if (!response.ok || !responseData?.success) {
-        setDeliveryErrorMessage(responseData?.error ?? SUBMIT_FAILED_MESSAGE);
+      if (!response.ok || !reply.success) {
+        setDeliveryErrorMessage(
+          typeof reply.error === "string" ? reply.error : SUBMIT_FAILED_MESSAGE,
+        );
         setDeliveryStatus("error");
         return;
       }

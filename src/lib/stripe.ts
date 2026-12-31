@@ -1,4 +1,5 @@
-import { loadStripe, Stripe as StripeClient } from "@stripe/stripe-js";
+import type { Stripe as StripeClient } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 import {
   PLAN_CYCLE_LOOKUP_KEY,
   type BillingCycle,
@@ -8,13 +9,13 @@ import {
 /**
  * Singleton to load Stripe only once (frontend)
  */
-let stripePromise: Promise<StripeClient | null>;
+let stripePromise: Promise<StripeClient | null> | undefined;
 
 /**
  * Get Stripe client instance (frontend)
  */
 export const getStripe = () => {
-  if (!stripePromise) {
+  if (stripePromise === undefined) {
     const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
     if (!key) {
       console.error(

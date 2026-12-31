@@ -8,6 +8,7 @@ import {
 } from "@/lib/security-assessment/quizTypes";
 import {
   hasAnswerToEveryQuestion,
+  isQuizSegment,
   scoreQuizAnswers,
 } from "@/lib/security-assessment/scoreQuizAnswers";
 import {
@@ -119,8 +120,11 @@ function listCallScreens(
   ];
 }
 
-function isSameScreen(screen: CallScreen, otherScreen: CallScreen): boolean {
-  const readIndex = (candidate: CallScreen) =>
+function isSameScreen(
+  screen: CallScreen,
+  otherScreen: { name?: unknown; index?: unknown },
+): boolean {
+  const readIndex = (candidate: { name?: unknown; index?: unknown }) =>
     "index" in candidate ? candidate.index : undefined;
   return (
     screen.name === otherScreen.name &&
@@ -330,7 +334,7 @@ function isStoredCall(stored: unknown): stored is StoredCall {
   return (
     isRecordOf(lead, isString) &&
     ["name", "email", "company"].every((field) => field in lead) &&
-    QUIZ_SEGMENTS.includes(segment as QuizSegment) &&
+    isQuizSegment(segment) &&
     isRecordOf(answers, isNumber) &&
     isRecordOf(notes, isString) &&
     isRecordOf(discovery, isDiscoveryEntry) &&
@@ -353,8 +357,9 @@ export function parseStoredCall(
     stored;
 
   const screens = listCallScreens(content, segment);
-  const storedScreen = screens.find((candidate) =>
-    isSameScreen(candidate, stored.screen as CallScreen),
+  const storedScreen = screens.find(
+    (candidate) =>
+      isRecord(stored.screen) && isSameScreen(candidate, stored.screen),
   );
   if (!storedScreen) return undefined;
 

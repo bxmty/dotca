@@ -14,7 +14,7 @@ interface PageProps {
   params: Promise<{ tag: string }>;
 }
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   const allTags = getAllTags();
   return allTags.map((tag) => ({
     tag: tagToSlug(tag),

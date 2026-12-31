@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { parseFrontmatter } from "@/lib/parseFrontmatter";
-import {
+import type {
   BlogPost,
   BlogPostCta,
   BlogPostFrontmatter,
@@ -33,7 +33,7 @@ function getBlogPostFiles(): string[] {
       .readdirSync(BLOG_CONFIG.contentPath)
       .filter((file) => file.endsWith(".md"))
       .map((file) => path.join(BLOG_CONFIG.contentPath, file));
-  } catch (error) {
+  } catch {
     console.warn("Blog content directory not found, returning empty array");
     return [];
   }

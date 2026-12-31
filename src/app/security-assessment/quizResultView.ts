@@ -1,5 +1,4 @@
 import {
-  RISK_TIERS,
   type QuizConfig,
   type QuizResult,
   type QuizSegment,
@@ -38,9 +37,12 @@ export function buildQuizResultView(
     score: result.score,
     maxScore: result.maxScore,
     thresholds: config.thresholds[segment],
-    tierLabels: Object.fromEntries(
-      RISK_TIERS.map((tier) => [tier, config.tiers[tier].label]),
-    ) as Record<RiskTier, string>,
+    tierLabels: {
+      exposed: config.tiers.exposed.label,
+      reactive: config.tiers.reactive.label,
+      managed: config.tiers.managed.label,
+      resilient: config.tiers.resilient.label,
+    },
     weakAreas: result.riskCategories.map((categoryKey) => {
       const category = getCategory(config, categoryKey);
       return {

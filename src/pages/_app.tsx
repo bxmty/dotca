@@ -1,4 +1,4 @@
-import { AppProps } from "next/app";
+import type { AppProps } from "next/app";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import Script from "next/script";
@@ -38,18 +38,12 @@ function MyApp({ Component, pageProps }: AppProps) {
       name,
       delta,
       id,
-      value,
     }: {
       name: string;
       delta: number;
       id: string;
       value: number;
     }) => {
-      // Log to console in development
-      if (process.env.NODE_ENV === "development") {
-        console.log(`Web Vital: ${name}`, { id, delta, value });
-      }
-
       // Send to Google Analytics as an event
       gtag.event({
         action: "web_vitals",

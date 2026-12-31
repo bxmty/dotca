@@ -53,7 +53,8 @@ describe("web-vitals.ts without a window (SSR)", () => {
       navigationId: 1,
     };
 
-    await expect(reportCallback(metric)).resolves.not.toThrow();
+    reportCallback(metric);
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(mockFetch).toHaveBeenCalled();
     expect(gaEvent).not.toHaveBeenCalled();

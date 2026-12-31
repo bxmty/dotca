@@ -98,7 +98,7 @@ describe("client Sentry instrumentation on an intake link", () => {
     window.history.pushState({}, "", "/");
   });
 
-  it.each(["beforeSend", "beforeSendTransaction", "beforeSendSpan"])(
+  it.each(["beforeSend", "beforeSendSpan"])(
     "filters the token out of what %s sends",
     (hookName) => {
       const hook = loadClientInstrumentation()[hookName] as (

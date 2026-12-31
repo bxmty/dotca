@@ -216,7 +216,7 @@ export function useBroadcastToPresenter(
   const screenKey = JSON.stringify(screen);
 
   useEffect(() => {
-    latestScreen.current = JSON.parse(screenKey);
+    latestScreen.current = screen;
     sendScreen.current();
   }, [screenKey]);
 

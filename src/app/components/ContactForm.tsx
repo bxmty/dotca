@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import type { SubmitEvent } from "react";
+import { useState } from "react";
 import BriefOptInCheckbox from "./BriefOptInCheckbox";
 import { Button } from "./Button";
 import { PhoneField, TextField } from "./Field";
@@ -10,6 +11,7 @@ import {
   isEmailAddress,
 } from "../../lib/formValidation";
 import { TEXT_LINK_CLASS_NAME } from "./TextLink";
+import { isRecord } from "@/lib/isRecord";
 
 interface ContactFormProps {
   className?: string;
@@ -72,7 +74,9 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
   const clearFieldError = (field: FieldName) =>
     setFieldErrors((errors) => ({ ...errors, [field]: undefined }));
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+  const handleSubmit = async (
+    e: SubmitEvent<HTMLFormElement>,
+  ): Promise<void> => {
     e.preventDefault();
 
     const errors = validateContactFields({ name, email, phone });
@@ -99,14 +103,15 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
         body: JSON.stringify({ name, email, phone, website, wantsBrief }),
       });
 
-      const responseData = await response.json().catch(() => null);
+      const responseData: unknown = await response.json().catch(() => null);
+      const reply = isRecord(responseData) ? responseData : {};
 
       if (!response.ok) {
         // Server copy is shown as sent: it carries its own punctuation.
         setSubmitStatus({
           type: "error",
           message:
-            responseData?.error ||
+            (typeof reply.error === "string" && reply.error) ||
             `Failed to submit form (Status: ${response.status}). Please try again.`,
         });
         setIsSubmitting(false);
@@ -114,10 +119,10 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
       }
 
       // Handle custom success message if provided by the API
-      if (responseData && responseData.message) {
+      if (typeof reply.message === "string" && reply.message) {
         setSubmitStatus({
           type: "success",
-          message: responseData.message,
+          message: reply.message,
         });
         setIsSubmitting(false);
         return; // Don't redirect if we have a custom message

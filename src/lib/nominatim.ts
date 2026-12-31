@@ -1,3 +1,4 @@
+import { isRecord } from "@/lib/isRecord";
 /**
  * Address autocomplete backed by OpenStreetMap's Nominatim search API.
  *
@@ -49,6 +50,16 @@ interface RawNominatimResult {
   lat: string;
   lon: string;
   address?: RawNominatimAddress;
+}
+
+function isRawResult(value: unknown): value is RawNominatimResult {
+  return (
+    isRecord(value) &&
+    typeof value.place_id === "number" &&
+    typeof value.display_name === "string" &&
+    typeof value.lat === "string" &&
+    typeof value.lon === "string"
+  );
 }
 
 const cache = new Map<
@@ -145,8 +156,11 @@ export async function searchAddresses(
     throw new Error(`Nominatim request failed: ${response.status}`);
   }
 
-  const raw = (await response.json()) as RawNominatimResult[];
-  const results = raw.map(normalizeResult);
+  const raw: unknown = await response.json();
+  if (!Array.isArray(raw)) {
+    throw new Error("Nominatim returned an unexpected body");
+  }
+  const results = raw.filter(isRawResult).map(normalizeResult);
 
   cache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, results });
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { ReactNode, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { getStripe } from "../../lib/stripe";
 import type {
@@ -13,6 +14,7 @@ import { parseGa4CookieIds } from "../../lib/ga4Cookies";
 import { getStripeAppearance, STRIPE_FONTS } from "../../lib/stripeAppearance";
 import { useColorScheme } from "../../lib/useColorScheme";
 import StatusNote from "./StatusNote";
+import { isRecord } from "@/lib/isRecord";
 
 export type { CheckoutCustomer };
 
@@ -81,14 +83,22 @@ export default function StripeWrapper({
           body: JSON.stringify(payload),
         });
 
-        const data = await response.json().catch(() => null);
+        const data: unknown = await response.json().catch(() => null);
+        const reply = isRecord(data) ? data : {};
 
-        if (!response.ok || !data || data.error) {
-          setError(data?.error || INIT_FAILED_MESSAGE);
+        if (
+          !response.ok ||
+          reply.error ||
+          typeof reply.clientSecret !== "string"
+        ) {
+          setError(
+            (typeof reply.error === "string" && reply.error) ||
+              INIT_FAILED_MESSAGE,
+          );
           return;
         }
 
-        setClientSecret(data.clientSecret);
+        setClientSecret(reply.clientSecret);
       } catch (err) {
         console.error("Payment initialization error:", err);
         setError(INIT_FAILED_MESSAGE);
@@ -97,7 +107,7 @@ export default function StripeWrapper({
       }
     };
 
-    createSubscription();
+    void createSubscription();
   }, [plan, employeeCount, billingCycle, customer, wantsBrief, idempotencyKey]);
 
   // Elements re-themes the mounted Payment Element when appearance changes,

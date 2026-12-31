@@ -1,4 +1,4 @@
-import { Buffer } from "node:buffer";
+import type { Buffer } from "node:buffer";
 import fs from "fs";
 import path from "path";
 import * as Sentry from "@sentry/nextjs";
@@ -75,7 +75,7 @@ export function GET(request: Request): Response {
   try {
     verification = verifyLeadMagnetToken({ slug, token });
   } catch (error) {
-    const detail = `Lead magnet download unavailable: ${(error as Error).message}`;
+    const detail = `Lead magnet download unavailable: ${error instanceof Error ? error.message : String(error)}`;
     console.error(detail);
     Sentry.captureMessage(detail, "error");
     return Response.json(

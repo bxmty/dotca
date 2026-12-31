@@ -14,8 +14,9 @@ export function readRequiredEnv<Name extends string>(
   if (missingNames.length > 0) {
     return { isComplete: false, missingNames };
   }
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- fromEntries widens the keys to string; every name was checked as set above
   const valuesByName = Object.fromEntries(
-    names.map((name) => [name, process.env[name] as string]),
+    names.map((name) => [name, process.env[name] ?? ""]),
   ) as Record<Name, string>;
   return { isComplete: true, valuesByName };
 }

@@ -181,9 +181,6 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       initGA();
 
-      expect(console.log).toHaveBeenCalledWith(
-        "GA script already loaded, configuring directly…",
-      );
       expect(mockGtag).toHaveBeenCalledWith("js", expect.any(Date));
     });
 
@@ -288,20 +285,15 @@ describe("gtag.ts Google Analytics utilities", () => {
         page_path: "/test-page",
         page_location: `${window.location.origin}/test-page`,
       });
-      expect(console.log).toHaveBeenCalledWith(
-        "Tracked pageview in production: /test-page",
-      );
     });
 
-    it("logs debug info in development", () => {
+    it("keeps tracking out of the console in development", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
       pageview("/test-page");
 
-      expect(console.log).toHaveBeenCalledWith(
-        "[DEV] Tracking pageview: /test-page",
-      );
+      expect(console.log).not.toHaveBeenCalled();
     });
 
     it("handles errors gracefully", () => {
@@ -399,7 +391,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       });
     });
 
-    it("logs debug info in development", () => {
+    it("keeps tracking out of the console in development", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "development";
       process.env.NEXT_PUBLIC_DEV_GA_ID = "GA-DEV-ID";
 
@@ -409,9 +401,7 @@ describe("gtag.ts Google Analytics utilities", () => {
         label: "test_label",
       });
 
-      expect(console.log).toHaveBeenCalledWith(
-        "[DEV] Tracking event: test_action in category test_category",
-      );
+      expect(console.log).not.toHaveBeenCalled();
     });
 
     it("handles errors gracefully", () => {

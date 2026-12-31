@@ -14,7 +14,7 @@ declare global {
   interface Window {
     dataLayer: Array<IArguments | unknown[]>;
     gtag: (
-      command: "js" | "config" | "event" | string,
+      command: string,
       target: Date | string,
       ...args: Array<{ [key: string]: unknown }>
     ) => void;
@@ -38,7 +38,6 @@ export const initGA = () => {
 
   // Check if gtag is already available (script might be loaded)
   if (typeof window.gtag === "function") {
-    console.log("GA script already loaded, configuring directly…");
     try {
       configureGA(measurementId);
     } catch (error) {
@@ -94,18 +93,15 @@ const configureGA = (measurementId: string) => {
   // Configure with environment-specific settings
   const environment = resolveGa4Environment();
   if (environment === "production") {
-    console.log("Configuring GA for production");
     window.gtag("config", measurementId, {
       send_page_view: false,
       transport_type: "beacon",
     });
   } else if (environment === "staging") {
-    console.log("Configuring GA for staging");
     window.gtag("config", measurementId, {
       send_page_view: false,
     });
   } else {
-    console.log("Configuring GA for development");
     window.gtag("config", measurementId, {
       debug_mode: true,
       send_page_view: false,
@@ -118,13 +114,6 @@ export const pageview = (url: string) => {
   if (!resolveGa4MeasurementId()) {
     console.error("GA Measurement ID is missing. Page view not tracked.");
     return;
-  }
-
-  const environment = resolveGa4Environment();
-
-  // Allow tracking in any environment, just debug in development
-  if (environment === "development") {
-    console.log(`[DEV] Tracking pageview: ${url}`);
   }
 
   // Check if gtag is available
@@ -140,10 +129,6 @@ export const pageview = (url: string) => {
       page_path: url,
       page_location: `${window.location.origin}${url}`,
     });
-
-    if (environment === "production") {
-      console.log(`Tracked pageview in production: ${url}`);
-    }
   } catch (error) {
     console.error("Error tracking pageview:", error);
   }
@@ -177,11 +162,6 @@ export const event = ({
 
   const environment = resolveGa4Environment();
 
-  // Allow tracking in any environment, just debug in development
-  if (environment === "development") {
-    console.log(`[DEV] Tracking event: ${action} in category ${category}`);
-  }
-
   try {
     const eventParams: GtagEventParams = {
       ...params,
@@ -192,10 +172,6 @@ export const event = ({
     };
 
     window.gtag("event", action, eventParams);
-
-    if (environment === "production") {
-      console.log(`Tracked event in production: ${action}`);
-    }
   } catch (error) {
     console.error("Error tracking event:", error);
   }
