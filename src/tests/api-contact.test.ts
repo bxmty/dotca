@@ -296,6 +296,23 @@ describe("Contact API Route", () => {
     );
   });
 
+  it("returns 400 when the employee count is an object", async () => {
+    await POST(
+      buildRequest({
+        name: "Test User",
+        email: "test@example.com",
+        phone: "123-456-7890",
+        employeeCount: { toString: 1 },
+      }),
+    );
+
+    expect(NextResponse.json).toHaveBeenCalledWith(
+      { error: 'Field "employeeCount" must be a string or number' },
+      { status: 400 },
+    );
+    expect(mockCreateLead).not.toHaveBeenCalled();
+  });
+
   it("returns 400 for an impossible phone number without contacting anyone", async () => {
     await POST(
       buildRequest({

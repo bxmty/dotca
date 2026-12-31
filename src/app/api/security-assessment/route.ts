@@ -60,9 +60,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
 
-    const rawEmail = data.email;
-    const email =
-      typeof rawEmail === "string" ? rawEmail.trim() : String(rawEmail ?? "");
+    const email = typeof data.email === "string" ? data.email.trim() : "";
     if (email === "") {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }

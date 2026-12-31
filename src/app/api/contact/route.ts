@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isEmailAddress } from "@/lib/formValidation";
+import { isEmailAddress, isMissingOrString } from "@/lib/formValidation";
 import { formatE164Phone } from "@/lib/phone";
 import { deliverLead } from "@/lib/lead-delivery";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
@@ -8,10 +8,6 @@ import { subscribeToMonthlyBrief } from "@/lib/resend-optin";
 import { sendConfirmationEmail } from "@/lib/confirmation-email";
 import { splitFullName } from "@/lib/person-name";
 import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
-
-function isMissingOrString(value: unknown): value is string | undefined {
-  return value === undefined || value === null || typeof value === "string";
-}
 
 export async function POST(request: Request) {
   try {
@@ -78,6 +74,16 @@ export async function POST(request: Request) {
           { status: 400 },
         );
       }
+    }
+
+    if (
+      !isMissingOrString(employeeCount) &&
+      typeof employeeCount !== "number"
+    ) {
+      return NextResponse.json(
+        { error: 'Field "employeeCount" must be a string or number' },
+        { status: 400 },
+      );
     }
 
     // Normalised once here; everything below uses the trimmed address.

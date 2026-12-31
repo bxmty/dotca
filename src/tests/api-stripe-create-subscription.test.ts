@@ -334,6 +334,18 @@ describe("POST /api/stripe/create-subscription", () => {
     expect(mockSubscriptionsCreate).not.toHaveBeenCalled();
   });
 
+  it("rejects an inherited object key as a plan without contacting Stripe", async () => {
+    await POST(buildRequest({ ...validBody, plan: "constructor" }));
+
+    expect(NextResponse.json).toHaveBeenCalledWith(
+      { error: "Unknown plan" },
+      { status: 400 },
+    );
+    expect(mockResolvePriceId).not.toHaveBeenCalled();
+    expect(mockCustomersCreate).not.toHaveBeenCalled();
+    expect(mockSubscriptionsCreate).not.toHaveBeenCalled();
+  });
+
   it("rejects the free plan", async () => {
     await POST(buildRequest({ ...validBody, plan: "Free" }));
 

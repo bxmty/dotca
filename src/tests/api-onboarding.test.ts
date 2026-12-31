@@ -375,6 +375,55 @@ describe("Onboarding API Route", () => {
     },
   );
 
+  it.each([
+    "companyName",
+    "industry",
+    "contactName",
+    "address",
+    "city",
+    "state",
+    "zipCode",
+    "currentITProviders",
+    "softwareUsed",
+    "painPoints",
+    "goals",
+  ])("returns 400 when %s is not a string", async (field) => {
+    await POST(buildRequest({ ...validOnboardingData, [field]: 12345 }));
+
+    expect(NextResponse.json).toHaveBeenCalledWith(
+      { success: false, error: `Field "${field}" must be a string` },
+      { status: 400 },
+    );
+    expect(mockCreateLead).not.toHaveBeenCalled();
+    expect(mockNotify).not.toHaveBeenCalled();
+  });
+
+  it("accepts a numeric employee count and null optional answers", async () => {
+    await POST(
+      buildRequest({ ...validOnboardingData, employeeCount: 12, goals: null }),
+    );
+
+    expect(mockCreateLead.mock.calls[0][0].fields).toMatchObject({
+      "Employee count": "12",
+      Goals: "",
+    });
+  });
+
+  it("returns 400 when the employee count is an object", async () => {
+    await POST(
+      buildRequest({ ...validOnboardingData, employeeCount: { toString: 1 } }),
+    );
+
+    expect(NextResponse.json).toHaveBeenCalledWith(
+      {
+        success: false,
+        error: 'Field "employeeCount" must be a string or number',
+      },
+      { status: 400 },
+    );
+    expect(mockCreateLead).not.toHaveBeenCalled();
+  });
+
   it("passes the trimmed email to every sink", async () => {
     await POST(
       buildRequest({

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isEmailAddress } from "@/lib/formValidation";
+import { isEmailAddress, isMissingOrString } from "@/lib/formValidation";
 import { formatE164Phone } from "@/lib/phone";
 import { deliverLead } from "@/lib/lead-delivery";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
@@ -86,6 +86,46 @@ export async function POST(request: Request) {
         {
           success: false,
           error: `Missing required fields: ${missingFields.join(", ")}`,
+        },
+        { status: 400 },
+      );
+    }
+
+    // contactEmail and contactPhone have their own checks below
+    const stringFields = [
+      "companyName",
+      "industry",
+      "contactName",
+      "address",
+      "city",
+      "state",
+      "zipCode",
+      "currentITProviders",
+      "softwareUsed",
+      "painPoints",
+      "goals",
+    ];
+    const nonStringField = stringFields.find(
+      (field) => !isMissingOrString(data[field]),
+    );
+    if (nonStringField) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Field "${nonStringField}" must be a string`,
+        },
+        { status: 400 },
+      );
+    }
+
+    if (
+      typeof data.employeeCount !== "string" &&
+      typeof data.employeeCount !== "number"
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Field "employeeCount" must be a string or number',
         },
         { status: 400 },
       );

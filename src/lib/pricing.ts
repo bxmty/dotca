@@ -41,7 +41,8 @@ export interface ValidatedOrder {
 export type ValidateOrderResult = { order: ValidatedOrder } | { error: string };
 
 function isPaidPlanName(planName: string): planName is PaidPlanName {
-  return planName in PLAN_CYCLE_LOOKUP_KEY;
+  // Not `in`: that also matches keys every object inherits.
+  return Object.hasOwn(PLAN_CYCLE_LOOKUP_KEY, planName);
 }
 
 /**
