@@ -67,6 +67,8 @@ repos:
         # Only the tests related to the staged files; the PR Checks workflow
         # runs the whole suite. Scoping to staged files also keeps a commit
         # from failing on untracked test files that belong to a later one.
+        # One process: parallel runs on large commits overload the machine.
+        require_serial: true
         entry: npm test -- --watchAll=false --passWithNoTests --coverage=false --findRelatedTests
         language: system
         pass_filenames: true
