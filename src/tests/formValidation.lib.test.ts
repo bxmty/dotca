@@ -1,4 +1,8 @@
-import { isEmailAddress, omitFieldErrors } from "@/lib/formValidation";
+import {
+  isEmailAddress,
+  omitFieldErrors,
+  parseStringFields,
+} from "@/lib/formValidation";
 
 describe("isEmailAddress", () => {
   it.each(["dana@company.ca", "  dana@company.ca  "])("accepts %p", (value) => {
@@ -26,5 +30,19 @@ describe("omitFieldErrors", () => {
       zip: "enter your postal code",
     });
     expect(errors).toHaveProperty("city");
+  });
+});
+
+describe("parseStringFields", () => {
+  it("returns the listed fields as strings, missing and null as empty", () => {
+    expect(
+      parseStringFields({ a: "x", b: null, other: 1 }, ["a", "b", "c"]),
+    ).toEqual({ ok: true, values: { a: "x", b: "", c: "" } });
+  });
+
+  it("names the first listed field that is not a string", () => {
+    expect(parseStringFields({ a: "x", b: 0, c: {} }, ["a", "b", "c"])).toEqual(
+      { ok: false, error: 'Field "b" must be a string' },
+    );
   });
 });
