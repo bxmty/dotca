@@ -68,12 +68,14 @@ function getTierBands(thresholds: SegmentThresholds, maxScore: number) {
     managed: thresholds.managed,
     resilient: thresholds.resilient,
   };
-  return RISK_TIERS.map((tier, index) => ({
-    tier,
-    start: starts[tier],
-    end:
-      index < RISK_TIERS.length - 1 ? starts[RISK_TIERS[index + 1]] : maxScore,
-  }));
+  return RISK_TIERS.map((tier, index) => {
+    const nextTier = RISK_TIERS[index + 1];
+    return {
+      tier,
+      start: starts[tier],
+      end: nextTier ? starts[nextTier] : maxScore,
+    };
+  });
 }
 
 const toPercent = (value: number, maxScore: number) =>

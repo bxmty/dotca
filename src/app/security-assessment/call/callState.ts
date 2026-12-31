@@ -291,7 +291,10 @@ export function buildCallLeadRequest(
     company: state.lead.company.trim(),
     segment: state.segment,
     answers: Object.fromEntries(
-      postureIds.map((id) => [id, state.answers[id]]),
+      postureIds.flatMap((id) => {
+        const answerIndex = state.answers[id];
+        return answerIndex === undefined ? [] : [[id, answerIndex] as const];
+      }),
     ),
     notes: Object.fromEntries(notes),
     discovery: Object.fromEntries(

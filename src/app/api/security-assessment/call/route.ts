@@ -7,10 +7,12 @@ import { checkSdrSession } from "@/lib/sdr-session";
 import {
   DISCOVERY_GROUPS,
   getDiscoveryQuestions,
+  getCategory,
   getQuestionsWithFieldLabels,
   isQuizSegment,
   loadQuizConfig,
   loadSdrContent,
+  getSelectedAnswer,
   scoreQuizAnswers,
   SDR_CALL_SUMMARY_MAX_LENGTH,
   SDR_NOTE_MAX_LENGTH,
@@ -96,7 +98,7 @@ function buildPostureFields({
 
   const fields: Record<string, string> = {};
   for (const { question, fieldLabel } of labelledQuestions) {
-    fields[fieldLabel] = question.answers[answers[question.id]].text;
+    fields[fieldLabel] = getSelectedAnswer(question, answers)?.text ?? "";
     const note = readNote(notes[question.id]);
     if (note !== "") fields[`${fieldLabel} note`] = note;
   }
@@ -211,7 +213,7 @@ function buildCallLead(body: unknown, sdrName: string): LeadDetails {
       "Risk tier": config.tiers[result.tier].label,
       Score: `${result.score}/${result.maxScore}`,
       "Weak areas": result.riskCategories
-        .map((categoryKey) => config.categories[categoryKey].label)
+        .map((categoryKey) => getCategory(config, categoryKey).label)
         .join(", "),
       ...postureFields,
       ...discoveryFields,

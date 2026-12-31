@@ -5,6 +5,7 @@ import {
   type QuizSegment,
   type RiskTier,
 } from "@/lib/security-assessment/quizTypes";
+import { getCategory } from "@/lib/security-assessment/validateQuizConfig";
 
 /**
  * A result as display text and numbers, cut from the quiz config. It's all
@@ -41,7 +42,7 @@ export function buildQuizResultView(
       RISK_TIERS.map((tier) => [tier, config.tiers[tier].label]),
     ) as Record<RiskTier, string>,
     weakAreas: result.riskCategories.map((categoryKey) => {
-      const category = config.categories[categoryKey];
+      const category = getCategory(config, categoryKey);
       return {
         sectionLabel: config.sections[category.section]?.label,
         label: category.label,

@@ -77,7 +77,7 @@ function normalizeResult(raw: RawNominatimResult): AddressSuggestion {
   const address = raw.address ?? {};
   const addressLine =
     [address.house_number, address.road].filter(Boolean).join(" ") ||
-    raw.display_name.split(",")[0];
+    raw.display_name.split(",", 1).join("");
   const city =
     address.city ||
     address.town ||

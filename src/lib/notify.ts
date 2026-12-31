@@ -157,13 +157,11 @@ export async function sendLeadMagnetDeliveryEmail({
   const { links, expiry } =
     downloads.length === 1
       ? {
-          links: [
-            {
-              ...downloads[0],
-              label: `Download ${title}`,
-              textLine: downloads[0].url,
-            },
-          ],
+          links: downloads.map((download) => ({
+            ...download,
+            label: `Download ${title}`,
+            textLine: download.url,
+          })),
           expiry:
             "The link works for 24 hours. If it has expired, enter your email on the guide’s page again and we’ll send a fresh one.",
         }

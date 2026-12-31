@@ -2,6 +2,10 @@ import js from "@eslint/js";
 import tseslint from "@typescript-eslint/eslint-plugin";
 import tsparser from "@typescript-eslint/parser";
 
+// Compiler flags left off in tsconfig.json as mostly noise (#920):
+// exactOptionalPropertyTypes rejects passing an optional prop through as
+// undefined, and noPropertyAccessFromIndexSignature only changes how keys are
+// written. They are noted here because tsconfig.json must stay plain JSON.
 const BOOLEAN_NAME_PREFIXES = [
   "is",
   "has",

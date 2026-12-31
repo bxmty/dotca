@@ -17,11 +17,12 @@ export function parseFrontmatter<T extends object = Record<string, unknown>>(
     return { data: {} as T, content: fileContents };
   }
 
-  const parsedData = load(match[1]);
+  const [, yaml = "", content = ""] = match;
+  const parsedData = load(yaml);
   const data =
     parsedData !== null && typeof parsedData === "object"
       ? (parsedData as T)
       : ({} as T);
 
-  return { data, content: match[2] };
+  return { data, content };
 }

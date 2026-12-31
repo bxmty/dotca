@@ -75,7 +75,7 @@ const REQUIRED_FIELD_MESSAGES: Partial<Record<FormField, string>>[] = [
 const MIN_PHONE_DIGITS = 10;
 
 function validateStep(step: number, formData: FormData): FieldErrors {
-  const messages = REQUIRED_FIELD_MESSAGES[step - 1];
+  const messages = REQUIRED_FIELD_MESSAGES[step - 1] ?? {};
   const errors: FieldErrors = {};
   for (const [field, message] of Object.entries(messages) as [
     FormField,
@@ -193,7 +193,7 @@ export default function OnboardingPage() {
     const errors = validateStep(step, formData);
     setFieldErrors(errors);
     const firstInvalidField = Object.keys(
-      REQUIRED_FIELD_MESSAGES[step - 1],
+      REQUIRED_FIELD_MESSAGES[step - 1] ?? {},
     ).find((field) => errors[field as FormField]);
     if (firstInvalidField) {
       document.getElementById(firstInvalidField)?.focus();

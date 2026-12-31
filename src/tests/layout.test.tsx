@@ -1,5 +1,4 @@
 // tests/layout.test.tsx
-import React from "react";
 import { renderToString } from "react-dom/server";
 import "@testing-library/jest-dom";
 import RootLayout from "@/app/layout";

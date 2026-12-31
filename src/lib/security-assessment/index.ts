@@ -13,6 +13,8 @@ export {
 } from "./quizTypes";
 export { getQuizConfigPath, getQuizContentDir } from "./quizContentPath";
 export {
+  getCategory,
+  getSection,
   getQuestionsWithFieldLabels,
   getQuestionsForSegment,
   getSectionKeysForSegment,
@@ -34,4 +36,8 @@ export {
   loadQuizConfig,
   loadSdrContent,
 } from "./loadQuizConfig";
-export { isQuizSegment, scoreQuizAnswers } from "./scoreQuizAnswers";
+export {
+  getSelectedAnswer,
+  isQuizSegment,
+  scoreQuizAnswers,
+} from "./scoreQuizAnswers";

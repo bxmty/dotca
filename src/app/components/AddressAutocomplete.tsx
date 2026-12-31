@@ -117,7 +117,8 @@ export default function AddressAutocomplete({
       setHighlightedIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
     } else if (e.key === "Enter" && highlightedIndex >= 0) {
       e.preventDefault();
-      selectSuggestion(suggestions[highlightedIndex]);
+      const suggestion = suggestions[highlightedIndex];
+      if (suggestion) selectSuggestion(suggestion);
     } else if (e.key === "Escape") {
       setIsOpen(false);
     }
