@@ -65,6 +65,7 @@ describe("Stripe Integration", () => {
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -109,6 +110,7 @@ describe("Stripe Integration", () => {
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -144,6 +146,7 @@ describe("Stripe Integration", () => {
         plan="Basic"
         employeeCount={5}
         billingCycle="monthly"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -168,6 +171,7 @@ describe("Stripe Integration", () => {
         plan="Premium"
         employeeCount={10}
         billingCycle="annual"
+        wantsBrief={false}
         customer={testCustomer}
       >
         <StripePaymentForm onSuccess={mockOnSuccess} />
@@ -189,6 +193,7 @@ describe("Stripe Integration", () => {
       plan: "Premium",
       employeeCount: 10,
       billingCycle: "annual",
+      wantsBrief: false,
       customer: testCustomer,
       idempotencyKey: expect.any(String),
     });

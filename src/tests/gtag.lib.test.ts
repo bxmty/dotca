@@ -4,14 +4,6 @@ import { event, initGA, pageview, resetGAConfigured } from "@/lib/gtag";
 const mockGtag = jest.fn();
 const mockDataLayer: Array<IArguments | unknown[]> = [];
 
-// Extend window interface for testing
-declare global {
-  interface Window {
-    gtag: typeof mockGtag;
-    dataLayer: Array<IArguments | unknown[]>;
-  }
-}
-
 Object.defineProperty(window, "gtag", {
   writable: true,
   value: mockGtag,
@@ -114,7 +106,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       });
 
       it("sets up nothing on init", () => {
-        window.gtag = undefined;
+        Object.assign(window, { gtag: undefined });
         initGA();
 
         expect(window.gtag).toBeUndefined();
@@ -159,7 +151,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("keeps commands already queued in the dataLayer", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
       const queuedCommand = ["consent", "default"];
       window.dataLayer = [queuedCommand];
 
@@ -172,7 +164,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("creates the dataLayer when the page has none yet", () => {
       process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
       (window as unknown as { dataLayer: undefined }).dataLayer = undefined;
 
       initGA();
@@ -201,7 +193,7 @@ describe("gtag.ts Google Analytics utilities", () => {
 
       // Remove gtag initially (delete is not possible: the property is
       // defined non-configurable in this test file)
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       initGA();
 
@@ -274,7 +266,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("warns when gtag is not available", () => {
       // Temporarily set window.gtag to undefined
       const originalGtag = window.gtag;
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       pageview("/test-page");
 
@@ -337,7 +329,7 @@ describe("gtag.ts Google Analytics utilities", () => {
     it("warns when gtag is not available", () => {
       // Temporarily set window.gtag to undefined
       const originalGtag = window.gtag;
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       event({
         action: "test_action",
@@ -499,7 +491,7 @@ describe("gtag.ts Google Analytics utilities", () => {
       process.env.NEXT_PUBLIC_PRODUCTION_GA_ID = "GA-PRODUCTION-ID";
 
       // Remove gtag initially
-      window.gtag = undefined;
+      Object.assign(window, { gtag: undefined });
 
       initGA();
 

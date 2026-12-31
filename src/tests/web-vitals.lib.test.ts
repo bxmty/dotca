@@ -1,8 +1,5 @@
-import {
-  initWebVitals,
-  reportWebVitals,
-  type WebVitalsMetric,
-} from "@/lib/web-vitals";
+import { initWebVitals, reportWebVitals } from "@/lib/web-vitals";
+import type { CLSMetric, FCPMetric, INPMetric, LCPMetric } from "web-vitals";
 
 // Mock the dependencies
 jest.mock("@/lib/gtag", () => ({
@@ -48,7 +45,7 @@ describe("web-vitals.ts web performance tracking", () => {
     } as Response);
 
     // Setup default environment
-    process.env.NODE_ENV = "production";
+    process.env = { ...originalEnv, NODE_ENV: "production" };
     window.history.pushState({}, "", "/");
   });
 
@@ -58,39 +55,21 @@ describe("web-vitals.ts web performance tracking", () => {
   });
 
   describe("web vitals reporting through observers", () => {
-    let reportCallback: (metric: WebVitalsMetric) => void;
-
-    beforeEach(() => {
-      // Capture the callback that gets passed to the observers
-      mockOnCLS.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
-      mockOnFCP.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
-      mockOnINP.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
-      mockOnLCP.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
-      mockOnTTFB.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
-    });
-
     it("reports CLS metric correctly through observer", async () => {
       initWebVitals();
 
-      const clsMetric: WebVitalsMetric = {
+      const clsMetric: CLSMetric = {
         name: "CLS",
         value: 0.1,
         id: "cls-id",
         delta: 0.05,
         rating: "good",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
+      const reportCallback = mockOnCLS.mock.calls[0][0];
       await reportCallback(clsMetric);
 
       expect(mockGaEvent).toHaveBeenCalledWith({
@@ -105,15 +84,18 @@ describe("web-vitals.ts web performance tracking", () => {
     it("reports FCP metric correctly through observer", async () => {
       initWebVitals();
 
-      const fcpMetric: WebVitalsMetric = {
+      const fcpMetric: FCPMetric = {
         name: "FCP",
         value: 1200,
         id: "fcp-id",
         delta: 1200,
         rating: "good",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
+      const reportCallback = mockOnFCP.mock.calls[0][0];
       await reportCallback(fcpMetric);
 
       expect(mockGaEvent).toHaveBeenCalledWith({
@@ -129,15 +111,18 @@ describe("web-vitals.ts web performance tracking", () => {
       window.history.pushState({}, "", "/services/law");
       initWebVitals();
 
-      const lcpMetric: WebVitalsMetric = {
+      const lcpMetric: LCPMetric = {
         name: "LCP",
         value: 2500,
         id: "lcp-id",
         delta: 2500,
         rating: "needs-improvement",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
+      const reportCallback = mockOnLCP.mock.calls[0][0];
       await reportCallback(lcpMetric);
 
       expect(mockGaEvent).toHaveBeenCalledWith({
@@ -161,15 +146,18 @@ describe("web-vitals.ts web performance tracking", () => {
       );
       initWebVitals();
 
-      const inpMetric: WebVitalsMetric = {
+      const inpMetric: INPMetric = {
         name: "INP",
         value: 180,
         id: "inp-id",
         delta: 180,
         rating: "good",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
+      const reportCallback = mockOnINP.mock.calls[0][0];
       await reportCallback(inpMetric);
 
       expect(mockGaEvent).toHaveBeenCalledWith(
@@ -182,15 +170,18 @@ describe("web-vitals.ts web performance tracking", () => {
     it("reports all metrics to API endpoint", async () => {
       initWebVitals();
 
-      const metric: WebVitalsMetric = {
+      const metric: LCPMetric = {
         name: "LCP",
         value: 2500,
         id: "lcp-id",
         delta: 2500,
         rating: "needs-improvement",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
+      const reportCallback = mockOnLCP.mock.calls[0][0];
       await reportCallback(metric);
 
       expect(mockFetch).toHaveBeenCalledWith("/api/analytics/web-vitals", {
@@ -212,20 +203,23 @@ describe("web-vitals.ts web performance tracking", () => {
       mockFetch.mockRejectedValueOnce(new Error("API error"));
 
       // Set to development mode so error gets logged
-      process.env.NODE_ENV = "development";
+      process.env = { ...originalEnv, NODE_ENV: "development" };
 
       const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation();
 
-      const metric: WebVitalsMetric = {
+      const metric: FCPMetric = {
         name: "FCP",
         value: 1200,
         id: "fcp-id",
         delta: 1200,
         rating: "good",
         navigationType: "navigate",
+        entries: [],
+        navigationId: 1,
       };
 
       // Should not throw despite API error
+      const reportCallback = mockOnFCP.mock.calls[0][0];
       await expect(reportCallback(metric)).resolves.not.toThrow();
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
@@ -246,7 +240,9 @@ describe("web-vitals.ts web performance tracking", () => {
         delta: 1200,
         rating: "good",
         navigationType: "navigate",
-      } as WebVitalsMetric);
+        entries: [],
+        navigationId: 1,
+      });
 
       expect(mockGaEvent).not.toHaveBeenCalled();
       expect(mockFetch).toHaveBeenCalled(); // API call should still happen
@@ -277,21 +273,18 @@ describe("web-vitals.ts web performance tracking", () => {
 
   describe("error handling and edge cases", () => {
     it("handles malformed metrics gracefully through observer", async () => {
-      // Set up the observer callback
-      let reportCallback: (metric: WebVitalsMetric) => void;
-      mockOnFCP.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
       initWebVitals();
+      const reportCallback = mockOnFCP.mock.calls[0][0];
 
       const malformedMetric = {
         name: "UNKNOWN",
         value: "invalid",
         id: "test-id",
         delta: "invalid",
-      } as Partial<WebVitalsMetric>;
+      };
 
       // Should not throw despite malformed data
+      // @ts-expect-error -- deliberately malformed metric
       await expect(reportCallback(malformedMetric)).resolves.not.toThrow();
 
       // Should still attempt to send to API
@@ -310,18 +303,15 @@ describe("web-vitals.ts web performance tracking", () => {
     });
 
     it("handles missing metric properties through observer", async () => {
-      // Set up the observer callback
-      let reportCallback: (metric: WebVitalsMetric) => void;
-      mockOnFCP.mockImplementation((callback) => {
-        reportCallback = callback;
-      });
       initWebVitals();
+      const reportCallback = mockOnFCP.mock.calls[0][0];
 
       const incompleteMetric = {
         name: "FCP",
         // missing value, id, delta, etc.
-      } as Partial<WebVitalsMetric>;
+      };
 
+      // @ts-expect-error -- deliberately incomplete metric
       await reportCallback(incompleteMetric);
 
       expect(mockFetch).toHaveBeenCalledWith("/api/analytics/web-vitals", {

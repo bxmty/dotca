@@ -60,9 +60,9 @@ describe("StripeWrapper", () => {
   };
 
   const orderProps = {
-    plan: "Basic",
+    plan: "Basic" as const,
     employeeCount: 5,
-    billingCycle: "monthly",
+    billingCycle: "monthly" as const,
     customer,
     wantsBrief: false,
   };
@@ -223,6 +223,7 @@ describe("StripeWrapper", () => {
         plan="Premium"
         employeeCount={12}
         billingCycle="annual"
+        wantsBrief={false}
         customer={customer}
       >
         {mockChildComponent}

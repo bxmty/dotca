@@ -1478,7 +1478,7 @@ describe("parsePerfGateArguments", () => {
         "--only",
         "desktop-dark:/",
       ]),
-    ).toThrow(/desktop-dark:\/.*mobile-light:\/pricing/s);
+    ).toThrow(/desktop-dark:\/[\s\S]*mobile-light:\/pricing/);
   });
 
   it("should reject a base URL that is not http(s)", () => {
