@@ -186,7 +186,13 @@ function readDetailItems(
 }
 
 function isNetworkRequestItem(value: unknown): value is NetworkRequestItem {
-  return isRecord(value) && typeof value.url === "string";
+  if (!isRecord(value)) return false;
+  const { url, resourceType, transferSize } = value;
+  return (
+    typeof url === "string" &&
+    (resourceType === undefined || typeof resourceType === "string") &&
+    (transferSize === undefined || typeof transferSize === "number")
+  );
 }
 
 // Two views of the same requests:

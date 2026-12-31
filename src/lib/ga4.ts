@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import * as Sentry from "@sentry/nextjs";
 import { resolveGa4Environment, resolveGa4MeasurementId } from "./ga4Cookies";
 import { isRecord } from "@/lib/isRecord";
@@ -122,7 +123,7 @@ export async function sendConversionEvent({
     }
   } catch (error) {
     clearTimeout(timeoutId);
-    const message = `GA4 MP request threw (event "${name}"): ${error instanceof Error ? error.message : String(error)}`;
+    const message = `GA4 MP request threw (event "${name}"): ${getErrorMessage(error)}`;
     console.error(message);
     Sentry.captureMessage(message, "error");
   }

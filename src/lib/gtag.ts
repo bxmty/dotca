@@ -53,7 +53,7 @@ export const initGA = () => {
   // gtag.js only processes `arguments` objects pushed to the dataLayer;
   // pushing a plain array would be silently ignored.
   window.gtag = function () {
-    // eslint-disable-next-line prefer-rest-params
+    // eslint-disable-next-line prefer-rest-params -- gtag.js needs the arguments object itself, not a rest array
     window.dataLayer.push(arguments);
   };
 

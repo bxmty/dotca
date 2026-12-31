@@ -241,6 +241,22 @@ describe("extractRunSample", () => {
     });
   });
 
+  it("should skip a request whose size or type is mistyped", () => {
+    const lighthouseResult = buildLighthouseResult();
+    const { items } = lighthouseResult.audits["network-requests"].details as {
+      items: Array<Record<string, unknown>>;
+    };
+    const url = "https://staging.boximity.ca/extra.css";
+    items.push(
+      { url, resourceType: "Stylesheet", transferSize: "1000" },
+      { url, resourceType: 7, transferSize: 1000 },
+    );
+
+    expect(extractRunSample(lighthouseResult).bytes).toEqual(
+      extractRunSample(buildLighthouseResult()).bytes,
+    );
+  });
+
   it("should keep third-party CSS and fonts in their caps but out of the net total", () => {
     const lighthouseResult = buildLighthouseResult();
     const networkRequests = (

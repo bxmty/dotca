@@ -21,7 +21,7 @@ import {
   omitFieldErrors,
 } from "@/lib/formValidation";
 import type { AddressSuggestion } from "@/lib/nominatim";
-import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 interface FormData {
   companyName: string;
@@ -177,9 +177,7 @@ export default function OnboardingPage() {
       if (!response.ok) {
         // Server copy is shown as sent: it carries its own punctuation.
         setSubmitError(
-          (isRecord(responseData) &&
-            typeof responseData.error === "string" &&
-            responseData.error) ||
+          readReply(responseData).error ||
             `Failed to submit form (Status: ${response.status}). Please try again.`,
         );
         setIsSubmitting(false);

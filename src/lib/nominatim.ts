@@ -1,4 +1,3 @@
-import { isRecord } from "@/lib/isRecord";
 /**
  * Address autocomplete backed by OpenStreetMap's Nominatim search API.
  *
@@ -7,6 +6,8 @@ import { isRecord } from "@/lib/isRecord";
  * The throttle + cache below keep this server (not each visitor) within that limit;
  * per-visitor abuse is capped separately by the API route's rate limiter.
  */
+
+import { isRecord } from "@/lib/isRecord";
 
 const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search";
 const USER_AGENT =
@@ -52,13 +53,21 @@ interface RawNominatimResult {
   address?: RawNominatimAddress;
 }
 
+function isTextRecord(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Object.values(value).every((field) => typeof field === "string")
+  );
+}
+
 function isRawResult(value: unknown): value is RawNominatimResult {
   return (
     isRecord(value) &&
     typeof value.place_id === "number" &&
     typeof value.display_name === "string" &&
     typeof value.lat === "string" &&
-    typeof value.lon === "string"
+    typeof value.lon === "string" &&
+    (value.address === undefined || isTextRecord(value.address))
   );
 }
 
@@ -88,7 +97,7 @@ function normalizeResult(raw: RawNominatimResult): AddressSuggestion {
   const address = raw.address ?? {};
   const addressLine =
     [address.house_number, address.road].filter(Boolean).join(" ") ||
-    raw.display_name.split(",", 1).join("");
+    (raw.display_name.split(",")[0] ?? "");
   const city =
     address.city ||
     address.town ||

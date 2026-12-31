@@ -638,7 +638,7 @@ export function describeNewHireContactFailure(
  * landed (the caveat createIntakeTicket documents for tickets). A rejection,
  * a missing config and a failed existing-contact read created nothing.
  */
-function canHaveCreatedContact(failure: NewHireContactFailure): boolean {
+function isContactPossiblyCreated(failure: NewHireContactFailure): boolean {
   return failure.reason === "unreachable" && failure.code !== "missing_config";
 }
 
@@ -660,7 +660,7 @@ export function describeNewHireContactOutcome(
       return `possible existing #${result.contact.id} (not created or changed)`;
     default:
       return `${
-        canHaveCreatedContact(result.failure)
+        isContactPossiblyCreated(result.failure)
           ? "may not have been created"
           : "not created"
       } (${describeNewHireContactFailure(result.failure)})`;
@@ -677,7 +677,7 @@ function describeNewHireContact(result: CreateNewHireContactResult): string {
     case "existing":
       return `possible existing contact #${result.contact.id} ${result.contact.url}. No contact was created or changed.`;
     default:
-      return canHaveCreatedContact(result.failure)
+      return isContactPossiblyCreated(result.failure)
         ? "may not have been created. A Boximity technician will check the organization’s contacts before adding one."
         : "not created. A Boximity technician will add it manually.";
   }
@@ -1046,7 +1046,7 @@ async function postNewHireContact(
  * timeout to itself.
  *
  * A create that times out or loses its connection reads as not created
- * although Syncro may still create the contact: see canHaveCreatedContact.
+ * although Syncro may still create the contact: see isContactPossiblyCreated.
  */
 export async function createNewHireContact(
   contactRequest: NewHireContactRequest,

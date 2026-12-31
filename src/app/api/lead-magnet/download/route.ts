@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import type { Buffer } from "node:buffer";
 import fs from "fs";
 import path from "path";
@@ -75,7 +76,7 @@ export function GET(request: Request): Response {
   try {
     verification = verifyLeadMagnetToken({ slug, token });
   } catch (error) {
-    const detail = `Lead magnet download unavailable: ${error instanceof Error ? error.message : String(error)}`;
+    const detail = `Lead magnet download unavailable: ${getErrorMessage(error)}`;
     console.error(detail);
     Sentry.captureMessage(detail, "error");
     return Response.json(

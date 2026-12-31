@@ -24,6 +24,18 @@ export function getSelectedAnswer(
     : undefined;
 }
 
+// For answers already known to be complete, so a miss here is a bug.
+export function requireSelectedAnswer(
+  question: QuizQuestion,
+  answers: Record<string, unknown>,
+): QuizAnswer {
+  const answer = getSelectedAnswer(question, answers);
+  if (!answer) {
+    throw new Error(`Missing or invalid answer for question "${question.id}"`);
+  }
+  return answer;
+}
+
 /** Whether scoreQuizAnswers can score these: a real answer to every question. */
 export function hasAnswerToEveryQuestion({
   config,
@@ -60,12 +72,7 @@ export function scoreQuizAnswers({
   const riskCategories: string[] = [];
 
   for (const question of questions) {
-    const answer = getSelectedAnswer(question, answers);
-    if (!answer) {
-      throw new Error(
-        `Missing or invalid answer for question "${question.id}"`,
-      );
-    }
+    const answer = requireSelectedAnswer(question, answers);
     score += answer.points;
     maxScore += Math.max(...question.answers.map((option) => option.points));
     if (answer.risk && !riskCategories.includes(question.category)) {

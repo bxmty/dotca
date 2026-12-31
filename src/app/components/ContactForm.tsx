@@ -11,7 +11,7 @@ import {
   isEmailAddress,
 } from "../../lib/formValidation";
 import { TEXT_LINK_CLASS_NAME } from "./TextLink";
-import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 interface ContactFormProps {
   className?: string;
@@ -104,14 +104,14 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
       });
 
       const responseData: unknown = await response.json().catch(() => null);
-      const reply = isRecord(responseData) ? responseData : {};
+      const reply = readReply(responseData);
 
       if (!response.ok) {
         // Server copy is shown as sent: it carries its own punctuation.
         setSubmitStatus({
           type: "error",
           message:
-            (typeof reply.error === "string" && reply.error) ||
+            reply.error ||
             `Failed to submit form (Status: ${response.status}). Please try again.`,
         });
         setIsSubmitting(false);
@@ -119,7 +119,7 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
       }
 
       // Handle custom success message if provided by the API
-      if (typeof reply.message === "string" && reply.message) {
+      if (reply.message) {
         setSubmitStatus({
           type: "success",
           message: reply.message,

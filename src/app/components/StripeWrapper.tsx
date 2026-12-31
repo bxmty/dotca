@@ -14,9 +14,7 @@ import { parseGa4CookieIds } from "../../lib/ga4Cookies";
 import { getStripeAppearance, STRIPE_FONTS } from "../../lib/stripeAppearance";
 import { useColorScheme } from "../../lib/useColorScheme";
 import StatusNote from "./StatusNote";
-import { isRecord } from "@/lib/isRecord";
-
-export type { CheckoutCustomer };
+import { readReply } from "@/lib/readReply";
 
 interface StripeWrapperProps {
   children: ReactNode;
@@ -83,22 +81,17 @@ export default function StripeWrapper({
           body: JSON.stringify(payload),
         });
 
-        const data: unknown = await response.json().catch(() => null);
-        const reply = isRecord(data) ? data : {};
+        const responseData: unknown = await response.json().catch(() => null);
+        const reply = readReply(responseData);
 
-        if (
-          !response.ok ||
-          reply.error ||
-          typeof reply.clientSecret !== "string"
-        ) {
-          setError(
-            (typeof reply.error === "string" && reply.error) ||
-              INIT_FAILED_MESSAGE,
-          );
+        if (!response.ok || !responseData || reply.fields.error) {
+          setError(reply.error || INIT_FAILED_MESSAGE);
           return;
         }
 
-        setClientSecret(reply.clientSecret);
+        // Without a secret, the "refresh the page" note below shows
+        const { clientSecret: secret } = reply.fields;
+        setClientSecret(typeof secret === "string" ? secret : "");
       } catch (err) {
         console.error("Payment initialization error:", err);
         setError(INIT_FAILED_MESSAGE);

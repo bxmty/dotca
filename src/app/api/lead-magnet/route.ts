@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getLeadMagnetBySlug } from "@/lib/lead-magnets";
@@ -118,9 +119,9 @@ export async function POST(request: Request) {
     try {
       token = signLeadMagnetToken({ slug: magnet.slug, email });
     } catch (error) {
-      const detail = `Lead magnet download link unavailable (${magnet.slug}): ${
-        error instanceof Error ? error.message : String(error)
-      }`;
+      const detail = `Lead magnet download link unavailable (${magnet.slug}): ${getErrorMessage(
+        error,
+      )}`;
       console.error(detail);
       Sentry.captureMessage(detail, "error");
       return NextResponse.json(

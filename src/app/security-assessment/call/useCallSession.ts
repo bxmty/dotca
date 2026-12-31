@@ -10,7 +10,7 @@ import {
   type CallState,
 } from "./callState";
 import { clearStoredCall, readStoredCall, storeCall } from "./callStorage";
-import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 const SAVE_ERROR_MESSAGE = "The call didn’t save. Please try again.";
 const SESSION_ENDED_MESSAGE =
@@ -33,11 +33,9 @@ async function postCall(body: unknown): Promise<CallPostOutcome> {
     const responseBody: unknown = await response
       .json()
       .catch(() => ({ error: SAVE_ERROR_MESSAGE }));
-    const reply = isRecord(responseBody) ? responseBody : {};
-    if (response.ok && "success" in reply) return { isSaved: true };
-    return failWith(
-      typeof reply.error === "string" ? reply.error : SAVE_ERROR_MESSAGE,
-    );
+    const reply = readReply(responseBody);
+    if (response.ok && "success" in reply.fields) return { isSaved: true };
+    return failWith(reply.error ?? SAVE_ERROR_MESSAGE);
   } catch {
     return failWith(SAVE_ERROR_MESSAGE);
   }
