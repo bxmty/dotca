@@ -149,7 +149,7 @@ describe("searchAddresses", () => {
     ["village", { village: "Ancaster" }],
     ["hamlet", { hamlet: "Cataraqui" }],
     ["municipality", { municipality: "Markham" }],
-  ])("normalizes the %s address field", async (fieldName, addressOverride) => {
+  ])("normalizes the %s address field", async (_fieldName, addressOverride) => {
     (global.fetch as jest.Mock).mockReturnValueOnce(
       mockResponse([
         rawResult({
@@ -176,7 +176,7 @@ describe("searchAddresses", () => {
     ["state", { state: "Ontario" }],
     ["province", { province: "Quebec" }],
     ["region", { region: "Nunavut" }],
-  ])("normalizes the %s address field", async (fieldName, addressOverride) => {
+  ])("normalizes the %s address field", async (_fieldName, addressOverride) => {
     (global.fetch as jest.Mock).mockReturnValueOnce(
       mockResponse([
         rawResult({

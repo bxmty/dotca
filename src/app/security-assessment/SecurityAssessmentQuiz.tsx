@@ -27,6 +27,8 @@ import {
 import {
   getQuestionsForSegment,
   getSectionFraction,
+  getCategory,
+  getSection,
   getSectionKeysForSegment,
 } from "@/lib/security-assessment/validateQuizConfig";
 import { scoreQuizAnswers } from "@/lib/security-assessment/scoreQuizAnswers";
@@ -117,14 +119,15 @@ export default function SecurityAssessmentQuiz({
   );
 
   const sectionStepTitles = sectionKeys.map(
-    (sectionKey) => config.sections[sectionKey].label,
+    (sectionKey) => getSection(config, sectionKey).label,
   );
 
   const currentQuestion = questions[questionIndex];
-  const currentSectionKey = currentQuestion
-    ? config.categories[currentQuestion.category].section
-    : sectionKeys[0];
-  const currentSectionStep = sectionKeys.indexOf(currentSectionKey) + 1 || 1;
+  const currentSectionStep = currentQuestion
+    ? sectionKeys.indexOf(
+        getCategory(config, currentQuestion.category).section,
+      ) + 1 || 1
+    : 1;
 
   const segmentOptions = QUIZ_SEGMENTS.map((segmentKey) => ({
     value: segmentKey,
@@ -135,7 +138,8 @@ export default function SecurityAssessmentQuiz({
   const goToSectionStep = (step: number) => {
     const sectionKey = sectionKeys[step - 1];
     const targetIndex = questions.findIndex(
-      (question) => config.categories[question.category].section === sectionKey,
+      (question) =>
+        getCategory(config, question.category).section === sectionKey,
     );
     if (targetIndex >= 0) {
       setQuestionIndex(targetIndex);
@@ -540,7 +544,7 @@ export default function SecurityAssessmentQuiz({
           className="grid gap-6 motion-safe:animate-rise"
         >
           <QuestionHeader
-            categoryLabel={config.categories[currentQuestion.category].label}
+            categoryLabel={getCategory(config, currentQuestion.category).label}
             position={questionIndex + 1}
             total={questions.length}
             headingId={SCREEN_HEADING_ID}

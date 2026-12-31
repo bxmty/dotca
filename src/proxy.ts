@@ -50,7 +50,11 @@ export function proxy(request: NextRequest) {
   if (linkTokens.length === 0) return NextResponse.next();
 
   const [token] = linkTokens;
-  if (linkTokens.length > 1 || readSdrName(token) === undefined) {
+  if (
+    token === undefined ||
+    linkTokens.length > 1 ||
+    readSdrName(token) === undefined
+  ) {
     return new NextResponse(NOT_FOUND_PAGE, {
       status: 404,
       headers: HTML_HEADERS,

@@ -5,9 +5,11 @@ import { parseGa4CookieIds, sendConversionEvent } from "@/lib/ga4";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 import { subscribeToMonthlyBrief } from "@/lib/resend-optin";
 import {
+  getCategory,
   getQuestionsWithFieldLabels,
   isQuizSegment,
   loadQuizConfig,
+  getSelectedAnswer,
   scoreQuizAnswers,
   type QuizSegment,
 } from "@/lib/security-assessment";
@@ -102,11 +104,12 @@ export async function POST(request: Request) {
       segment,
     )) {
       // Scoring succeeded, so every question has a valid answer index.
-      questionFields[fieldLabel] = question.answers[answers[question.id]].text;
+      questionFields[fieldLabel] =
+        getSelectedAnswer(question, answers)?.text ?? "";
     }
 
     const weakAreaLabels = result.riskCategories.map(
-      (categoryKey) => config.categories[categoryKey].label,
+      (categoryKey) => getCategory(config, categoryKey).label,
     );
 
     const isHighIntent =

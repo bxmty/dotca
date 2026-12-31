@@ -19,11 +19,15 @@ export function calculateMedian(values: number[]): number {
     throw new Error("Cannot calculate the median of an empty sample");
   }
   const sortedValues = [...values].sort((left, right) => left - right);
-  const middleIndex = Math.floor(sortedValues.length / 2);
-  if (sortedValues.length % 2 === 1) {
-    return sortedValues[middleIndex];
-  }
-  return (sortedValues[middleIndex - 1] + sortedValues[middleIndex]) / 2;
+  // One value for an odd-sized sample, the middle two for an even one.
+  const middleValues = sortedValues.slice(
+    Math.ceil(sortedValues.length / 2) - 1,
+    Math.floor(sortedValues.length / 2) + 1,
+  );
+  return (
+    middleValues.reduce((total, value) => total + value, 0) /
+    middleValues.length
+  );
 }
 
 /** Computed background colours read from the page after a dark-mode run. */

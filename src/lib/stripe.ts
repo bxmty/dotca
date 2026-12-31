@@ -71,10 +71,11 @@ async function fetchPriceIdByLookupKey(lookupKey: string): Promise<string> {
     active: true,
     limit: 1,
   });
-  if (data.length === 0) {
+  const [price] = data;
+  if (!price) {
     throw new MissingStripePriceError(lookupKey);
   }
-  return data[0].id;
+  return price.id;
 }
 
 /**

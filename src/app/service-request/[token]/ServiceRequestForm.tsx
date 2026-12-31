@@ -65,7 +65,10 @@ const getFieldId = (key: string) => `service-request-${key}`;
 
 /** The field table split into its labelled sections, in form order. */
 function groupBySection(specs: readonly ServiceRequestFieldSpec[]) {
-  const sections: { name: string; specs: ServiceRequestFieldSpec[] }[] = [];
+  const sections: {
+    name: string;
+    specs: [ServiceRequestFieldSpec, ...ServiceRequestFieldSpec[]];
+  }[] = [];
   for (const spec of specs) {
     const current = sections.at(-1);
     if (current?.name === spec.section) {

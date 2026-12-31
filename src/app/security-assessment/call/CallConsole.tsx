@@ -80,8 +80,12 @@ export default function CallConsole({
         onStepSelect={
           isCallLocked(state)
             ? undefined
-            : (step) =>
-                dispatch({ type: "goToSection", name: SECTIONS[step - 1].name })
+            : (step) => {
+                const section = SECTIONS[step - 1];
+                if (section) {
+                  dispatch({ type: "goToSection", name: section.name });
+                }
+              }
         }
       />
       <CurrentScreen

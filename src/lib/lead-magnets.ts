@@ -46,14 +46,19 @@ const ASSET_CONTENT_TYPES: Record<string, string> = {
 
 /** Content-Type for an asset filename the loader has already validated. */
 export function getAssetContentType(file: string): string {
-  return ASSET_CONTENT_TYPES[path.extname(file).slice(1)];
+  return (
+    ASSET_CONTENT_TYPES[path.extname(file).slice(1)] ??
+    "application/octet-stream"
+  );
 }
 
 export function isLeadMagnetSlug(slug: string): boolean {
   return SLUG_PATTERN.test(slug);
 }
 
-function isValidAssetList(assets: unknown): assets is LeadMagnetAsset[] {
+function isValidAssetList(
+  assets: unknown,
+): assets is [LeadMagnetAsset, ...LeadMagnetAsset[]] {
   if (!Array.isArray(assets) || assets.length === 0) return false;
   const files = assets.map((asset) => asset?.file);
   return (

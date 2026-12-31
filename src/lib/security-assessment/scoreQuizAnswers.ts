@@ -1,6 +1,8 @@
 import {
   QUIZ_SEGMENTS,
+  type QuizAnswer,
   type QuizConfig,
+  type QuizQuestion,
   type QuizResult,
   type QuizSegment,
   type RiskTier,
@@ -9,6 +11,17 @@ import { getQuestionsForSegment } from "./validateQuizConfig";
 
 export function isQuizSegment(value: unknown): value is QuizSegment {
   return QUIZ_SEGMENTS.includes(value as QuizSegment);
+}
+
+/** The answer picked for a question, or undefined when missing or invalid. */
+export function getSelectedAnswer(
+  question: QuizQuestion,
+  answers: Record<string, number>,
+): QuizAnswer | undefined {
+  const answerIndex = answers[question.id];
+  return typeof answerIndex === "number"
+    ? question.answers[answerIndex]
+    : undefined;
 }
 
 /** Whether scoreQuizAnswers can score these: a real answer to every question. */
@@ -22,7 +35,7 @@ export function hasAnswerToEveryQuestion({
   answers: Record<string, number>;
 }): boolean {
   return getQuestionsForSegment(config, segment).every(
-    ({ id, answers: options }) => options[answers[id]] !== undefined,
+    (question) => getSelectedAnswer(question, answers) !== undefined,
   );
 }
 
@@ -47,11 +60,7 @@ export function scoreQuizAnswers({
   const riskCategories: string[] = [];
 
   for (const question of questions) {
-    const answerIndex = answers[question.id];
-    const answer =
-      typeof answerIndex === "number"
-        ? question.answers[answerIndex]
-        : undefined;
+    const answer = getSelectedAnswer(question, answers);
     if (!answer) {
       throw new Error(
         `Missing or invalid answer for question "${question.id}"`,

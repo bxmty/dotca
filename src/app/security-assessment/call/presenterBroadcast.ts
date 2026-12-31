@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import {
+  getCategory,
   getQuestionsForSegment,
+  getSection,
   getSectionFraction,
   getSectionKeysForSegment,
 } from "@/lib/security-assessment/validateQuizConfig";
@@ -104,17 +106,17 @@ export function projectPresenterScreen(
   if (question && screen.name === "posture") {
     const questions = getQuestionsForSegment(config, segment);
     const sectionKeys = getSectionKeysForSegment(config, segment);
-    const section = config.categories[question.category].section;
+    const section = getCategory(config, question.category).section;
     return {
       view: "posture",
       questionId: question.id,
       text: question.text,
       answers: question.answers.map((answer) => answer.text),
       selectedIndex: state.answers[question.id] ?? null,
-      categoryLabel: config.categories[question.category].label,
+      categoryLabel: getCategory(config, question.category).label,
       position: screen.index + 1,
       total: questions.length,
-      sections: sectionKeys.map((key) => config.sections[key].label),
+      sections: sectionKeys.map((key) => getSection(config, key).label),
       currentSection: sectionKeys.indexOf(section) + 1,
       sectionFraction: getSectionFraction(config, segment, question),
     };

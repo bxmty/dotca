@@ -153,7 +153,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      downloadUrl: downloads[0].url,
+      downloadUrl: downloads[0]?.url,
       downloads,
     });
   } catch (error) {

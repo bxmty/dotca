@@ -310,7 +310,7 @@ const DATE_TIME_PATTERN = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2})?$/;
 function isCalendarDate(value: string): boolean {
   const match = DATE_PATTERN.exec(value);
   if (!match) return false;
-  const [year, month, day] = match.slice(1).map(Number);
+  const [year = NaN, month = NaN, day = NaN] = match.slice(1).map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   // Date rolls an impossible day into a neighbouring month (Feb 30 → Mar 2,
   // Feb 00 → Jan 31), so a date that kept its month is a real one
@@ -320,7 +320,7 @@ function isCalendarDate(value: string): boolean {
 /** A datetime-local value: YYYY-MM-DDTHH:mm, seconds optional. */
 function isLocalDateTime(value: string): boolean {
   const match = DATE_TIME_PATTERN.exec(value);
-  if (!match || !isCalendarDate(match[1])) return false;
+  if (!match?.[1] || !isCalendarDate(match[1])) return false;
   return Number(match[2]) < 24 && Number(match[3]) < 60;
 }
 
@@ -404,8 +404,8 @@ export function validateServiceRequest(
   if (
     mode === "joiner" &&
     fieldErrors.newHirePersonalEmail === undefined &&
-    cleanedFields.newHirePersonalEmail.toLowerCase() ===
-      cleanedFields.requesterEmail.toLowerCase()
+    cleanedFields.newHirePersonalEmail?.toLowerCase() ===
+      cleanedFields.requesterEmail?.toLowerCase()
   ) {
     fieldErrors.newHirePersonalEmail = NEW_HIRE_OWN_EMAIL_MESSAGE;
   }
@@ -452,7 +452,7 @@ function readFieldValue(
   spec: ServiceRequestFieldSpec,
 ): string {
   const values: Record<string, string> = { ...request.fields };
-  const value = values[spec.key];
+  const value = values[spec.key] ?? "";
   if (spec.kind === "choice") {
     return spec.choices?.find((choice) => choice.value === value)?.label ?? "";
   }
