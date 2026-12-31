@@ -23,7 +23,7 @@
     "test:e2e:ui": "playwright test --ui",
     "perf:gate": "node scripts/perf-gate.ts",
     "pre-commit:install": "pre-commit install",
-    "pre-commit:run": "pre-commit run --all-files"
+    "pre-commit:run": "pre-commit run --all-files && pre-commit run --all-files --hook-stage pre-push"
   },
   "dependencies": {
     "@sentry/nextjs": "11.20.0",
