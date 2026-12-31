@@ -23,7 +23,7 @@ import {
 } from "@/lib/syncro";
 import {
   sendWebmasterNotification,
-  type SubmitterAuthorization,
+  type RequesterAuthorization,
 } from "@/lib/notify";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 import {
@@ -71,7 +71,7 @@ function respondUnavailable() {
 async function notifyWebmaster(
   serviceRequest: ServiceRequest,
   organization: IntakeOrganization,
-  authorization: SubmitterAuthorization,
+  authorization: RequesterAuthorization,
   contactResult?: CreateNewHireContactResult,
 ): Promise<boolean> {
   try {
