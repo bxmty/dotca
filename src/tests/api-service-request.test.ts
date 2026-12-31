@@ -96,7 +96,7 @@ async function expectResponse(
   expect(await response.json()).toEqual(body);
 }
 
-/** Nothing a submitter typed, the token or the client may reach Sentry. */
+/** Nothing a Requester typed, the token or the client may reach Sentry. */
 function expectNoSubmissionInSentry() {
   for (const [detail] of mockCaptureMessage.mock.calls) {
     for (const value of [
