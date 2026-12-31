@@ -13,7 +13,7 @@ import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_PHONE_TEL_HREF,
 } from "@/lib/company-phone";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Managed IT That Connects Your Business",

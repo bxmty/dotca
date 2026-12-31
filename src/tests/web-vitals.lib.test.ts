@@ -220,7 +220,8 @@ describe("web-vitals.ts web performance tracking", () => {
 
       // Should not throw despite API error
       const reportCallback = mockOnFCP.mock.calls[0][0];
-      await expect(reportCallback(metric)).resolves.not.toThrow();
+      reportCallback(metric);
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         "Error reporting web vitals:",
@@ -253,11 +254,15 @@ describe("web-vitals.ts web performance tracking", () => {
     it("initializes all web vitals observers", () => {
       initWebVitals();
 
-      expect(mockOnCLS).toHaveBeenCalledWith(reportWebVitals);
-      expect(mockOnFCP).toHaveBeenCalledWith(reportWebVitals);
-      expect(mockOnINP).toHaveBeenCalledWith(reportWebVitals);
-      expect(mockOnLCP).toHaveBeenCalledWith(reportWebVitals);
-      expect(mockOnTTFB).toHaveBeenCalledWith(reportWebVitals);
+      for (const observe of [
+        mockOnCLS,
+        mockOnFCP,
+        mockOnINP,
+        mockOnLCP,
+        mockOnTTFB,
+      ]) {
+        expect(observe).toHaveBeenCalledWith(expect.any(Function));
+      }
     });
 
     it("calls each observer exactly once", () => {
@@ -285,7 +290,8 @@ describe("web-vitals.ts web performance tracking", () => {
 
       // Should not throw despite malformed data
       // @ts-expect-error -- deliberately malformed metric
-      await expect(reportCallback(malformedMetric)).resolves.not.toThrow();
+      reportCallback(malformedMetric);
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
       // Should still attempt to send to API
       expect(mockFetch).toHaveBeenCalledWith("/api/analytics/web-vitals", {

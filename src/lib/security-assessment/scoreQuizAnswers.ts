@@ -10,13 +10,13 @@ import {
 import { getQuestionsForSegment } from "./validateQuizConfig";
 
 export function isQuizSegment(value: unknown): value is QuizSegment {
-  return QUIZ_SEGMENTS.includes(value as QuizSegment);
+  return QUIZ_SEGMENTS.some((segment) => segment === value);
 }
 
 /** The answer picked for a question, or undefined when missing or invalid. */
 export function getSelectedAnswer(
   question: QuizQuestion,
-  answers: Record<string, number>,
+  answers: Record<string, unknown>,
 ): QuizAnswer | undefined {
   const answerIndex = answers[question.id];
   return typeof answerIndex === "number"
@@ -32,7 +32,7 @@ export function hasAnswerToEveryQuestion({
 }: {
   config: QuizConfig;
   segment: QuizSegment;
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
 }): boolean {
   return getQuestionsForSegment(config, segment).every(
     (question) => getSelectedAnswer(question, answers) !== undefined,
@@ -51,7 +51,7 @@ export function scoreQuizAnswers({
 }: {
   config: QuizConfig;
   segment: QuizSegment;
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
 }): QuizResult {
   const questions = getQuestionsForSegment(config, segment);
 

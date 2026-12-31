@@ -1,7 +1,7 @@
 import {
   useState,
   type Dispatch,
-  type FormEvent,
+  type SubmitEvent,
   type ReactNode,
   type Ref,
 } from "react";
@@ -169,7 +169,7 @@ function ProspectField({
 function DetailsScreen({ state, dispatch, headingRef }: ScreenProps) {
   const [errors, setErrors] = useState<LeadFieldErrors>({});
 
-  const handleDetailsSubmit = (submitEvent: FormEvent<HTMLFormElement>) => {
+  const handleDetailsSubmit = (submitEvent: SubmitEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
     const nextErrors = validateLeadFields(
       state.lead,

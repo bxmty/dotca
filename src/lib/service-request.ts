@@ -427,6 +427,7 @@ export function validateServiceRequest(
 
   return {
     ok: true,
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the loop above filled every field the mode specifies
     request: { mode, fields: cleanedFields } as unknown as ServiceRequest,
   };
 }

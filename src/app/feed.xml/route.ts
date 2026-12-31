@@ -13,7 +13,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export async function GET() {
+export function GET() {
   const posts = getBlogPostSummaries();
 
   const items = posts

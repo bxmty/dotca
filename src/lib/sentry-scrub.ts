@@ -94,6 +94,7 @@ function dropRequestBody(payload: unknown): unknown {
  */
 export function scrubLinkTokens<T>(value: T): T {
   const scrubbed = scrubValue(value);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- scrubbing only rewrites strings and drops request body keys, so the shape is kept
   return (
     hasIntakeSubmissionMention(scrubbed) ? dropRequestBody(scrubbed) : scrubbed
   ) as T;

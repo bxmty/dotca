@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { resolveGa4Environment, resolveGa4MeasurementId } from "./ga4Cookies";
+import { isRecord } from "@/lib/isRecord";
 
 /**
  * Server-side GA4 Measurement Protocol sender.
@@ -108,10 +109,12 @@ export async function sendConversionEvent({
     }
 
     if (environment !== "production") {
-      const body = (await response.json().catch(() => null)) as {
-        validationMessages?: unknown[];
-      } | null;
-      if (body?.validationMessages && body.validationMessages.length > 0) {
+      const body: unknown = await response.json().catch(() => null);
+      if (
+        isRecord(body) &&
+        Array.isArray(body.validationMessages) &&
+        body.validationMessages.length > 0
+      ) {
         const message = `GA4 MP validation errors for "${name}": ${JSON.stringify(body.validationMessages)}`;
         console.error(message);
         Sentry.captureMessage(message, "error");

@@ -248,6 +248,22 @@ describe("searchAddresses", () => {
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("drops results that are not in Nominatim's shape", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(
+      mockResponse([null, { display_name: 1 }, rawResult()]),
+    );
+
+    await expect(searchAddresses("123 Main")).resolves.toHaveLength(1);
+  });
+
+  it("rejects a body that is not a list", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(mockResponse({}));
+
+    await expect(searchAddresses("123 Main")).rejects.toThrow(
+      "unexpected body",
+    );
+  });
+
   it("caches repeat queries and skips a second fetch", async () => {
     (global.fetch as jest.Mock).mockReturnValue(mockResponse([rawResult()]));
 

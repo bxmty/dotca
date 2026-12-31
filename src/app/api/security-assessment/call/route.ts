@@ -85,7 +85,7 @@ function buildPostureFields({
   notes,
   labelledQuestions,
 }: {
-  answers: Record<string, number>;
+  answers: Record<string, unknown>;
   notes: Record<string, unknown>;
   labelledQuestions: ReturnType<typeof getQuestionsWithFieldLabels>;
 }): Record<string, string> {
@@ -150,10 +150,11 @@ function buildDiscoveryFields(
   const inCallOrder = DISCOVERY_GROUPS.flatMap((group) =>
     getDiscoveryQuestions({ discovery: questions }, group),
   );
-  return Object.assign(
-    {},
-    ...inCallOrder.map((question) =>
-      buildDiscoveryAnswerFields(question, answers[question.id]),
+  return Object.fromEntries(
+    inCallOrder.flatMap((question) =>
+      Object.entries(
+        buildDiscoveryAnswerFields(question, answers[question.id]),
+      ),
     ),
   );
 }
@@ -182,9 +183,7 @@ function buildCallLead(body: unknown, sdrName: string): LeadDetails {
   const company = readRequiredText(submission.company, "Company");
 
   const config = loadQuizConfig();
-  const answers = (
-    isRecord(submission.answers) ? submission.answers : {}
-  ) as Record<string, number>;
+  const answers = isRecord(submission.answers) ? submission.answers : {};
   const result = scoreSubmittedAnswers({ config, segment, answers });
 
   const postureFields = buildPostureFields({

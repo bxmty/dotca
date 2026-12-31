@@ -156,7 +156,7 @@ async function readJson(response: Response): Promise<unknown> {
 
 function readErrorMessage(body: unknown): string | undefined {
   if (!isRecord(body)) return undefined;
-  const { message, error, errors } = body as Record<string, unknown>;
+  const { message, error, errors } = body;
   const raw = message ?? error ?? errors;
   if (typeof raw === "string") return raw;
   if (Array.isArray(raw)) return raw.map(String).join("; ");
@@ -322,10 +322,11 @@ async function fetchSyncroListPages({
       return { ok: false, detail: "network_error" };
     }
     const pageBody = isRecord(body) ? body : {};
-    const pageRecords = pageBody[listKey];
-    if (!Array.isArray(pageRecords)) {
+    const listed = pageBody[listKey];
+    if (!Array.isArray(listed)) {
       return { ok: false, detail: "invalid_response" };
     }
+    const pageRecords: unknown[] = listed;
     records.push(...pageRecords);
 
     // The list ends at an empty page, or at the last page Syncro counts.

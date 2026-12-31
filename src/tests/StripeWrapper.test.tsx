@@ -278,6 +278,19 @@ describe("StripeWrapper", () => {
     });
   });
 
+  it("displays an error when a 200 carries no client secret", async () => {
+    global.fetch = jest.fn().mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({}),
+    } as unknown as Response);
+
+    render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
+
+    expect(
+      await screen.findByText("Something went wrong!"),
+    ).toBeInTheDocument();
+  });
+
   it.each([
     [
       "the request never arrives",

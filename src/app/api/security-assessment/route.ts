@@ -14,6 +14,7 @@ import {
   type QuizSegment,
 } from "@/lib/security-assessment";
 import { SERVICE_UNAVAILABLE_MESSAGE } from "@/lib/service-unavailable";
+import { isRecord } from "@/lib/isRecord";
 
 /**
  * Lead delivery for the security assessment: the name, email and company
@@ -33,11 +34,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const data = body as Record<string, unknown>;
+    const data: Record<string, unknown> = isRecord(body) ? body : {};
 
     // Honeypot: the "website" field is hidden from humans. A filled value
     // means a bot — return success and record nothing.
-    if (typeof data?.website === "string" && data.website.trim() !== "") {
+    if (typeof data.website === "string" && data.website.trim() !== "") {
       return NextResponse.json({ success: true });
     }
 
@@ -48,13 +49,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isQuizSegment(data?.segment)) {
+    if (!isQuizSegment(data.segment)) {
       return NextResponse.json(
         { error: "Unknown business size segment" },
         { status: 400 },
       );
     }
-    // A null body has no segment, so `data` is a real object from here on.
     const segment: QuizSegment = data.segment;
 
     const name = typeof data.name === "string" ? data.name.trim() : "";
@@ -82,11 +82,7 @@ export async function POST(request: Request) {
     }
 
     const config = loadQuizConfig();
-    const answers =
-      // Stryker disable next-line ConditionalExpression,LogicalOperator: a non-object makes scoreQuizAnswers throw below, the same 400 that {} gives
-      typeof data.answers === "object" && data.answers !== null
-        ? (data.answers as Record<string, number>)
-        : {};
+    const answers = isRecord(data.answers) ? data.answers : {};
 
     let result;
     try {

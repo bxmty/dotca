@@ -6,5 +6,5 @@ export const contentType = OG_IMAGE_CONTENT_TYPE;
 export const alt = `${metadata.title} - Boximity MSP`;
 
 export default function Image() {
-  return renderOgImage({ eyebrow: "PRICING", title: String(metadata.title) });
+  return renderOgImage({ eyebrow: "PRICING", title: metadata.title });
 }
