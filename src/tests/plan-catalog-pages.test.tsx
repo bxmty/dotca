@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import CheckoutPage from "@/app/checkout/page";

@@ -15,7 +15,7 @@ function setEnv(values: Record<string, string>) {
     ...originalEnv,
     SDR_LINK_SIGNING_SECRET: "s".repeat(64),
     ...values,
-  } as NodeJS.ProcessEnv;
+  };
 }
 
 function open(search: string) {
@@ -30,7 +30,7 @@ describe("SDR link proxy", () => {
     process.env = originalEnv;
   });
 
-  it("stores a valid token in a strict, httpOnly, secure session cookie", async () => {
+  it("stores a valid token in a strict, httpOnly, secure session cookie", () => {
     const t = signSdrToken({ name: "Alex Doe" });
 
     const response = open(`?t=${t}`);

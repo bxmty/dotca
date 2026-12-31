@@ -1,10 +1,11 @@
+import type * as SyncroLib from "@/lib/syncro";
 const mockCaptureMessage = jest.fn();
 
 jest.mock("@sentry/nextjs", () => ({
   captureMessage: (...args: unknown[]) => mockCaptureMessage(...args),
 }));
 
-type SyncroModule = typeof import("@/lib/syncro");
+type SyncroModule = typeof SyncroLib;
 
 type SyncroReply = { status: number; body?: unknown } | Error;
 
@@ -31,7 +32,7 @@ const customersPage = {
 function loadSyncro(): SyncroModule {
   let syncro!: SyncroModule;
   jest.isolateModules(() => {
-    syncro = require("@/lib/syncro");
+    syncro = jest.requireActual<SyncroModule>("@/lib/syncro");
   });
   return syncro;
 }
@@ -1051,7 +1052,7 @@ describe("createIntakeTicket", () => {
       string,
       RequestInit,
     ];
-    return { url, init, body: JSON.parse(String(init.body)) };
+    return { url, init, body: JSON.parse(init.body as string) };
   }
 
   it("creates a New Onboarding/Offboarding ticket for the organization and contact, with a public emailed comment", async () => {
@@ -1236,7 +1237,7 @@ describe("createNewHireContact", () => {
   ): { url: string; body: Record<string, unknown> }[] {
     return (fetchMock.mock.calls as unknown as [string, RequestInit][])
       .filter(([, init]) => init.method === "POST")
-      .map(([url, init]) => ({ url, body: JSON.parse(String(init.body)) }));
+      .map(([url, init]) => ({ url, body: JSON.parse(init.body as string) }));
   }
 
   it("creates the contact under the organization with the personal email in email until a work address replaces it", async () => {

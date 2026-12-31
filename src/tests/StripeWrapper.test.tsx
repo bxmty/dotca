@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import StripeWrapper, {
@@ -72,7 +72,7 @@ describe("StripeWrapper", () => {
     return JSON.parse(init.body);
   }
 
-  it("renders loading state initially", async () => {
+  it("renders loading state initially", () => {
     // Mock fetch to delay response
     global.fetch = jest.fn(
       () =>
@@ -97,7 +97,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -132,7 +132,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(
       <StripeWrapper {...orderProps} wantsBrief>
@@ -155,7 +155,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -177,7 +177,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -196,7 +196,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -216,7 +216,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ clientSecret: "test_secret" }),
-    } as unknown as Response);
+    });
 
     render(
       <StripeWrapper
@@ -249,7 +249,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: false,
       json: () => Promise.resolve({ error: "API error occurred" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -265,7 +265,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ error: "Payment initialization failed" }),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -282,7 +282,7 @@ describe("StripeWrapper", () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({}),
-    } as unknown as Response);
+    });
 
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
@@ -332,15 +332,15 @@ describe("StripeWrapper", () => {
 
   describe("appearance", () => {
     const originalMatchMedia = window.matchMedia;
-    let prefersDark: boolean;
+    let isDarkPreferred: boolean;
     let listeners: Set<() => void>;
 
     beforeEach(() => {
-      prefersDark = false;
+      isDarkPreferred = false;
       listeners = new Set();
       window.matchMedia = jest.fn().mockImplementation((query: string) => ({
         get matches() {
-          return query === "(prefers-color-scheme: dark)" && prefersDark;
+          return query === "(prefers-color-scheme: dark)" && isDarkPreferred;
         },
         media: query,
         addEventListener: (_: string, listener: () => void) =>
@@ -351,7 +351,7 @@ describe("StripeWrapper", () => {
       global.fetch = jest.fn().mockResolvedValue({
         ok: true,
         json: () => Promise.resolve({ clientSecret: "test_secret" }),
-      } as unknown as Response);
+      });
     });
 
     afterEach(() => {
@@ -364,12 +364,12 @@ describe("StripeWrapper", () => {
     }
 
     function changeScheme(isDark: boolean) {
-      prefersDark = isDark;
+      isDarkPreferred = isDark;
       act(() => listeners.forEach((listener) => listener()));
     }
 
     it("themes the Payment Element for the OS scheme when it mounts", async () => {
-      prefersDark = true;
+      isDarkPreferred = true;
       render(
         <StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>,
       );

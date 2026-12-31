@@ -18,8 +18,9 @@ if (typeof Request === "undefined") {
       this.body = (init?.body as string) || "";
     }
 
-    async json() {
-      return JSON.parse(this.body);
+    json() {
+      // then() so that bad JSON rejects, as the real Request does
+      return Promise.resolve().then(() => JSON.parse(this.body) as unknown);
     }
   } as unknown as typeof Request;
 }

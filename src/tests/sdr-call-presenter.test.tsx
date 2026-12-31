@@ -442,8 +442,9 @@ describe("the presenter tab", () => {
     // No pagehide: the console's channel just stops responding.
     const [, ...consoleChannels] = FakeBroadcastChannel.openChannels;
     for (const channel of consoleChannels) channel.onmessage = null;
-    await act(async () => {
+    await act(() => {
       jest.advanceTimersByTime(10_000);
+      return Promise.resolve();
     });
     expect(
       presenterTab().getByRole("heading", { name: WAITING }),
@@ -463,8 +464,9 @@ describe("the presenter tab", () => {
     openConsole();
     await flush();
 
-    await act(async () => {
+    await act(() => {
       jest.advanceTimersByTime(60_000);
+      return Promise.resolve();
     });
 
     expect(
@@ -496,7 +498,7 @@ describe("the presenter tab", () => {
   });
 
   describe("the console’s Open presenter button", () => {
-    it("opens a new window with no opener, no token and no storage copy", async () => {
+    it("opens a new window with no opener, no token and no storage copy", () => {
       const open = jest.spyOn(window, "open").mockReturnValue(null);
       openConsole();
 

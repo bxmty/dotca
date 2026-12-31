@@ -367,7 +367,7 @@ describe.each([
     expect(
       titles
         .map((title) => title.textContent)
-        .filter((text) => /\p{Extended_Pictographic}/u.test(text!)),
+        .filter((text) => /\p{Extended_Pictographic}/u.test(text)),
     ).toEqual([]);
   });
 

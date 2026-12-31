@@ -33,7 +33,7 @@ describe("web-vitals.ts without a window (SSR)", () => {
     mockFetch.mockResolvedValue({
       ok: true,
       json: () => Promise.resolve({ success: true }),
-    } as Response);
+    });
   });
 
   it("still sends to the API and skips GA through the observer", async () => {

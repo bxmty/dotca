@@ -572,12 +572,13 @@ describe("CallConsole", () => {
         callSummary: "Warm lead",
       });
 
-      await act(async () => {
+      await act(() => {
         resolveSave({
           ok: true,
           status: 200,
           json: () => Promise.resolve({ success: true }),
         });
+        return Promise.resolve();
       });
       expect(screen.getByText("Saved")).toBeInTheDocument();
     });

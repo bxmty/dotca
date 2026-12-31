@@ -1,3 +1,5 @@
+import type * as ClientInstrumentation from "@/instrumentation-client";
+
 /**
  * Guards the wiring fixed in bxmty/dotca#567: the browser Sentry SDK reads its
  * DSN from a NEXT_PUBLIC_-prefixed variable. Next.js only inlines that prefix
@@ -15,20 +17,21 @@ jest.mock("@sentry/nextjs", () => ({
   init: (...args: unknown[]) => initMock(...args),
   replayIntegration: () => replayIntegrationMock(),
   getReplay: () => ({ stop: stopReplayMock }),
-  withStreamedSpan: (callback: unknown) => callback,
   captureRouterTransitionStart: (...args: unknown[]) =>
     captureRouterTransitionStartMock(...args),
 }));
 
 const ORIGINAL_ENV = process.env;
 
-type ClientInstrumentationModule = typeof import("@/instrumentation-client");
+type ClientInstrumentationModule = typeof ClientInstrumentation;
 
 /** Imports the client instrumentation fresh. */
 function loadClientInstrumentationModule(): ClientInstrumentationModule {
   let loaded: ClientInstrumentationModule | undefined;
   jest.isolateModules(() => {
-    loaded = require("@/instrumentation-client");
+    loaded = jest.requireActual<ClientInstrumentationModule>(
+      "@/instrumentation-client",
+    );
   });
   return loaded as ClientInstrumentationModule;
 }
