@@ -43,7 +43,7 @@ import PerimeterRings from "./PerimeterRings";
 import QuestionHeader from "./QuestionHeader";
 import QuizResultSummary from "./QuizResultSummary";
 import { buildQuizResultView } from "./quizResultView";
-import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 type QuizScreen = "landing" | "size" | "details" | "questions" | "results";
 
@@ -278,12 +278,10 @@ export default function SecurityAssessmentQuiz({
         }),
       });
       const responseData: unknown = await response.json().catch(() => null);
-      const reply = isRecord(responseData) ? responseData : {};
+      const reply = readReply(responseData);
 
-      if (!response.ok || !reply.success) {
-        setDeliveryErrorMessage(
-          typeof reply.error === "string" ? reply.error : SUBMIT_FAILED_MESSAGE,
-        );
+      if (!response.ok || !reply.fields.success) {
+        setDeliveryErrorMessage(reply.error ?? SUBMIT_FAILED_MESSAGE);
         setDeliveryStatus("error");
         return;
       }

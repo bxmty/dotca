@@ -39,5 +39,6 @@ export {
 export {
   getSelectedAnswer,
   isQuizSegment,
+  requireSelectedAnswer,
   scoreQuizAnswers,
 } from "./scoreQuizAnswers";

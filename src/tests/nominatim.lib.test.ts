@@ -332,4 +332,19 @@ describe("searchAddresses", () => {
     await jest.advanceTimersByTimeAsync(1200);
     await assertion;
   });
+
+  it("drops a result whose address field is not text", async () => {
+    (global.fetch as jest.Mock).mockReturnValueOnce(
+      mockResponse([
+        rawResult({ address: { road: 12 } }),
+        rawResult({ place_id: 2, address: "123 Main St" }),
+        rawResult({ place_id: 3 }),
+      ]),
+    );
+
+    const promise = searchAddresses("123 Main");
+    await jest.advanceTimersByTimeAsync(1200);
+
+    expect((await promise).map(({ id }) => id)).toEqual(["3"]);
+  });
 });

@@ -10,6 +10,10 @@ import tsparser from "@typescript-eslint/parser";
 // Lint rules left out as mostly style or noise (#920): strictTypeChecked,
 // stylisticTypeChecked and strict-boolean-expressions. no-unnecessary-condition
 // is left out too, because it flags needed guards on cast data.
+//
+// src/tests/tsconfig.json turns noUncheckedIndexedAccess off: tests index
+// fixtures and mock calls they set up themselves, and a miss fails the test
+// anyway.
 const TYPESCRIPT_FILES = { files: ["**/*.{ts,tsx,mts,cts}"] };
 // Jest and end-to-end tests
 const TEST_FILES = ["src/tests/**", "e2e/**", "**/*.test.ts", "**/*.test.tsx"];
@@ -121,9 +125,10 @@ export default [
     ...TYPESCRIPT_FILES,
   })),
   {
-    // Boolean names read as a yes/no question (naming-conventions.mdc) and
-    // name the positive case. The rule needs type information, which is why this block alone turns on
-    // typed linting. Names fixed by a wire format or by HTML are exempt.
+    // The typed rules for all TypeScript (#920), with the type information
+    // they need. naming-convention makes boolean names read as a yes/no
+    // question (naming-conventions.mdc) and name the positive case; names
+    // fixed by a wire format or by HTML are exempt.
     ...TYPESCRIPT_FILES,
     languageOptions: {
       parserOptions: {

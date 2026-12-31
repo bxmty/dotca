@@ -1,9 +1,8 @@
 import type React from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import StripeWrapper, {
-  type CheckoutCustomer,
-} from "@/app/components/StripeWrapper";
+import StripeWrapper from "@/app/components/StripeWrapper";
+import type { CheckoutCustomer } from "@/lib/pricing";
 import { getStripe } from "@/lib/stripe";
 import { getStripeAppearance } from "@/lib/stripeAppearance";
 
@@ -287,8 +286,11 @@ describe("StripeWrapper", () => {
     render(<StripeWrapper {...orderProps}>{mockChildComponent}</StripeWrapper>);
 
     expect(
-      await screen.findByText("Something went wrong!"),
+      await screen.findByText(
+        "Failed to initialize payment. Please refresh the page or try again later.",
+      ),
     ).toBeInTheDocument();
+    expect(screen.queryByTestId("stripe-elements")).not.toBeInTheDocument();
   });
 
   it.each([

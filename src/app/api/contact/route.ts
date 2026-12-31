@@ -27,8 +27,8 @@ export async function POST(request: Request) {
     }
 
     // A non-object body has no fields, so it fails the required checks below
-    const data = isRecord(body) ? body : {};
-    const { employeeCount, website, wantsBrief } = data;
+    const submittedFields = isRecord(body) ? body : {};
+    const { employeeCount, website, wantsBrief } = submittedFields;
 
     // Honeypot: the "website" field is hidden from humans. A filled value
     // means a bot — return success and send nothing.
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     }
 
     // Reject non-string values up front so they surface as 400s, not 500s
-    const parsed = parseStringFields(data, [
+    const parsed = parseStringFields(submittedFields, [
       "name",
       "firstName",
       "lastName",

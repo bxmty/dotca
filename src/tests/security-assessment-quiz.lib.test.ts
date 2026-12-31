@@ -3,6 +3,7 @@ import {
   QUIZ_SEGMENTS,
   clearQuizConfigCache,
   getCategory,
+  requireSelectedAnswer,
   getSection,
   getQuestionsForSegment,
   isQuizSegment,
@@ -164,6 +165,18 @@ describe("quiz lookups", () => {
     );
     expect(() => getSection(config, "nope")).toThrow(
       'Unknown quiz section "nope"',
+    );
+  });
+
+  it("throws rather than hand back a blank for an unanswered question", () => {
+    const [question] = getQuestionsForSegment(config, "solo");
+    if (!question) throw new Error("no solo questions");
+
+    expect(() => requireSelectedAnswer(question, {})).toThrow(
+      `Missing or invalid answer for question "${question.id}"`,
+    );
+    expect(requireSelectedAnswer(question, { [question.id]: 0 })).toBe(
+      question.answers[0],
     );
   });
 

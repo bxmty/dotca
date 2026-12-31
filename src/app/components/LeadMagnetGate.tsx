@@ -14,6 +14,7 @@ import {
 import { DEFAULT_LEAD_MAGNET_ASSET_LABEL } from "../../lib/lead-magnet-labels";
 import type { LeadMagnetDownload } from "../../types/leadMagnet";
 import { isRecord } from "@/lib/isRecord";
+import { readReply } from "@/lib/readReply";
 
 const EMAIL_FIELD_ID = "lead-magnet-email";
 const BRIEF_FIELD_ID = "lead-magnet-brief";
@@ -89,16 +90,14 @@ export default function LeadMagnetGate({
         }),
       });
       const responseData: unknown = await response.json().catch(() => null);
-      const reply = isRecord(responseData) ? responseData : {};
+      const reply = readReply(responseData);
 
-      if (!response.ok || !isDownloadList(reply.downloads)) {
-        setErrorMessage(
-          typeof reply.error === "string" ? reply.error : SUBMIT_FAILED_MESSAGE,
-        );
+      if (!response.ok || !isDownloadList(reply.fields.downloads)) {
+        setErrorMessage(reply.error ?? SUBMIT_FAILED_MESSAGE);
         return;
       }
 
-      setDownloads(reply.downloads);
+      setDownloads(reply.fields.downloads);
     } catch (error) {
       console.error("Lead magnet submission error:", error);
       setErrorMessage(SUBMIT_FAILED_MESSAGE);

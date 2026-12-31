@@ -9,7 +9,7 @@ import {
   getQuestionsWithFieldLabels,
   isQuizSegment,
   loadQuizConfig,
-  getSelectedAnswer,
+  requireSelectedAnswer,
   scoreQuizAnswers,
   type QuizSegment,
 } from "@/lib/security-assessment";
@@ -100,8 +100,10 @@ export async function POST(request: Request) {
       segment,
     )) {
       // Scoring succeeded, so every question has a valid answer index.
-      questionFields[fieldLabel] =
-        getSelectedAnswer(question, answers)?.text ?? "";
+      questionFields[fieldLabel] = requireSelectedAnswer(
+        question,
+        answers,
+      ).text;
     }
 
     const weakAreaLabels = result.riskCategories.map(

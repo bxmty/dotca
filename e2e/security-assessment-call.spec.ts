@@ -61,7 +61,7 @@ type QuizContent = {
 };
 
 /** A value the quiz content must hold for the call to be walked. */
-function required<T>(value: T | undefined): T {
+function requireValue<T>(value: T | undefined): T {
   if (value === undefined) throw new Error("Missing quiz content");
   return value;
 }
@@ -361,7 +361,7 @@ test.describe("Discovery call console and presenter", () => {
       await consoleMain.getByRole("radio", { name: /^Small team/ }).click();
       await clickConsoleButton("Continue");
       await expect(
-        consoleMain.getByText(required(openingDiscovery[0]).text),
+        consoleMain.getByText(requireValue(openingDiscovery[0]).text),
       ).toBeVisible();
       await expectPresenterIsNeutral();
       await expectNoLeak("size picked");
@@ -388,7 +388,7 @@ test.describe("Discovery call console and presenter", () => {
       await clickConsoleButton("Next");
 
       await expect(
-        consoleMain.getByText(required(openingDiscovery[1]).text),
+        consoleMain.getByText(requireValue(openingDiscovery[1]).text),
       ).toBeVisible();
       await expectNoLeak("second opening question on screen");
       await consoleMain.getByRole("radio", { name: OPENING_CHOICE }).click();
@@ -421,12 +421,12 @@ test.describe("Discovery call console and presenter", () => {
         // Proves the leak list holds what the console really shows
         await expect(
           consoleMain.getByText(
-            required(content.sdr.talkTracks[question.id]).probe,
+            requireValue(content.sdr.talkTracks[question.id]).probe,
           ),
         ).toBeVisible();
         await expectNoLeak(`posture ${question.id} on screen`);
 
-        const answerText = required(question.answers[0]).text;
+        const answerText = requireValue(question.answers[0]).text;
         const answerer = index % 2 === 0 ? consoleMain : presenterMain;
         const other = index % 2 === 0 ? presenterMain : consoleMain;
         await answerer.getByRole("radio", { name: answerText }).click();
@@ -453,7 +453,7 @@ test.describe("Discovery call console and presenter", () => {
     const buildScore = () =>
       postureQuestions.reduce(
         (total, { id, answers: options }) =>
-          total + required(options[required(answers[id])]).points,
+          total + requireValue(options[requireValue(answers[id])]).points,
         0,
       );
     const buildMeterText = (score: number) =>
@@ -486,12 +486,12 @@ test.describe("Discovery call console and presenter", () => {
       const lastAnswer = question.answers.length - 1;
       await consoleMain
         .getByRole("radio", {
-          name: required(question.answers[lastAnswer]).text,
+          name: requireValue(question.answers[lastAnswer]).text,
         })
         .click();
       await expect(
         presenterMain.getByRole("radio", {
-          name: required(question.answers[lastAnswer]).text,
+          name: requireValue(question.answers[lastAnswer]).text,
         }),
       ).toBeChecked();
       answers[question.id] = lastAnswer;
@@ -508,23 +508,23 @@ test.describe("Discovery call console and presenter", () => {
 
     await test.step("closing discovery", async () => {
       await expect(
-        consoleMain.getByText(required(closingDiscovery[0]).text),
+        consoleMain.getByText(requireValue(closingDiscovery[0]).text),
       ).toBeVisible();
       await expectPresenterIsNeutral();
       await expectNoLeak("closing started");
       await clickConsoleButton("Skip");
       await expect(
-        consoleMain.getByText(required(closingDiscovery[1]).text),
+        consoleMain.getByText(requireValue(closingDiscovery[1]).text),
       ).toBeVisible();
       await clickConsoleButton("Skip");
       await expect(
-        consoleMain.getByText(required(closingDiscovery[2]).text),
+        consoleMain.getByText(requireValue(closingDiscovery[2]).text),
       ).toBeVisible();
       await expectNoLeak("third closing question on screen");
       await clickConsoleButton("Skip");
 
       await expect(
-        consoleMain.getByText(required(closingDiscovery[3]).text),
+        consoleMain.getByText(requireValue(closingDiscovery[3]).text),
       ).toBeVisible();
       await consoleMain.getByRole("radio", { name: CLOSING_CHOICE }).click();
       await consoleMain
@@ -563,7 +563,7 @@ test.describe("Discovery call console and presenter", () => {
           ...PROSPECT,
           segment: SEGMENT,
           answers,
-          notes: { [required(postureQuestions[0]).id]: POSTURE_NOTE },
+          notes: { [requireValue(postureQuestions[0]).id]: POSTURE_NOTE },
           discovery: {
             why_now: { note: OPENING_NOTE },
             current_it: { choice: OPENING_CHOICE },

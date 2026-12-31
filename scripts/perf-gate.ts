@@ -18,6 +18,7 @@
  * docs/perf-gate.md. All gate logic lives in src/lib/perfGate.ts, which is
  * unit tested; this file only drives Chrome and does file I/O.
  */
+import { getErrorMessage } from "../src/lib/errorMessage.ts";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -248,9 +249,7 @@ async function runPerfGate(): Promise<void> {
       await runCompare(command);
     }
   } catch (error) {
-    process.stderr.write(
-      `perf-gate: ${error instanceof Error ? error.message : String(error)}\n`,
-    );
+    process.stderr.write(`perf-gate: ${getErrorMessage(error)}\n`);
     process.exitCode = 2;
   }
 }

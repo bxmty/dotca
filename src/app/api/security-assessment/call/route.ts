@@ -12,7 +12,7 @@ import {
   isQuizSegment,
   loadQuizConfig,
   loadSdrContent,
-  getSelectedAnswer,
+  requireSelectedAnswer,
   scoreQuizAnswers,
   SDR_CALL_SUMMARY_MAX_LENGTH,
   SDR_NOTE_MAX_LENGTH,
@@ -98,7 +98,7 @@ function buildPostureFields({
 
   const fields: Record<string, string> = {};
   for (const { question, fieldLabel } of labelledQuestions) {
-    fields[fieldLabel] = getSelectedAnswer(question, answers)?.text ?? "";
+    fields[fieldLabel] = requireSelectedAnswer(question, answers).text;
     const note = readNote(notes[question.id]);
     if (note !== "") fields[`${fieldLabel} note`] = note;
   }

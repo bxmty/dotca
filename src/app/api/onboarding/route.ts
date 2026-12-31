@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errorMessage";
 import { NextResponse } from "next/server";
 import { isEmailAddress, parseStringFields } from "@/lib/formValidation";
 import { isRecord } from "@/lib/isRecord";
@@ -22,9 +23,7 @@ function tryBuildInstallUrl(email: string): string | undefined {
     return buildInstallUrl(email);
   } catch (error) {
     Sentry.captureMessage(
-      `Onboarding install link not signed: ${
-        error instanceof Error ? error.message : String(error)
-      }`,
+      `Onboarding install link not signed: ${getErrorMessage(error)}`,
       "warning",
     );
     return undefined;
