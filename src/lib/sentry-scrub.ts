@@ -57,10 +57,10 @@ function scrubValue(value: unknown): unknown {
   return value;
 }
 
-function mentionsIntakeSubmission(value: unknown): boolean {
+function hasIntakeSubmissionMention(value: unknown): boolean {
   if (typeof value === "string") return value.includes(INTAKE_API_PATH);
   if (isObject(value)) {
-    return Object.values(value).some(mentionsIntakeSubmission);
+    return Object.values(value).some(hasIntakeSubmissionMention);
   }
   return false;
 }
@@ -95,7 +95,7 @@ function dropRequestBody(payload: unknown): unknown {
 export function scrubLinkTokens<T>(value: T): T {
   const scrubbed = scrubValue(value);
   return (
-    mentionsIntakeSubmission(scrubbed) ? dropRequestBody(scrubbed) : scrubbed
+    hasIntakeSubmissionMention(scrubbed) ? dropRequestBody(scrubbed) : scrubbed
   ) as T;
 }
 
