@@ -130,7 +130,9 @@ describe("POST /api/stripe/create-subscription", () => {
       },
       { idempotencyKey: "key-1-subscription" },
     );
-    expect(response.data).toEqual({ clientSecret: "test_client_secret" });
+    expect(response).toHaveProperty("data", {
+      clientSecret: "test_client_secret",
+    });
   });
 
   it("threads ga_client_id and ga_session_id into subscription metadata when both are present", async () => {

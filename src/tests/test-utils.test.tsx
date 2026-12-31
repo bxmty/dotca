@@ -48,7 +48,7 @@ describe("Test Utilities", () => {
       expect(typeof global.fetch).toBe("function");
 
       // Test the mocked fetch
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(true);
 
       const data = await response.json();
@@ -59,7 +59,7 @@ describe("Test Utilities", () => {
       const customResponse = { success: true, data: { id: 1, name: "Test" } };
       mockFetch(customResponse);
 
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(true);
 
       const data = await response.json();
@@ -69,7 +69,7 @@ describe("Test Utilities", () => {
     it("allows overriding ok status", async () => {
       mockFetch({ ok: false, status: 500 });
 
-      const response = await (global.fetch as jest.Mock)();
+      const response = await fetch("/");
       expect(response.ok).toBe(false);
       expect(response.status).toBe(500);
     });

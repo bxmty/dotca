@@ -1573,7 +1573,10 @@ describe("a Syncro that never answers", () => {
     elapsedInMs: number,
   ): Promise<Result | typeof STILL_WAITING> {
     await jest.advanceTimersByTimeAsync(elapsedInMs);
-    return Promise.race([pending, Promise.resolve(STILL_WAITING)]);
+    return Promise.race([
+      pending,
+      Promise.resolve<typeof STILL_WAITING>(STILL_WAITING),
+    ]);
   }
 
   const ticket = {

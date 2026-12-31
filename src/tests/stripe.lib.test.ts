@@ -1,6 +1,3 @@
-import type { Stripe as StripeClient } from "@stripe/stripe-js";
-import type Stripe from "stripe";
-
 // Mock the Stripe modules
 const mockLoadStripe = jest.fn();
 
@@ -76,7 +73,7 @@ describe("stripe.ts utility", () => {
 
     it("loads Stripe with publishable key on first call", () => {
       const { getStripe } = require("@/lib/stripe");
-      const mockStripeInstance = { id: "stripe-instance" } as StripeClient;
+      const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
       const result = getStripe();
@@ -88,7 +85,7 @@ describe("stripe.ts utility", () => {
 
     it("returns the same promise on subsequent calls (singleton)", () => {
       const { getStripe } = require("@/lib/stripe");
-      const mockStripeInstance = { id: "stripe-instance" } as StripeClient;
+      const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
       const result1 = getStripe();
@@ -118,7 +115,7 @@ describe("stripe.ts utility", () => {
 
     it("handles loadStripe promise resolution", async () => {
       const { getStripe } = require("@/lib/stripe");
-      const mockStripeInstance = { id: "stripe-instance" } as StripeClient;
+      const mockStripeInstance = { id: "stripe-instance" };
       mockLoadStripe.mockResolvedValue(mockStripeInstance);
 
       const result = await getStripe();
@@ -143,7 +140,7 @@ describe("stripe.ts utility", () => {
 
     it("returns a Stripe instance with correct configuration", async () => {
       const { getServerStripe } = require("@/lib/stripe");
-      const mockStripeInstance = { id: "server-stripe-instance" } as Stripe;
+      const mockStripeInstance = { id: "server-stripe-instance" };
       mockStripeConstructor.mockImplementation(() => mockStripeInstance);
 
       const result = await getServerStripe();
@@ -190,7 +187,7 @@ describe("stripe.ts utility", () => {
 
     it("uses dynamic import for Stripe module", async () => {
       const { getServerStripe } = require("@/lib/stripe");
-      const mockStripeInstance = { id: "dynamic-import-stripe" } as Stripe;
+      const mockStripeInstance = { id: "dynamic-import-stripe" };
       mockStripeConstructor.mockImplementation(() => mockStripeInstance);
 
       const result = await getServerStripe();
