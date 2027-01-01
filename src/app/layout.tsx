@@ -12,6 +12,7 @@ import JsonLd from "./components/JsonLd";
 import BreadcrumbSchema from "./components/BreadcrumbSchema";
 import { resolveGa4MeasurementId } from "../lib/ga4Cookies";
 import { getLocalBusinessSchema } from "../lib/schema";
+import { getPageNames } from "../lib/page-names";
 import { fontVariableClassNames } from "../lib/fonts";
 
 export const viewport: Viewport = {
@@ -87,7 +88,7 @@ export default function RootLayout({
           href="/feed.xml"
         />
         <JsonLd data={getLocalBusinessSchema()} />
-        <BreadcrumbSchema />
+        <BreadcrumbSchema pageNames={getPageNames()} />
       </head>
       <body>
         {/* Google Analytics inline initialization script - must run immediately.

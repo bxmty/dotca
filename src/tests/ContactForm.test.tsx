@@ -25,6 +25,14 @@ describe("ContactForm Component", () => {
     jest.clearAllMocks();
   });
 
+  it("promises a reply within one business day", () => {
+    render(<ContactForm />);
+
+    expect(
+      screen.getByText(/reach out within one business day/),
+    ).toBeInTheDocument();
+  });
+
   it("links to the /book redirect for self-serve scheduling", () => {
     render(<ContactForm />);
 

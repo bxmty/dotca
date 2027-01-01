@@ -54,11 +54,11 @@ Here are compelling reasons why HTTPS matters for every small business website:
 
 ### 1. Customer Trust is Everything
 
-When visitors see "Not Secure" in their browser address bar (which most modern browsers now show for HTTP sites), it creates immediate distrust. Studies show that 85% of online shoppers avoid unsecured websites. Even if you're not selling products directly, that warning can drive potential customers away before they even read about your services.
+When visitors see "Not Secure" in their browser address bar (which most modern browsers now show for HTTP sites), it creates immediate distrust. Even if you're not selling products directly, that warning can drive potential customers away before they even read about your services.
 
 ### 2. Google Prefers Secure Websites
 
-Since 2014, Google has used HTTPS as a ranking signal. This means secure websites may receive preferential treatment in search results. In today's competitive marketplace, can you afford to lose ground to competitors simply because your website lacks basic security?
+Since 2014, [Google has used HTTPS as a ranking signal](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal). This means secure websites may receive preferential treatment in search results. In today's competitive marketplace, can you afford to lose ground to competitors simply because your website lacks basic security?
 
 ### 3. Protection for Simple Interactions
 
@@ -114,7 +114,7 @@ The good news? Installing secure "locks" on your website through HTTPS is easier
 
 3. **One-time setup, long-term protection** - Once properly configured, HTTPS continues working with minimal maintenance.
 
-4. **Affordable premium options** - Even premium SSL certificates with additional features typically cost less than $100 per year – a small price for significant protection and peace of mind.
+4. **Affordable premium options** - Paid SSL certificates with additional features are also available if you need them.
 
 ## Beyond Security: The Business Case for HTTPS
 

@@ -44,7 +44,7 @@ describe("Privacy Policy Page", () => {
     ).toBeInTheDocument();
 
     // Check that contact information is present
-    expect(screen.getByText(/privacy@boximity\.com/i)).toBeInTheDocument();
+    expect(screen.getByText(/hi@boximity\.ca/i)).toBeInTheDocument();
 
     // Component renders successfully (coverage already at 100%)
   });

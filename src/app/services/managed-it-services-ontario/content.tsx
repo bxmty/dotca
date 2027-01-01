@@ -4,19 +4,10 @@ import type { ServiceLandingContent } from "../ServiceLandingPage";
 export const ontarioContent: ServiceLandingContent = {
   hero: {
     heading: "Managed IT Services Ontario",
-    lead: "Managed IT for Ontario firms, built to connect the systems you already run, with our Comprehensive Cloud Stack.",
-    trustLine: "Serving Toronto, Ottawa, Hamilton, London & surrounding areas",
+    lead: "Managed IT for Ontario firms, built to connect the systems you already run. Our Standard plan covers your IT; connections are scoped and quoted separately.",
+    trustLine:
+      "Serving Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo & surrounding areas",
     imageAlt: "Office setting with technology",
-    card: {
-      intro: "Everything your team needs, starting at 5 users:",
-      items: [
-        "24/7 Proactive Monitoring",
-        "Advanced Cybersecurity",
-        "Cloud Backup & Recovery",
-        "Microsoft 365 Management",
-        "Unlimited Help Desk Support",
-      ],
-    },
   },
   pricingNote: "See pricing page for full details and team sizes",
   why: {
@@ -24,7 +15,7 @@ export const ontarioContent: ServiceLandingContent = {
     cards: [
       {
         title: "Reduce Business Risk",
-        body: "Ontario businesses face unique cybersecurity threats and compliance requirements. Our managed IT services Ontario include advanced protection against ransomware, data breaches, and system failures that could cost your business thousands of dollars.",
+        body: "Ontario businesses face unique cybersecurity threats and compliance requirements. Our managed IT services Ontario include managed antivirus, 24/7 automated monitoring and cloud backup to lower the risk from ransomware and system failures that could cost your business thousands of dollars.",
       },
       {
         title: "Increase Productivity",
@@ -36,7 +27,7 @@ export const ontarioContent: ServiceLandingContent = {
       },
       {
         title: "Stay Ahead of Technology",
-        body: "Technology evolves rapidly, and Ontario businesses need to keep pace. Our managed IT services Ontario include regular technology assessments and upgrades to ensure you always have access to modern tools.",
+        body: "Technology evolves rapidly, and Ontario businesses need to keep pace. Our managed IT services Ontario include a quarterly IT assessment, so you know which tools are falling behind.",
       },
     ],
   },
@@ -44,7 +35,7 @@ export const ontarioContent: ServiceLandingContent = {
     heading: "What Are Managed IT Services Ontario?",
     paragraphs: [
       "Managed IT services Ontario refer to the practice of outsourcing your business technology management to a trusted partner. Instead of handling IT issues internally or hiring full-time IT staff, you subscribe to a comprehensive service that monitors, maintains, and supports all your technology infrastructure.",
-      "Our managed IT services Ontario are specifically designed for Ontario firms that run on several business systems, connecting the business systems you already run and keeping them supported. We become your virtual IT department, handling everything from cybersecurity to system updates to technical support.",
+      "Our managed IT services Ontario are specifically designed for Ontario firms that run on several business systems, connecting the business systems you already run and keeping them supported. We become your virtual IT department, handling security, backup and technical support.",
     ],
     highlight: {
       title: "The Business-First Difference",
@@ -58,78 +49,40 @@ export const ontarioContent: ServiceLandingContent = {
         { label: "Backup" },
         { label: "Support" },
         { label: "Cloud" },
-        { label: "Integration" },
+        { label: "Integration (quoted separately)" },
       ],
     },
   },
-  pack: {
-    heading: "Comprehensive Cloud Stack: Complete Managed IT Services Ontario",
-    groups: [
-      {
-        title: "Advanced Cybersecurity",
-        items: [
-          "Multi-layered protection against ransomware",
-          "Advanced endpoint protection",
-          "Email security and filtering",
-          "Security awareness training",
-          "Compliance support where you need it",
-        ],
-      },
-      {
-        title: "24/7 Proactive Monitoring",
-        items: [
-          "Real-time system monitoring",
-          "Automated maintenance and updates",
-          "Performance optimization",
-          "Issue prevention and alerts",
-        ],
-      },
-      {
-        title: "Cloud Backup & Recovery",
-        items: [
-          "Automated daily backups",
-          "Secure off-site storage",
-          "Quick disaster recovery",
-          "Backup testing and verification",
-        ],
-      },
-      {
-        title: "Unlimited Help Desk Support",
-        items: [
-          "Phone, email, and chat support",
-          "Remote troubleshooting",
-          "User training and guidance",
-        ],
-      },
-    ],
-  },
+  planHeading: "The Standard Plan: Managed IT Services Ontario",
+  planIntro: "What the Standard plan includes for your team:",
   serviceAreas: {
     heading: "Managed IT Services Ontario Coverage",
-    lead: "We provide managed IT services Ontario-wide, with local expertise across major business centers.",
+    lead: "We provide managed IT services Ontario-wide. Premium clients within about 90 minutes of Whitby get onsite service; everywhere else is remote.",
     areas: [
       {
         name: "Toronto",
         description:
           "Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.",
-        coverageNote: "Onsite and remote support",
       },
       {
         name: "Ottawa",
         description:
-          "Operations-heavy firms whose systems need connecting and supporting, remotely, wherever they are in the region.",
-        coverageNote: "Remote support only",
+          "Operations-heavy firms whose systems need connecting and supporting.",
       },
       {
         name: "Hamilton",
         description:
-          "Manufacturing, wholesale and logistics firms with dispatch, ERP and accounting systems to connect.",
-        coverageNote: "Onsite and remote support",
+          "Manufacturers, wholesalers, carriers, couriers and warehouses with dispatch, ERP and accounting systems to connect.",
       },
       {
         name: "London",
         description:
           "Construction, agriculture and distribution firms running separate systems for jobs and billing.",
-        coverageNote: "Onsite and remote support",
+      },
+      {
+        name: "Kitchener-Waterloo",
+        description:
+          "Engineering, manufacturing and wholesale firms with CAD, ERP and accounting systems to connect.",
       },
     ],
     footer:
@@ -149,24 +102,18 @@ export const ontarioContent: ServiceLandingContent = {
         question:
           "How quickly can you start providing managed IT services Ontario?",
         answer:
-          "Most Ontario businesses can be up and running with our managed IT services within 1–2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then implement our Comprehensive Cloud Stack solution. For urgent security concerns or critical issues, we can often provide immediate emergency support while the full implementation is underway.",
-      },
-      {
-        question:
-          "Do you require long-term contracts for managed IT services Ontario?",
-        answer:
-          "No long-term contracts required. Our managed IT services Ontario operate month-to-month, giving you the flexibility to adjust or cancel services as your business needs change. This approach builds trust and ensures our partnership remains mutually beneficial. We focus on delivering ongoing value that keeps you as a satisfied customer.",
+          "Most Ontario businesses can be up and running with our managed IT services within 1–2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then set up our Standard plan.",
       },
       {
         question:
           "What happens if there’s an IT emergency outside business hours?",
         answer:
-          "Our managed IT services Ontario include 24/7 proactive monitoring, which means we often detect and resolve issues before they become emergencies. For true emergencies, we provide after-hours support through our on-call technician network. Critical business systems are prioritized, and we work to minimize downtime and business impact.",
+          "Our Standard plan includes 24/7 automated monitoring, which flags many problems before they become emergencies. Support is by email and phone, and we do not promise an overnight response.",
       },
       {
         question: "Can you work with our existing IT setup?",
         answer:
-          "Yes, and that is the point. We are vendor-neutral. We connect what you already run, whether that is dispatch, ERP, accounting, CRM or CAD, instead of asking you to replace it. Platforms we have connected include Microsoft 365, Salesforce and Sage Intacct. Connections are scoped and quoted separately from the package, before you spend anything, so you decide which are worth it. Our free assessment covers your IT and security and takes 30 minutes to an hour; we scope connections after it.",
+          "Yes, and that is the point. We are vendor-neutral. We connect what you already run, whether that is dispatch, ERP, accounting, CRM or CAD, instead of asking you to replace it. Platforms we have connected include Microsoft 365, Salesforce and Sage Intacct. Connections are scoped and quoted separately from the package, before you spend anything, so you decide which are worth it. The free assessment takes 30 minutes to an hour and covers your IT and security. It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
       },
     ],
   },

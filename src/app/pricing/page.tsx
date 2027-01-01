@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   {
     question: "How long does implementation typically take?",
     answer:
-      "For most small businesses, our Basic package can be implemented within 1–2 weeks, Standard within 3–5 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
+      "For most firms, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
   },
   {
     question: "Do these prices include all necessary software licenses?",
@@ -74,6 +74,10 @@ function FeatureList({ features }: { features: readonly string[] }) {
       ))}
     </ul>
   );
+}
+
+function PlanNote({ note }: { note: string }) {
+  return <p className="m-0 mt-2.5 text-small text-muted">{note}</p>;
 }
 
 function PlanAction({
@@ -161,6 +165,7 @@ function PricingTable() {
           {planCatalog.map((plan) => (
             <td key={plan.name} className={getPlanCellClassName(plan)}>
               <FeatureList features={plan.features} />
+              {plan.note && <PlanNote note={plan.note} />}
             </td>
           ))}
         </tr>
@@ -208,6 +213,7 @@ function StackedPlans() {
               {plan.description}
             </p>
             <FeatureList features={plan.features} />
+            {plan.note && <PlanNote note={plan.note} />}
           </div>
           <div className="px-4.5 pt-1.5 pb-4.5">
             <PlanAction plan={plan} />
@@ -222,8 +228,8 @@ export default function Pricing() {
   return (
     <>
       <PageHero
-        heading="Technology Solutions That Fit Your Budget"
-        lead="Enterprise-grade technology solutions without enterprise-level complexity or cost. Choose the package that best fits your business needs."
+        heading="Managed IT Pricing"
+        lead="Per-user plans for managed IT that connects your business. System connections are scoped and quoted separately."
       />
 
       <section
@@ -248,7 +254,7 @@ export default function Pricing() {
           lede="Take the first step today to eliminate IT headaches and focus on what you do best: serving your customers and growing your business."
         />
         <div>
-          <ButtonLink variant="primary" href="/#contact">
+          <ButtonLink variant="primary" href="/book">
             Get a Business-First IT Assessment
           </ButtonLink>
         </div>

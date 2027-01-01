@@ -38,7 +38,7 @@ export async function generateMetadata({
   const { frontmatter } = post;
 
   return {
-    title: `${frontmatter.title} | Blog`,
+    title: frontmatter.title,
     description: frontmatter.description,
     alternates: {
       canonical: `/blog/${slug}`,

@@ -22,7 +22,7 @@ Every figure below comes from these assumptions. They are illustrative, not meas
 - **Everyone else:** loses **30 minutes a week** each to IT problems, at **$75/hour**.
 - **Downtime:** **8 hours a year** of significant downtime, at **$3,000/hour** (40 people × $75/hour, the same blended rate we use in our security post).
 - **Emergency help:** four call-outs a year at $250 each.
-- **What managed IT removes:** it doesn't remove all of this. We assume it removes **70%** of the time and downtime costs below; your people still have problems, and someone still owns the relationship.
+- **What managed IT removes:** it doesn't remove all of this. We assume it removes **70%** of the costs below; your people still have problems, and someone still owns the relationship.
 
 ## The Real Cost of "Just Handling It Ourselves"
 
@@ -76,19 +76,19 @@ At 40 people you run several systems: practice management, billing, document man
 
 ## The Fix: Managed IT Sized for a Growing Firm
 
-You don't need enterprise IT. You need something designed specifically for professional services firms like yours, which is what we call the Comprehensive Cloud Stack.
+You don't need enterprise IT. You need IT support sized for a professional services firm like yours.
 
 **What you actually need:**
 
 - Strategic technology guidance from someone who understands law firm operations
 - Proactive monitoring that catches problems before they disrupt client work
 - Law Society-compliant security and backup systems
-- Your business systems connected, so information is entered once
+- Your business systems connected, so information is entered once (with us, scoped and quoted separately from the plan)
 - Someone to call when things break, who actually answers
 
 **The Economics, on the Assumptions Above**
 
-You get a team that understands legal practice requirements, 24/7 proactive monitoring, security and encryption aligned with Law Society expectations, backup that meets retention requirements, unlimited support, and technology planning for growth.
+Our Standard plan includes a password manager, managed antivirus, 24/7 automated monitoring, cloud backup, Microsoft collaboration tools, a quarterly IT assessment, and email and phone support.
 
 If managed IT removes 70% of the $181,000 DIY cost, that is **$126,700 a year** of cost removed. Set that against your own quote for the service. The saving leaves out compliance exposure and the cost of an incident, which is what you are really insuring against.
 
@@ -115,7 +115,7 @@ Every day of informal IT is a day of lost time, carried risk and disconnected sy
 
 - Calculate your firm's actual DIY IT costs, with your numbers instead of our assumptions
 - Identify Law Society compliance gaps in your current approach
-- Show exactly what Comprehensive Cloud Stack services include for law firms
+- Show exactly what Standard plan services include for law firms
 - Provide a clear roadmap, no obligation
 
 Let's put your people's time back where it belongs: practicing law, not troubleshooting IT.

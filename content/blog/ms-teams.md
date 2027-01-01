@@ -23,9 +23,9 @@ The standard Teams experience gives you basic meeting functionality, but Premium
 
 - **Automated meeting summaries and action items** - Never manually write meeting notes again
 - **Intelligent recap with timestamped highlights** - Find exactly what you need without rewatching entire meetings
-- **Real-time translations in 40+ languages** - Remove language barriers in global teams
+- **[Live translated captions in 40 languages](https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/licensing-enhance-teams)** - Remove language barriers in global teams
 
-**Bottom line**: Teams Premium can save each employee 3-5 hours weekly on meeting follow-up tasks—that's up to 260 hours per year per employee.
+**Bottom line**: Less time spent writing notes and chasing action items after every meeting.
 
 ### 2. Brand-Consistent Professional Meeting Experiences
 
@@ -69,6 +69,8 @@ Streamline the entire meeting lifecycle:
 
 ## Is Teams Premium Right For You? A Quick Decision Guide
 
+The thresholds below are our rules of thumb, not measured cut-offs.
+
 ### Skip the Upgrade If:
 
 - You primarily use Teams for internal messaging and quick calls
@@ -87,7 +89,7 @@ Streamline the entire meeting lifecycle:
 
 Implementing Teams Premium without proper configuration and training is like buying a sports car but never shifting out of first gear.
 
-As certified Microsoft partners, our team helps businesses:
+As a Microsoft partner, our team helps businesses:
 
 1. **Configure Teams Premium to align with your specific workflows**
 2. **Train your team on the AI features that will save them the most time**
@@ -100,4 +102,4 @@ Not sure if the upgrade makes financial sense for your specific needs? We're off
 
 In just 30 minutes, we'll analyze your current meeting practices and show you exactly how much time and money Teams Premium could save your organization.
 
-_[Your Company Name] is a Microsoft-certified partner specializing in helping businesses maximize their productivity through strategic implementation of Microsoft 365 tools._
+_Boximity is a Microsoft partner specializing in helping businesses maximize their productivity through strategic implementation of Microsoft 365 tools._

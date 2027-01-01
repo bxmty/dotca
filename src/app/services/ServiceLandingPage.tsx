@@ -9,6 +9,7 @@ import Section from "@/app/components/Section";
 import SectionHead from "@/app/components/SectionHead";
 import TextLink from "@/app/components/TextLink";
 import TickList from "@/app/components/TickList";
+import { standardOffer } from "@/lib/plan-catalog";
 
 export interface ServiceFaq {
   question: string;
@@ -22,11 +23,9 @@ export interface ServiceLandingContent {
     trustLine: string;
     /** Unused since the hero went type-only (decision 7). */
     imageAlt?: string;
-    card: {
-      intro: string;
-      items: string[];
-    };
   };
+  /** Hides the Standard price where the page sells separately quoted work */
+  isPriceHidden?: boolean;
   /** e.g. "See pricing page for full details and firm sizes" */
   pricingNote: string;
   /** Optional trust line under the hero; omit when no verifiable claim exists */
@@ -48,11 +47,11 @@ export interface ServiceLandingContent {
       heading: string;
       tiles: { label: string }[];
     };
+    /** Optional link to a related page */
+    link?: { href: string; label: string };
   };
-  pack: {
-    heading: string;
-    groups: { title: string; items: string[] }[];
-  };
+  planHeading: string;
+  planIntro: string;
   /** Optional regional coverage section (used by the Ontario page) */
   serviceAreas?: {
     heading: string;
@@ -60,8 +59,6 @@ export interface ServiceLandingContent {
     areas: {
       name: string;
       description: string;
-      /** Remote/onsite coverage note — never a response-time figure */
-      coverageNote: string;
     }[];
     footer: string;
     ctaLabel: string;
@@ -76,10 +73,8 @@ export interface ServiceLandingContent {
   };
 }
 
-// The Comprehensive Cloud Stack is the one offer on every service page.
-const PACK_PRICE = "$1,250";
-const PACK_TERMS =
-  "No contracts · 30-day money-back guarantee · Cancel anytime";
+// The Standard plan is the one offer on every service page.
+const PACK_TERMS = "30-day money-back guarantee";
 const ASSESSMENT_HREF = "/security-assessment";
 
 export default function ServiceLandingPage({
@@ -89,12 +84,14 @@ export default function ServiceLandingPage({
 }) {
   const {
     hero,
+    isPriceHidden,
     pricingNote,
     trustSignal,
     keyFigures,
     why,
     what,
-    pack,
+    planHeading,
+    planIntro,
     serviceAreas,
     faq,
     finalCta,
@@ -111,17 +108,19 @@ export default function ServiceLandingPage({
               Get Free IT Assessment
             </ButtonLink>
             <ButtonLink variant="secondary" href="/pricing">
-              View Comprehensive Cloud Stack Pricing
+              View Standard Plan Pricing
             </ButtonLink>
           </>
         }
         // The price is the accent; the trust lines stay muted.
         facts={
           <>
-            <span>
-              <b className="font-medium text-fig">{PACK_PRICE}</b> per month,
-              Comprehensive Cloud Stack
-            </span>
+            {!isPriceHidden && (
+              <span>
+                <b className="font-medium text-fig">{standardOffer.price}</b>{" "}
+                {standardOffer.priceUnit}, Standard plan
+              </span>
+            )}
             <span>{hero.trustLine}</span>
             {trustSignal && <span>{trustSignal}</span>}
           </>
@@ -152,6 +151,11 @@ export default function ServiceLandingPage({
               </h3>
               <p className="m-0">{what.highlight.body}</p>
             </div>
+            {what.link && (
+              <p className="m-0">
+                <TextLink href={what.link.href}>{what.link.label}</TextLink>
+              </p>
+            )}
           </div>
           <div className="grid content-start gap-4">
             <h3 className="m-0 text-h3 leading-tight font-semibold">
@@ -163,23 +167,17 @@ export default function ServiceLandingPage({
       </Section>
 
       <Section>
-        <SectionHead title={pack.heading} lede={hero.card.intro} />
+        <SectionHead title={planHeading} lede={planIntro} />
         <Offer
-          title="Comprehensive Cloud Stack"
-          price={PACK_PRICE}
-          priceUnit="per month for 5 users"
+          title="Standard"
+          price={isPriceHidden ? undefined : standardOffer.price}
+          priceUnit={isPriceHidden ? undefined : standardOffer.priceUnit}
           action={{
             href: ASSESSMENT_HREF,
             label: "Start Your Free Assessment",
           }}
           terms={PACK_TERMS}
-          includes={hero.card.items}
-        />
-        <RuledGrid
-          items={pack.groups.map((group) => ({
-            title: group.title,
-            body: <TickList items={group.items.map((label) => ({ label }))} />,
-          }))}
+          includes={standardOffer.features}
         />
         <p className="m-0 text-small">
           <TextLink href="/pricing">{pricingNote}</TextLink>
@@ -191,7 +189,6 @@ export default function ServiceLandingPage({
           <SectionHead title={serviceAreas.heading} lede={serviceAreas.lead} />
           <RuledGrid
             items={serviceAreas.areas.map((area) => ({
-              kicker: area.coverageNote,
               title: area.name,
               body: area.description,
             }))}

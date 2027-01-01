@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
 import { getFAQPageSchema, getServiceSchema } from "@/lib/schema";
+import { standardOffer } from "@/lib/plan-catalog";
 import ServiceLandingPage from "../ServiceLandingPage";
 import { architectureFirmsContent } from "./content";
 
 export const metadata: Metadata = {
-  title: "IT Services for Architecture Firms | CAD Software Support | Boximity",
-  description:
-    "Professional IT services for architecture firms. Managed IT for architecture firms that connects CAD/BIM to project accounting. CAD software management, BIM tools, and Comprehensive Cloud Stack solutions. Starting at $1,250/month. Free IT assessment available.",
+  title: "IT Services for Architecture Firms",
+  description: `Managed IT for architecture firms that connects CAD/BIM to project accounting. Standard plan: ${standardOffer.priceLine}. Free IT assessment available.`,
   keywords: [
     "IT services for architecture firms",
     "architectural firm IT support",
-    "CAD software IT support",
-    "BIM software IT services",
     "architecture firm technology",
     "design firm IT consulting",
     "architectural practice IT services",
-    "CAD IT outsourcing",
     "building design IT support",
     "architecture technology solutions",
   ],
@@ -25,10 +22,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: "/services/it-services-for-architecture-firms",
-    title:
-      "IT Services for Architecture Firms | CAD Software Support | Boximity",
+    title: "IT Services for Architecture Firms | Boximity",
     description:
-      "Professional IT services for architecture firms. Managed IT for architecture firms that connects CAD/BIM to project accounting. CAD software management, BIM tools, and Comprehensive Cloud Stack solutions.",
+      "Managed IT for architecture firms that connects CAD/BIM to project accounting. Connections are scoped and quoted separately.",
   },
 };
 
@@ -40,7 +36,7 @@ export default function ITForArchitectureFirms() {
           getServiceSchema({
             name: "IT Services for Architecture Firms",
             description:
-              "Specialized managed IT services for architecture firms: CAD and BIM software support, secure design file management, backup and recovery, Microsoft 365 management, and unlimited help desk support.",
+              "Managed IT services for architecture firms: managed antivirus, 24/7 automated monitoring, cloud backup, Microsoft collaboration tools, and email and phone support.",
             url: "/services/it-services-for-architecture-firms",
           }),
           getFAQPageSchema(architectureFirmsContent.faq.items),

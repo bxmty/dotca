@@ -1,12 +1,7 @@
 import type { MetadataRoute } from "next";
 import fs from "fs";
 import path from "path";
-import {
-  getAllTags,
-  getBlogPostsByTag,
-  getBlogPostSummaries,
-  tagToSlug,
-} from "@/lib/blog";
+import { getBlogPostSummaries } from "@/lib/blog";
 
 /**
  * Latest date in a list of ISO date strings, or undefined when the list is
@@ -69,15 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-    })),
-    // Blog tag archive pages, dated by their newest post
-    ...getAllTags().map((tag) => ({
-      url: `${baseUrl}/blog/tag/${tagToSlug(tag)}`,
-      lastModified: getLatestDate(
-        getBlogPostsByTag(tag).map((post) => post.date),
-      ),
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
     })),
     // Service pages
     ...servicePages.map((service) => ({
