@@ -51,6 +51,11 @@ import OntarioOgImage, {
   contentType as ontarioContentType,
   size as ontarioSize,
 } from "@/app/services/managed-it-services-ontario/opengraph-image";
+import IntegrationOgImage, {
+  alt as integrationAlt,
+  contentType as integrationContentType,
+  size as integrationSize,
+} from "@/app/services/system-integration/opengraph-image";
 import BrandOgImage, {
   alt as brandAlt,
   contentType as brandContentType,
@@ -238,6 +243,13 @@ describe("opengraph-image route metadata", () => {
       "Managed IT Services Ontario - Boximity MSP",
     ],
     [
+      "integration",
+      integrationSize,
+      integrationContentType,
+      integrationAlt,
+      "Connect your business systems - Boximity MSP",
+    ],
+    [
       "brand",
       brandSize,
       brandContentType,
@@ -342,6 +354,12 @@ describe("fixed-copy social cards", () => {
       "Enter it once. Get it right. Bill it on time.",
     ],
     ["pricing", PricingOgImage, "PRICING", "Pricing Plans"],
+    [
+      "integration",
+      IntegrationOgImage,
+      "SERVICES",
+      "Connect your business systems",
+    ],
     [
       "security assessment",
       AssessmentOgImage,

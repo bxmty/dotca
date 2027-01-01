@@ -8,7 +8,7 @@ import Section from "./components/Section";
 import SectionHead from "./components/SectionHead";
 import Steps from "./components/Steps";
 import TickList from "./components/TickList";
-import { TEXT_LINK_CLASS_NAME } from "./components/TextLink";
+import TextLink, { TEXT_LINK_CLASS_NAME } from "./components/TextLink";
 import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_PHONE_TEL_HREF,
@@ -177,6 +177,11 @@ export default function Home() {
               before you spend anything. We work with what you already run:
               nothing gets replaced unless it should. Platforms we have
               connected include Microsoft 365, Salesforce and Sage Intacct.
+            </p>
+            <p className="m-0">
+              <TextLink href="/services/system-integration">
+                How we connect your business systems
+              </TextLink>
             </p>
             <p className="m-0">
               Our founder has spent 19 years running application development and

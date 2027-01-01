@@ -10,6 +10,7 @@ const ROUTE_NAMES: Record<string, string> = {
   "/services/it-services-for-architecture-firms":
     "IT Services for Architecture Firms",
   "/services/managed-it-services-ontario": "Managed IT Services Ontario",
+  "/services/system-integration": "System Integration",
   "/blog": "Blog",
   "/pricing": "Pricing",
   "/onboarding": "Onboarding",
