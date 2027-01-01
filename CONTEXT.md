@@ -7,7 +7,7 @@ The language of the work Boximity does for its managed-IT clients, starting with
 ### Service requests
 
 **Service request**:
-A client's request to onboard or offboard one employee, filed through the client's intake link.
+A client's request to onboard, offboard, or grant travel access to one employee, filed through the client's intake link.
 _Avoid_: Intake, form submission
 
 **Requester**:
@@ -41,6 +41,36 @@ _Avoid_: Scheduled leave, voluntary departure
 **Involuntary departure**:
 A leaver service request handled ahead of other requests; access is cut once the requester confirms by phone. Its dates have no business-day rule.
 _Avoid_: Termination, firing
+
+**Travel access request**:
+A service request to let one employee sign in from outside the client's home country for a set period, for any reason. The client's manager approves the travel; the requester filing it is that approval. Boximity only grants and later removes the access.
+_Avoid_: Vacation request, travel exception, geo exception
+
+**Traveller**:
+The employee a travel access request covers.
+_Avoid_: User, vacationer
+
+**Travel notice**:
+The minimum lead time for a travel access request: departure is at least the second business day after the day the request is filed, counted in Toronto time. An urgent request (the traveller is already abroad or leaves sooner) skips it and is handled ahead of other requests.
+_Avoid_: Lead time, SLA
+
+**Travel close-out**:
+Removing a traveller's travel access once they are back, scheduled at the moment the travel access request is filed for the first business day after the return date. The travel access request stays open until the close-out is done.
+_Avoid_: Revert, restore access, cleanup
+
+### Newsletter
+
+**Boximity Weekly** (working title):
+Boximity's one email list, sent every Tuesday. It replaces the monthly security brief.
+_Avoid_: Monthly brief, security brief, roundup, digest
+
+**Subscriber**:
+A person who gave express consent to receive Boximity Weekly. A subscriber is not a lead.
+_Avoid_: Lead, contact, opt-in (for the person)
+
+**Consent source**:
+Where a subscriber gave consent: the page, placement or campaign link they signed up from.
+_Avoid_: Referrer, channel, origin
 
 ### Agreements
 
