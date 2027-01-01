@@ -12,7 +12,7 @@ import { TagChipList } from "@/app/components/TagChip";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Insights, tips, and best practices for managed IT and small business technology.",
+    "Practical advice on managed IT and connecting the business systems your firm runs on.",
   alternates: {
     canonical: "/blog",
   },
@@ -34,8 +34,8 @@ export default function BlogPage() {
           Blog
         </h1>
         <p className="m-0 max-w-[52ch] text-h3 leading-snug text-muted">
-          Insights, tips, and best practices for enterprise IT solutions and
-          small business technology.
+          Practical advice on managed IT and connecting the business systems
+          your firm runs on.
         </p>
       </section>
 

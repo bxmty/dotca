@@ -1,12 +1,12 @@
 ---
 route: /pricing
 title: "Pricing Plans"
-description: "Choose the IT service package that fits your small business needs. Basic, Standard, and Premium plans available with features including password management, web hosting, and Microsoft tools."
+description: "Managed IT pricing per user: Free, Basic, Standard and Premium plans. System connections are scoped and quoted separately."
 ---
 
-# Technology Solutions That Fit Your Budget
+# Managed IT Pricing
 
-Enterprise-grade technology solutions without enterprise-level complexity or cost. Choose the package that best fits your business needs.
+Per-user plans for managed IT that connects your business. System connections are scoped and quoted separately.
 
 ## Free
 
@@ -88,7 +88,7 @@ Our Password Manager includes secure credential storage, password generation, mu
 
 ### How long does implementation typically take?
 
-For most small businesses, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.
+For most firms, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.
 
 ### Do these prices include all necessary software licenses?
 

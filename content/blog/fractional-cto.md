@@ -113,7 +113,7 @@ Fractional CTO + Managed IT: $30,000-$42,000/year
 - Strategic guidance: Included
 - Tactical execution: Included
 - Vendor management: Included
-- 24/7 monitoring: Included
+- 24/7 automated monitoring: Included
 - Team of experts: Included
 - Business-focused approach: Included
 
@@ -207,7 +207,7 @@ We don't just provide technical support—we partner with you to align technolog
 
 - A dedicated fractional CTO who knows your business
 - A team of technical specialists for execution
-- 24/7 monitoring and support
+- 24/7 automated monitoring and support
 - Strategic guidance customized to professional services
 
 The result: technology that supports your growth instead of holding you back, time saved for billable work, and confidence that someone who understands both technology and business is looking out for you.

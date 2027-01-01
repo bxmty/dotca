@@ -19,7 +19,6 @@ const content: ServiceLandingContent = {
     imageAlt: "Unused since the hero went type-only",
     card: {
       intro: "Everything your test team needs:",
-      items: ["24/7 Proactive Monitoring", "Unlimited Help Desk Support"],
     },
   },
   pricingNote: "See pricing page for full details and team sizes",
@@ -31,7 +30,7 @@ const content: ServiceLandingContent = {
       label: "average help desk response",
       source: "Boximity ticket data, 2025",
     },
-    { value: "$1,250", label: "per month for five users" },
+    { value: "$500", label: "per month for five users" },
   ],
   why: {
     heading: "Why Test Firms Need IT",
@@ -50,11 +49,7 @@ const content: ServiceLandingContent = {
     },
   },
   pack: {
-    heading: "Comprehensive Cloud Stack for Test Firms",
-    groups: [
-      { title: "Cybersecurity", items: ["Endpoint protection"] },
-      { title: "Backup", items: ["Daily backups", "Restore testing"] },
-    ],
+    heading: "Standard Plan for Test Firms",
   },
   serviceAreas: {
     heading: "Test Coverage",
@@ -103,12 +98,13 @@ describe("ServiceLandingPage", () => {
     ).toHaveAttribute("href", "/security-assessment");
     expect(
       within(hero).getByRole("link", {
-        name: "View Comprehensive Cloud Stack Pricing",
+        name: "View Standard Plan Pricing",
       }),
     ).toHaveAttribute("href", "/pricing");
 
     // The price is the accent in the fact line; the trust lines ride along
-    expect(within(hero).getByText("$1,250")).toHaveClass("text-fig");
+    expect(within(hero).getByText("$249")).toHaveClass("text-fig");
+    expect(hero).toHaveTextContent("per user per month, 5-user minimum");
     expect(
       within(hero).getByText("Serving test firms across Canada"),
     ).toBeInTheDocument();
@@ -186,12 +182,10 @@ describe("ServiceLandingPage", () => {
     expect(within(what).getByText("Backup")).toBeInTheDocument();
   });
 
-  it("renders one offer with the pack groups beside it", () => {
+  it("renders one offer listing what Standard includes", () => {
     render(<ServiceLandingPage content={content} />);
 
-    const pack = getSectionByHeading(
-      "Comprehensive Cloud Stack for Test Firms",
-    );
+    const pack = getSectionByHeading("Standard Plan for Test Firms");
     expect(
       within(pack).getByText("Everything your test team needs:"),
     ).toBeInTheDocument();
@@ -200,24 +194,39 @@ describe("ServiceLandingPage", () => {
     expect(
       within(pack).getByRole("heading", {
         level: 3,
-        name: "Comprehensive Cloud Stack",
+        name: "Standard",
       }),
     ).toBeInTheDocument();
-    expect(within(pack).getAllByText("$1,250")).toHaveLength(1);
+    expect(within(pack).getAllByText("$249")).toHaveLength(1);
+    expect(
+      within(pack).getByText("per user per month, 5-user minimum"),
+    ).toBeInTheDocument();
     expect(
       within(pack).getByRole("link", { name: "Start Your Free Assessment" }),
     ).toHaveAttribute("href", "/security-assessment");
     expect(
       within(pack).getByText(/No contracts · 30-day money-back guarantee/),
     ).toBeInTheDocument();
+    // Basic's and Standard's own features, as the pricing page words them
     expect(
-      within(pack).getByText("24/7 Proactive Monitoring"),
-    ).toBeInTheDocument();
-
-    expect(
-      within(pack).getByRole("heading", { level: 3, name: "Backup" }),
-    ).toBeInTheDocument();
-    expect(within(pack).getByText("Restore testing")).toBeInTheDocument();
+      within(pack)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual([
+      "Password Manager",
+      "Business Email Solution",
+      "Email Support (Business Hours)",
+      "Setup & Onboarding Assistance",
+      "Periodic security posture reviews",
+      "Managed antivirus",
+      "24/7 automated monitoring",
+      "Professional Web Hosting",
+      "Microsoft Collaboration Tools",
+      "Quarterly IT Assessment",
+      "Extended Technical Support",
+      "Cloud Backup Solutions",
+      "Email and phone support",
+    ]);
     expect(
       within(pack).getByRole("link", {
         name: "See pricing page for full details and team sizes",

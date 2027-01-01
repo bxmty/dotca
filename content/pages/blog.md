@@ -1,12 +1,12 @@
 ---
 route: /blog
 title: "Blog"
-description: "Insights, tips, and best practices for managed IT and small business technology."
+description: "Practical advice on managed IT and connecting the business systems your firm runs on."
 ---
 
 # Blog
 
-Insights, tips, and best practices for managed IT and small business technology.
+Practical advice on managed IT and connecting the business systems your firm runs on.
 
 ## Featured Posts
 

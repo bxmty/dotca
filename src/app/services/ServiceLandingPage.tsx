@@ -9,6 +9,7 @@ import Section from "@/app/components/Section";
 import SectionHead from "@/app/components/SectionHead";
 import TextLink from "@/app/components/TextLink";
 import TickList from "@/app/components/TickList";
+import { standardOffer } from "@/lib/plan-catalog";
 
 export interface ServiceFaq {
   question: string;
@@ -24,7 +25,6 @@ export interface ServiceLandingContent {
     imageAlt?: string;
     card: {
       intro: string;
-      items: string[];
     };
   };
   /** e.g. "See pricing page for full details and firm sizes" */
@@ -51,7 +51,6 @@ export interface ServiceLandingContent {
   };
   pack: {
     heading: string;
-    groups: { title: string; items: string[] }[];
   };
   /** Optional regional coverage section (used by the Ontario page) */
   serviceAreas?: {
@@ -76,8 +75,7 @@ export interface ServiceLandingContent {
   };
 }
 
-// The Comprehensive Cloud Stack is the one offer on every service page.
-const PACK_PRICE = "$1,250";
+// The Standard plan is the one offer on every service page.
 const PACK_TERMS =
   "No contracts · 30-day money-back guarantee · Cancel anytime";
 const ASSESSMENT_HREF = "/security-assessment";
@@ -111,7 +109,7 @@ export default function ServiceLandingPage({
               Get Free IT Assessment
             </ButtonLink>
             <ButtonLink variant="secondary" href="/pricing">
-              View Comprehensive Cloud Stack Pricing
+              View Standard Plan Pricing
             </ButtonLink>
           </>
         }
@@ -119,8 +117,8 @@ export default function ServiceLandingPage({
         facts={
           <>
             <span>
-              <b className="font-medium text-fig">{PACK_PRICE}</b> per month,
-              Comprehensive Cloud Stack
+              <b className="font-medium text-fig">{standardOffer.price}</b>{" "}
+              {standardOffer.priceUnit}, Standard plan
             </span>
             <span>{hero.trustLine}</span>
             {trustSignal && <span>{trustSignal}</span>}
@@ -165,21 +163,15 @@ export default function ServiceLandingPage({
       <Section>
         <SectionHead title={pack.heading} lede={hero.card.intro} />
         <Offer
-          title="Comprehensive Cloud Stack"
-          price={PACK_PRICE}
-          priceUnit="per month for 5 users"
+          title="Standard"
+          price={standardOffer.price}
+          priceUnit={standardOffer.priceUnit}
           action={{
             href: ASSESSMENT_HREF,
             label: "Start Your Free Assessment",
           }}
           terms={PACK_TERMS}
-          includes={hero.card.items}
-        />
-        <RuledGrid
-          items={pack.groups.map((group) => ({
-            title: group.title,
-            body: <TickList items={group.items.map((label) => ({ label }))} />,
-          }))}
+          includes={standardOffer.features}
         />
         <p className="m-0 text-small">
           <TextLink href="/pricing">{pricingNote}</TextLink>

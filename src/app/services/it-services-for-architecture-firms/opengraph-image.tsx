@@ -1,3 +1,4 @@
+import { standardOffer } from "@/lib/plan-catalog";
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
 
 export const size = OG_IMAGE_SIZE;
@@ -8,6 +9,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "SERVICES",
     title: "IT Services for Architecture Firms",
-    footer: "Comprehensive Cloud Stack from $1,250/month",
+    footer: `Standard: ${standardOffer.price} ${standardOffer.priceUnit}`,
   });
 }

@@ -63,7 +63,7 @@ const packageItems = [
       "Dispatch, ERP, accounting, CRM and CAD, entered once and kept in step",
   },
   {
-    label: "24/7 monitoring and help desk",
+    label: "Help desk and 24/7 automated monitoring",
     detail: "Problems caught early, and someone to call who answers",
   },
   {

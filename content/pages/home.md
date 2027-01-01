@@ -47,7 +47,7 @@ Our founder has spent 19 years running application development and support for o
 ### What the managed package covers:
 
 - **Your business systems, connected** — Dispatch, ERP, accounting, CRM and CAD, entered once and kept in step
-- **24/7 monitoring and help desk** — Problems caught early, and someone to call who answers
+- **Help desk and 24/7 automated monitoring** — Problems caught early, and someone to call who answers
 - **Microsoft 365 and security** — Managed accounts, protection and backup, without the overhead
 
 [Start Your Free Assessment] [See Pricing]

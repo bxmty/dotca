@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   {
     question: "How long does implementation typically take?",
     answer:
-      "For most small businesses, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
+      "For most firms, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.",
   },
   {
     question: "Do these prices include all necessary software licenses?",
@@ -228,8 +228,8 @@ export default function Pricing() {
   return (
     <>
       <PageHero
-        heading="Technology Solutions That Fit Your Budget"
-        lead="Enterprise-grade technology solutions without enterprise-level complexity or cost. Choose the package that best fits your business needs."
+        heading="Managed IT Pricing"
+        lead="Per-user plans for managed IT that connects your business. System connections are scoped and quoted separately."
       />
 
       <section

@@ -112,7 +112,7 @@ We don't sell backup software. We build recovery certainty.
 First, we audit what you have (usually nothing that works).
 Then we design systems ransomware can't touch—immutable, offline, tested.
 We create recovery playbooks specific to your business.
-We monitor everything 24/7 so failures get caught before they matter.
+We run 24/7 automated monitoring so failures get caught before they matter.
 
 For logistics companies, we know dispatch systems come back first. Customer databases second. Everything else can wait.
 
