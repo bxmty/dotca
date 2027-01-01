@@ -112,6 +112,10 @@ Fill in your information, then continue to our secure payment form.
 
 [Processing…]
 
+_Monthly:_ Monthly billing: no minimum term and no exit fee. Cancel for any reason on 90 days' written notice.
+
+_Annual:_ Annual billing: 12-month minimum term. Cancel for any reason on 90 days' written notice. If you leave before the term ends, the exit fee is capped at three months of fees and we refund the rest of your unused prepayment. No exit fee after the first 12 months.
+
 Need invoicing or a custom plan? [Contact us →]
 
 **Tax** — Calculated at next step

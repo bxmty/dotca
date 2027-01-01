@@ -47,6 +47,8 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **3.2** After expiry, the term automatically extends for the same period unless terminated under clause 4.
 
+**3.3** For Plans bought through Our online checkout, clause 3.1 does not apply. Annual billing has a minimum term of twelve (12) months from the date of first payment. Monthly billing has no minimum term.
+
 ### 4. TERMINATION
 
 **4.1** You may terminate upon ninety (90) days written notice if We materially fail to fulfil obligations and don’t cure within thirty (30) days.
@@ -57,7 +59,15 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **4.4** We will assist with orderly termination and You agree to pay for such assistance at Our normal rates.
 
-**4.5** If You terminate under clause 4.2 during the minimum term set out in Our Quote, You agree to pay the lesser of (a) all remaining payments owing for that minimum term, or (b) three (3) months of Your then-current fees, as liquidated damages. No liquidated damages apply to termination occurring after the minimum term has expired.
+**4.5 Exit fee:** If You terminate under clause 4.2 and termination takes effect before the original minimum term ends, You agree to pay an exit fee as liquidated damages. The exit fee is the lesser of (a) the fees for the part of that minimum term remaining after termination takes effect, or (b) three (3) months of Your then-current fees. No exit fee applies once the original minimum term has ended, including during any renewal term, or where there is no minimum term.
+
+**4.6 Annual prepayment:** If You paid annually through Our online checkout and terminate under clause 4.1 or 4.2, We refund the fees You have prepaid for the period after termination takes effect, less any exit fee.
+
+**4.7 Money-back guarantee:** A new client may cancel its first paid Plan by asking Us in writing within thirty (30) days of Your first payment. We then refund all Plan fees You have paid, including an annual prepayment, and the agreement ends with no notice period or exit fee.
+
+**4.8 Guarantee exclusions:** The money-back guarantee does not refund hardware, third-party licences that are not refundable to Us, or work connecting Your business systems that is quoted separately.
+
+**4.9 New agreements only:** Clauses 3.3, 4, 11.7, 12.5 and 21.9 as set out in this version apply only to agreements made on or after December 31, 2026. Agreements made before that date are not affected and keep the terms that applied to them.
 
 ### 5. REPRESENTATIONS
 
@@ -137,7 +147,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **11.6** Credit checks may be undertaken.
 
-**11.7** Orders cannot be cancelled unless We agree.
+**11.7** Except as set out in clause 4, orders cannot be cancelled unless We agree.
 
 **11.8** You must co-operate with Our processes and procedures.
 
@@ -151,7 +161,7 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 **12.4** Call-out fees may apply.
 
-**12.5** Return/Cancellation fees may apply.
+**12.5** Return/Cancellation fees may apply to Goods. Ending a Plan is governed by clause 4.
 
 **12.6** Out-of-pocket expenses charged.
 
@@ -250,6 +260,8 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 **21.7** Statutory rights preserved.
 
 **21.8** Severance of invalid provisions.
+
+**21.9 Security breaches:** The Free plan is information only: it includes no antivirus, no automated alerts and no monitoring. To the extent permitted by law, We are not liable for any security breach of Your devices, systems or data under the Free plan, or for any loss arising from one.
 
 ### 22. ERRORS AND OMISSIONS
 
@@ -474,13 +486,13 @@ In these Conditions, the Rate Schedule and every Quote, Order, Plan contract, or
 
 By ordering Goods or Services from Boximity Inc., or by making payment for Goods or Services, You acknowledge that You have read, understood, and agree to be bound by these Business-to-Business Terms and Conditions.
 
-**Effective Date:** December 4, 2025
+**Effective Date:** December 31, 2026
 
 **Boximity Inc.**
 Whitby, Ontario, Canada
 
 ---
 
-**Version:** 2.0 - Ontario B2B
+**Version:** 2.1 - Ontario B2B
 
-**Last Updated:** December 4, 2025
+**Last Updated:** December 31, 2026

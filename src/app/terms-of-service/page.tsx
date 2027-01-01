@@ -1,6 +1,8 @@
 import ProsePage from "@/app/components/ProsePage";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
 
+const EFFECTIVE_DATE = "December 31, 2026";
+
 export default function TermsOfService() {
   return (
     <ProsePage>
@@ -138,6 +140,12 @@ export default function TermsOfService() {
           <strong>3.2</strong> After expiry, the term automatically extends for
           the same period unless terminated under clause 4.
         </p>
+        <p>
+          <strong>3.3</strong> For Plans bought through Our online checkout,
+          clause 3.1 does not apply. Annual billing has a minimum term of twelve
+          (12) months from the date of first payment. Monthly billing has no
+          minimum term.
+        </p>
 
         <h3>4. TERMINATION</h3>
         <p>
@@ -146,16 +154,51 @@ export default function TermsOfService() {
           within thirty (30) days.
         </p>
         <p>
-          <strong>4.2</strong> We may terminate upon ninety (90) days written
+          <strong>4.2</strong> You may also terminate for any reason upon ninety
+          (90) days written notice.
+        </p>
+        <p>
+          <strong>4.3</strong> We may terminate upon ninety (90) days written
           notice.
         </p>
         <p>
-          <strong>4.3</strong> We will assist with orderly termination and You
+          <strong>4.4</strong> We will assist with orderly termination and You
           agree to pay for such assistance at Our normal rates.
         </p>
         <p>
-          <strong>4.4</strong> Early termination requires payment of all
-          remaining payments as liquidated damages.
+          <strong>4.5 Exit fee:</strong> If You terminate under clause 4.2 and
+          termination takes effect before the original minimum term ends, You
+          agree to pay an exit fee as liquidated damages. The exit fee is the
+          lesser of (a) the fees for the part of that minimum term remaining
+          after termination takes effect, or (b) three (3) months of Your
+          then-current fees. No exit fee applies once the original minimum term
+          has ended, including during any renewal term, or where there is no
+          minimum term.
+        </p>
+        <p>
+          <strong>4.6 Annual prepayment:</strong> If You paid annually through
+          Our online checkout and terminate under clause 4.1 or 4.2, We refund
+          the fees You have prepaid for the period after termination takes
+          effect, less any exit fee.
+        </p>
+        <p>
+          <strong>4.7 Money-back guarantee:</strong> A new client may cancel its
+          first paid Plan by asking Us in writing within thirty (30) days of
+          Your first payment. We then refund all Plan fees You have paid,
+          including an annual prepayment, and the agreement ends with no notice
+          period or exit fee.
+        </p>
+        <p>
+          <strong>4.8 Guarantee exclusions:</strong> The money-back guarantee
+          does not refund hardware, third-party licences that are not refundable
+          to Us, or work connecting Your business systems that is quoted
+          separately.
+        </p>
+        <p>
+          <strong>4.9 New agreements only:</strong> Clauses 3.3, 4, 11.7, 12.5
+          and 21.9 as set out in this version apply only to agreements made on
+          or after {EFFECTIVE_DATE}. Agreements made before that date are not
+          affected and keep the terms that applied to them.
         </p>
 
         <h3>5. REPRESENTATIONS</h3>
@@ -286,7 +329,8 @@ export default function TermsOfService() {
           <strong>11.6</strong> Credit checks may be undertaken.
         </p>
         <p>
-          <strong>11.7</strong> Orders cannot be cancelled unless We agree.
+          <strong>11.7</strong> Except as set out in clause 4, orders cannot be
+          cancelled unless We agree.
         </p>
         <p>
           <strong>11.8</strong> You must co-operate with Our processes and
@@ -307,7 +351,8 @@ export default function TermsOfService() {
           <strong>12.4</strong> Call-out fees may apply.
         </p>
         <p>
-          <strong>12.5</strong> Return/Cancellation fees may apply.
+          <strong>12.5</strong> Return/Cancellation fees may apply to Goods.
+          Ending a Plan is governed by clause 4.
         </p>
         <p>
           <strong>12.6</strong> Out-of-pocket expenses charged.
@@ -448,6 +493,13 @@ export default function TermsOfService() {
         </p>
         <p>
           <strong>21.8</strong> Severance of invalid provisions.
+        </p>
+        <p>
+          <strong>21.9 Security breaches:</strong> The Free plan is information
+          only: it includes no antivirus, no automated alerts and no monitoring.
+          To the extent permitted by law, We are not liable for any security
+          breach of Your devices, systems or data under the Free plan, or for
+          any loss arising from one.
         </p>
 
         <h3>22. ERRORS AND OMISSIONS</h3>
@@ -784,7 +836,7 @@ export default function TermsOfService() {
 
       <footer className="grid gap-3 border-t border-rule pt-4 text-small text-muted">
         <p>
-          <strong>Effective Date:</strong> December 4, 2025
+          <strong>Effective Date:</strong> {EFFECTIVE_DATE}
         </p>
         <p>
           <strong>Boximity Inc.</strong>
@@ -793,9 +845,9 @@ export default function TermsOfService() {
         </p>
         <hr />
         <p>
-          <strong>Version:</strong> 2.0 - Ontario B2B
+          <strong>Version:</strong> 2.1 - Ontario B2B
           <br />
-          <strong>Last Updated:</strong> December 4, 2025
+          <strong>Last Updated:</strong> {EFFECTIVE_DATE}
         </p>
       </footer>
     </ProsePage>
