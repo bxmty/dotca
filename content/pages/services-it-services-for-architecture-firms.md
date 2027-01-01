@@ -25,9 +25,7 @@ _See pricing page for full details and firm sizes_
 - Microsoft 365 Management
 - Unlimited Help Desk Support
 
-✓ No contracts • ✓ 30-day money-back guarantee
-
-_Trusted by architecture firms since 2020_
+✓ 30-day money-back guarantee
 
 ## Why Architecture Firms Need Specialized IT Services
 
@@ -74,7 +72,7 @@ Unlike traditional IT companies that focus solely on technology, our IT services
 
 ### $1,250/month
 
-For 5 users • No contracts • Cancel anytime
+For 5 users • 30-day money-back guarantee
 
 _See pricing page for full details and firm sizes_
 
@@ -102,7 +100,6 @@ _See pricing page for full details and firm sizes_
 #### Unlimited Help Desk Support
 
 - Phone, email, and chat support for design teams
-- Average 15-minute response time
 - Remote troubleshooting for CAD and BIM software
 - Architectural software training and guidance
 
@@ -132,9 +129,9 @@ Yes, our IT support for architecture firms is designed to work with AutoCAD, Rev
 
 ## Ready to Transform Your Architecture Firm with Professional IT Services?
 
-Join hundreds of architecture firms that have eliminated IT headaches and regained focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.
+Eliminate IT headaches and regain focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.
 
 [Get Free IT Assessment]
 [View All Pricing Options]
 
-_✓ No contracts • ✓ 30-day money-back guarantee_
+_✓ 30-day money-back guarantee_

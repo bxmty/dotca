@@ -208,7 +208,7 @@ describe("ServiceLandingPage", () => {
       within(pack).getByRole("link", { name: "Start Your Free Assessment" }),
     ).toHaveAttribute("href", "/security-assessment");
     expect(
-      within(pack).getByText(/No contracts · 30-day money-back guarantee/),
+      within(pack).getByText("30-day money-back guarantee"),
     ).toBeInTheDocument();
     expect(
       within(pack).getByText("24/7 Proactive Monitoring"),
@@ -369,6 +369,16 @@ describe.each([
         .map((title) => title.textContent)
         .filter((text) => /\p{Extended_Pictographic}/u.test(text)),
     ).toEqual([]);
+  });
+
+  it("makes no claim without a record, and no cancel-anytime promise", () => {
+    const { container } = render(<Page />);
+
+    // textContent covers the FAQ JSON-LD as well as the visible copy
+    expect(container.textContent).not.toMatch(
+      /hundreds of|since 2020|15-minute|no (long-term )?contracts|cancel anytime|month-to-month/i,
+    );
+    expect(container.textContent).toContain("30-day money-back guarantee");
   });
 
   it("keeps the FAQPage JSON-LD unchanged", () => {

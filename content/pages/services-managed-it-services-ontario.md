@@ -25,7 +25,7 @@ _See pricing page for full details and team sizes_
 - Microsoft 365 Management
 - Unlimited Help Desk Support
 
-✓ No contracts • ✓ 30-day money-back guarantee
+✓ 30-day money-back guarantee
 
 ## Why Ontario Businesses Choose Managed IT Services
 
@@ -68,7 +68,7 @@ Unlike traditional IT companies that focus solely on technology, our managed IT 
 
 ### $1,250/month
 
-For 5 users • No contracts • Cancel anytime
+For 5 users • 30-day money-back guarantee
 
 _See pricing page for full details and team sizes_
 
@@ -150,10 +150,6 @@ Our managed IT services Ontario are designed specifically for firms that run on 
 
 Most Ontario businesses can be up and running with our managed IT services within 1–2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then implement our Comprehensive Cloud Stack solution. For urgent security concerns or critical issues, we can often provide immediate emergency support while the full implementation is underway.
 
-### Do you require long-term contracts for managed IT services Ontario?
-
-No long-term contracts required. Our managed IT services Ontario operate month-to-month, giving you the flexibility to adjust or cancel services as your business needs change. This approach builds trust and ensures our partnership remains mutually beneficial. We focus on delivering ongoing value that keeps you as a satisfied customer.
-
 ### What happens if there’s an IT emergency outside business hours?
 
 Our managed IT services Ontario include 24/7 proactive monitoring, which means we often detect and resolve issues before they become emergencies. For true emergencies, we provide after-hours support through our on-call technician network. Critical business systems are prioritized, and we work to minimize downtime and business impact.
@@ -169,4 +165,4 @@ We’re a young Ontario MSP building our client base — here’s exactly what t
 [Get Free IT Assessment]
 [View All Pricing Options]
 
-_✓ No contracts • ✓ 30-day money-back guarantee_
+_✓ 30-day money-back guarantee_

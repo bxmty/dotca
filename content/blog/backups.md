@@ -1,6 +1,6 @@
 ---
 title: "Backups Don’t Protect You From Ransomware. Here’s Why You’re Still at Risk."
-description: "Everyone thinks backups make them safe from ransomware. They’re dead wrong. Ransomware hunts down your backups first—and when it finds them (which it usually does), you’re looking at $340,000-$450,000 in recovery costs"
+description: "Backups alone don’t make you safe from ransomware, because attackers go after the backups too. Here’s where backup setups fail and what to do instead."
 date: "2026-01-14"
 author: "Boximity Team"
 tags: ["Cybersecurity", "Ransomware", "Backups", "Small Business"]
@@ -15,7 +15,7 @@ Everyone thinks backups make them safe from ransomware.
 
 They're dead wrong.
 
-Your backup strategy is probably the weakest link in your security. Ransomware doesn't just encrypt your files—it hunts down your backups first. And when it finds them (which it usually does), you're looking at $340,000-$450,000 in costs for a 15-person logistics company.
+Your backup strategy is probably the weakest link in your security. Ransomware doesn't just encrypt your files—it hunts down your backups first. In [a 2024 Sophos survey of organizations hit by ransomware](https://www.sophos.com/en-us/blog/the-impact-of-compromised-backups-on-ransomware-outcomes), 94% said the attackers tried to compromise their backups, and 57% of those attempts succeeded. Where backups were compromised, the median recovery cost was US$3 million, against US$375,000 where they weren't. Those organizations are larger than many small firms, but the pattern is the point.
 
 That USB drive plugged into your server? Ransomware can encrypt it.
 That cloud folder syncing automatically? Ransomware encrypts the synced versions too.
@@ -23,7 +23,7 @@ That backup server on your network? It's usually the first target.
 
 I've seen businesses lose weeks of productivity because they trusted their backups. Don't be next.
 
-Let's bust the biggest backup myths that are costing businesses millions.
+Let's bust the biggest backup myths.
 
 **Myth #1: "My backups are on a different drive/server/cloud"**
 
@@ -49,7 +49,7 @@ That's like having a fire extinguisher you never checked. It might work. It migh
 
 Recovery is chaos. Without a plan, you'll waste hours deciding what to restore first, how to do it, who to call. A simple ransomware attack turns into a weeks-long nightmare.
 
-Businesses without recovery plans take 10x longer to recover. And every extra day down costs you $10,000-$20,000 in lost revenue.
+Without a recovery plan, recovery takes longer, and every extra day down is lost revenue.
 
 **Myth #5: "Ransomware can't get to my backups"**
 
@@ -68,10 +68,10 @@ Use write-once, read-many storage that ransomware can't modify—even with admin
 Keep at least one copy completely disconnected from your network. No internet access. No network cables. Nothing. If ransomware infects your systems, it can't reach backups that aren't connected.
 
 **Follow the 3-2-1 rule religiously.**
-3 copies of your data. 2 different types of media. 1 copy offline. This isn't optional—it's the minimum to survive modern attacks.
+3 copies of your data. 2 different types of media. 1 copy off-site, as [CISA describes it](https://www.cisa.gov/resources-tools/resources/level-your-defenses-four-cybersecurity-best-practices-businesses). Keep at least one copy offline too. This isn't optional—it's the minimum to survive modern attacks.
 
 **Test everything monthly.**
-Restore files. Restore systems. Time how long it takes. If your backups take longer than 4 hours to recover, they're too slow for business survival.
+Restore files. Restore systems. Time how long it takes. Decide in advance how long you can afford to be down; we'd start from a 4-hour target (an assumption, so set your own).
 
 **Build a recovery playbook.**
 Know exactly what comes back first: dispatch systems for logistics companies, payment processing for retailers, patient records for healthcare. Without this, recovery turns into expensive guesswork.
@@ -79,7 +79,7 @@ Know exactly what comes back first: dispatch systems for logistics companies, pa
 **Monitor constantly.**
 Your backup system should alert you instantly if backups fail. Don't wait months to discover they're broken.
 
-When done right, recovery costs $3,000-$8,000 instead of $340,000-$450,000. That's the difference between a bad day and business bankruptcy.
+Done right, that is the difference between a bad day and a business-threatening one.
 
 **What Most Businesses Get Wrong (And You Probably Are Too)**
 
@@ -103,7 +103,7 @@ Backups need monitoring, updates, capacity checks. If you're not actively managi
 **You wing recovery.**
 No playbook means chaos. You'll guess wrong, take forever, and lose more money than necessary.
 
-These mistakes cost businesses $340,000-$450,000 per incident. Don't be the next statistic.
+Don't be the next statistic.
 
 **We Build Backup Systems That Actually Protect You**
 
@@ -112,11 +112,11 @@ We don't sell backup software. We build recovery certainty.
 First, we audit what you have (usually nothing that works).
 Then we design systems ransomware can't touch—immutable, offline, tested.
 We create recovery playbooks specific to your business.
-We monitor everything 24/7 so failures get caught before they matter.
+We monitor backups so failures get caught before they matter.
 
 For logistics companies, we know dispatch systems come back first. Customer databases second. Everything else can wait.
 
-We test quarterly to ensure you recover in hours, not weeks. Because when ransomware strikes, time costs you $10,000-$20,000 per day.
+We test quarterly to ensure you recover in hours, not weeks. Because when ransomware strikes, every day down costs you.
 
 You get peace of mind. We handle the complexity. Ransomware loses.
 
@@ -128,7 +128,7 @@ Most business owners aren't. And they're right to worry.
 
 We spend 30 minutes assessing your current setup, identifying the gaps, and showing you exactly what needs to change. No sales pitch. Just honest evaluation.
 
-Because the next ransomware attack is coming. And if your backups fail, you're looking at $340,000-$450,000 in costs.
+If your backups fail during an attack, your options shrink fast.
 
 Don't wait for the attack to discover your backups are worthless.
 
