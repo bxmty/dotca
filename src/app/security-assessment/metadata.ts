@@ -4,9 +4,9 @@ import { loadQuizConfig } from "@/lib/security-assessment";
 const config = loadQuizConfig();
 
 export const metadata: Metadata = {
-  title: "Free Cybersecurity Assessment for Small Business",
+  title: "Free Cybersecurity Assessment",
   description:
-    "Find out how exposed your business is in about 3 minutes. A free, plain-language cybersecurity self-assessment for solopreneurs and small businesses, with a personalized risk profile.",
+    "Find out how exposed your business is in about 3 minutes. A free, plain-language cybersecurity self-assessment for firms that run on several business systems, with a personalized risk profile.",
   alternates: {
     canonical: "/security-assessment",
   },

@@ -8,7 +8,7 @@ import Section from "./components/Section";
 import SectionHead from "./components/SectionHead";
 import Steps from "./components/Steps";
 import TickList from "./components/TickList";
-import { TEXT_LINK_CLASS_NAME } from "./components/TextLink";
+import TextLink, { TEXT_LINK_CLASS_NAME } from "./components/TextLink";
 import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_PHONE_TEL_HREF,
@@ -16,7 +16,10 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Managed IT That Connects Your Business",
+  // Absolute: the layout's title template does not reach its own segment
+  title: {
+    absolute: "Managed IT That Connects Your Business | Boximity MSP",
+  },
   description:
     "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
   alternates: {
@@ -63,7 +66,7 @@ const packageItems = [
       "Dispatch, ERP, accounting, CRM and CAD, entered once and kept in step",
   },
   {
-    label: "24/7 monitoring and help desk",
+    label: "Help desk and 24/7 automated monitoring",
     detail: "Problems caught early, and someone to call who answers",
   },
   {
@@ -129,7 +132,7 @@ export default function Home() {
         lead="Enter it once, get it right, bill it on time: dispatch, ERP, accounting and CRM kept in step."
         actions={
           <>
-            <ButtonLink variant="primary" href="#contact">
+            <ButtonLink variant="primary" href="/book">
               Get a Business-First IT Assessment
             </ButtonLink>
             <ButtonLink variant="secondary" href="#solutions">
@@ -174,6 +177,11 @@ export default function Home() {
               before you spend anything. We work with what you already run:
               nothing gets replaced unless it should. Platforms we have
               connected include Microsoft 365, Salesforce and Sage Intacct.
+            </p>
+            <p className="m-0">
+              <TextLink href="/services/system-integration">
+                How we connect your business systems
+              </TextLink>
             </p>
             <p className="m-0">
               Our founder has spent 19 years running application development and

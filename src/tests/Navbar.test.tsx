@@ -62,7 +62,7 @@ describe("Navbar mobile toggle", () => {
   it("hides the panel on phones until it is opened", () => {
     render(<Navbar />);
     const panel = document.getElementById("navbarNav");
-    expect(panel).toHaveClass("hidden", "md:flex");
+    expect(panel).toHaveClass("hidden", "lg:flex");
 
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     expect(panel).not.toHaveClass("hidden");
@@ -82,19 +82,21 @@ describe("Navbar brand", () => {
 });
 
 describe("Navbar links", () => {
-  it("shows exactly four links, with Contact the only jump to a home section", () => {
+  it("shows exactly five links, with Contact the only jump to a home section", () => {
     render(<Navbar />);
 
     const list = within(getPrimaryNav()).getByRole("list");
     const links = within(list).getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual([
       "Services",
+      "Integration",
       "Pricing",
       "Blog",
       "Contact",
     ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/services/managed-it-services-ontario",
+      "/services/system-integration",
       "/pricing",
       "/blog",
       "/#contact",
@@ -119,6 +121,7 @@ describe("Navbar current page", () => {
     ["/blog/some-post", "Blog"],
     ["/services/managed-it-services-ontario", "Services"],
     ["/services/it-services-for-architecture-firms", "Services"],
+    ["/services/system-integration", "Integration"],
   ])("marks %s as the %s page", (pathname, label) => {
     mockUsePathname.mockReturnValue(pathname);
     render(<Navbar />);

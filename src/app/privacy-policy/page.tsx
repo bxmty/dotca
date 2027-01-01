@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
       <h2>8. Contact Us</h2>
       <p>
         If you have any questions about this privacy policy, please contact us
-        at privacy@boximity.com.
+        at hi@boximity.ca.
       </p>
     </ProsePage>
   );

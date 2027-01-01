@@ -114,6 +114,14 @@ const BILLING_CYCLE_OPTIONS: readonly SegmentedOption<BillingCycle>[] = [
   },
 ];
 
+// Must match clauses 3.3 and 4 of the Terms of Service
+const EXIT_RULES: Record<BillingCycle, string> = {
+  monthly:
+    "Monthly billing: no minimum term and no exit fee. Cancel for any reason on 90 days' written notice.",
+  annual:
+    "Annual billing: 12-month minimum term. Cancel for any reason on 90 days' written notice. If you leave before the term ends, the exit fee is capped at three months of fees and we refund the rest of your unused prepayment. No exit fee after the first 12 months.",
+};
+
 const SUMMARY_ROW_CLASS_NAME = "flex justify-between gap-4";
 const PRICE_CLASS_NAME = "font-mono font-medium tabular-nums";
 
@@ -489,6 +497,8 @@ export default function Checkout() {
                 </Button>
               </div>
             )}
+
+            <p className="m-0 text-small">{EXIT_RULES[billingCycle]}</p>
 
             <p className="m-0 text-small text-muted">
               Need invoicing or a custom plan?{" "}

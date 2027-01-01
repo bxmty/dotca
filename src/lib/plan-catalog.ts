@@ -8,7 +8,11 @@
  * Price resolved server-side (see lib/pricing.ts), never from this file.
  */
 
-import type { BillingCycle, PlanName } from "./pricing";
+import {
+  MIN_EMPLOYEE_COUNT,
+  type BillingCycle,
+  type PlanName,
+} from "./pricing";
 
 export interface Plan {
   name: PlanName;
@@ -16,6 +20,8 @@ export interface Plan {
   monthlyUnitPriceInDollars: number;
   description: string;
   features: readonly string[];
+  /** Small print shown under the features on the pricing sheet. */
+  note?: string;
   cta: string;
   /** Marks the Recommended plan on the pricing sheet. */
   isRecommended?: boolean;
@@ -25,12 +31,14 @@ export const planCatalog: readonly Plan[] = [
   {
     name: "Free",
     monthlyUnitPriceInDollars: 0,
-    description: "Device updates, antivirus and monitoring at no cost",
+    description:
+      "Information only: understand your device security posture at no cost",
     features: [
-      "Automatic Windows Updates",
-      "Basic Antivirus Protection",
-      "24/7 Device Monitoring",
+      "Syncro security agent (Windows only — Mac and Linux planned)",
+      "Periodic malware scans, plus a deeper scan when your security posture is poor",
+      "Remote support on request (billed separately)",
     ],
+    note: "The Free plan is information only: it includes no antivirus, no automated alerts, and no monitoring. Boximity is not liable if your device is breached.",
     cta: "Choose Free",
   },
   {
@@ -43,8 +51,8 @@ export const planCatalog: readonly Plan[] = [
       "Password Manager",
       "Business Email Solution",
       "Email Support (Business Hours)",
-      "Basic Security Monitoring",
       "Setup & Onboarding Assistance",
+      "Periodic security posture reviews",
     ],
     cta: "Choose Basic",
   },
@@ -55,12 +63,14 @@ export const planCatalog: readonly Plan[] = [
       "Our recommended option for growing businesses needing comprehensive IT support",
     features: [
       "Everything in Basic",
+      "Managed antivirus",
+      "24/7 automated monitoring",
       "Professional Web Hosting",
       "Microsoft Collaboration Tools",
       "Quarterly IT Assessment",
       "Extended Technical Support",
       "Cloud Backup Solutions",
-      "30-day email & phone support",
+      "Email and phone support",
     ],
     isRecommended: true,
     cta: "Choose Standard",
@@ -146,3 +156,27 @@ export function estimatePrice({
     totalInDollars: subtotalInDollars - discountInDollars,
   };
 }
+
+const basicPlan = findPlanByName("Basic");
+const standardPlan = findPlanByName("Standard");
+if (!basicPlan || !standardPlan) {
+  throw new Error("plan catalog is missing the Basic or Standard plan");
+}
+
+// Basic lines that a Standard line replaces; pricing and checkout keep both.
+const SUPERSEDED_FEATURES = new Set(["Email Support (Business Hours)"]);
+
+const standardPrice = `$${standardPlan.monthlyUnitPriceInDollars}`;
+const standardPriceUnit = `per user per month, ${MIN_EMPLOYEE_COUNT}-user minimum`;
+
+/** The Standard plan as the service pages, their metadata and cards sell it. */
+export const standardOffer = {
+  price: standardPrice,
+  priceUnit: standardPriceUnit,
+  priceLine: `${standardPrice} ${standardPriceUnit}`,
+  features: [...basicPlan.features, ...standardPlan.features].filter(
+    (feature) =>
+      !feature.startsWith("Everything in ") &&
+      !SUPERSEDED_FEATURES.has(feature),
+  ),
+};

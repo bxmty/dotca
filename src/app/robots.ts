@@ -20,13 +20,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: [
-        "/checkout",
-        "/checkout/",
-        "/onboarding",
-        "/onboarding/",
-        "/api/",
-      ],
+      // Checkout and onboarding stay crawlable so their noindex can be read.
+      disallow: ["/api/"],
     },
     sitemap: "https://boximity.ca/sitemap.xml",
   };

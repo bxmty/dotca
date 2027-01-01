@@ -12,9 +12,10 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 
 ## Names and sizes
 
-- **Offer name:** Comprehensive Cloud Stack (title case). The old name is retired.
-- **Minimum:** 5 users stays on the offer card ("per month for 5 users"). It is a minimum, not a per-user rate.
-- **Retired terms:** `Cloud 5 Pack`, "away from the desk", "Small Business Cloud Bundle", "Limited Time Offer", team sizes 5-10 / 5-15 and "5-user team" as an audience. Exceptions: `content/blog/fractional-cto.md`, the onboarding team-size dropdown, `docs/` and `tasks/` history.
+- **Offer name:** Standard, the plan as the pricing page lists it. "Comprehensive Cloud Stack" is retired (#936, reverses the 2026-11-09 decision in #767). Service pages list only what Standard includes, read from `src/lib/plan-catalog.ts`.
+- **Price and minimum:** the offer card reads "per user per month, 5-user minimum". Both figures come from `plan-catalog.ts` and `pricing.ts`.
+- **Monitoring:** "24/7 automated monitoring". Promise no overnight response; 24/7 support is Premium only.
+- **Retired terms:** "Comprehensive Cloud Stack", `Cloud 5 Pack`, "away from the desk", "Small Business Cloud Bundle", "Limited Time Offer", team sizes 5-10 / 5-15 and "5-user team" as an audience. Exceptions: `content/blog/fractional-cto.md`, the onboarding team-size dropdown, `docs/` and `tasks/` history.
 
 ## Prices
 
@@ -33,11 +34,9 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 ## Where the copy lives
 
 - Rendered copy: each service route's `content.ts(x)` and `page.tsx` (meta, JSON-LD), `src/app/page.tsx`, the shared `ServiceLandingPage`, the share cards (`opengraph-image.tsx`: service pages, root brand card, pricing, security assessment, checklist, resources), `src/lib/plan-catalog.ts`.
-- `content/pages/*.md` are text copies. Nothing renders them. Update the `.md` and the rendered file in the same commit, so the two stay in step.
 
 ## Done when a copy change ships
 
 1. `rg -i "cloud 5 pack|\b5[-–](10|15)\b|away from the desk" src content` returns only the exceptions above and the retired-copy assertion in `src/tests/page.test.tsx`. The `\b` matters: a bare `5-10` also matches "25-100".
 2. `rg -i "25[–-]100|around 100 staff" src content` returns nothing.
 3. `npm run check` passes, with tests updated where they assert the old copy.
-4. The `.md` mirror matches the rendered text.

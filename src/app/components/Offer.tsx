@@ -9,9 +9,9 @@ import TickList from "./TickList";
 type OfferProps = {
   title: string;
   /** The price with its currency symbol, e.g. "$99". */
-  price: string;
+  price?: string;
   /** What the price buys, e.g. "per month per user". */
-  priceUnit: string;
+  priceUnit?: string;
   action: { href: string; label: string };
   terms: string;
   includes: readonly string[];
@@ -29,12 +29,14 @@ export default function Offer({
     <div className="grid max-w-[760px] border border-rule bg-cell min-[620px]:grid-cols-2">
       <div className="grid content-start gap-3 p-5.5">
         <h3 className="m-0 text-h3 leading-tight font-semibold">{title}</h3>
-        <p className="m-0 grid gap-1">
-          <span className="font-mono text-h2 leading-tight font-medium text-fig tabular-nums">
-            {price}
-          </span>
-          <span className="font-mono text-label text-muted">{priceUnit}</span>
-        </p>
+        {price && (
+          <p className="m-0 grid gap-1">
+            <span className="font-mono text-h2 leading-tight font-medium text-fig tabular-nums">
+              {price}
+            </span>
+            <span className="font-mono text-label text-muted">{priceUnit}</span>
+          </p>
+        )}
         <ButtonLink variant="primary" href={action.href}>
           {action.label}
         </ButtonLink>

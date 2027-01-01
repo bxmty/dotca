@@ -51,6 +51,16 @@ import OntarioOgImage, {
   contentType as ontarioContentType,
   size as ontarioSize,
 } from "@/app/services/managed-it-services-ontario/opengraph-image";
+import IntegrationOgImage, {
+  alt as integrationAlt,
+  contentType as integrationContentType,
+  size as integrationSize,
+} from "@/app/services/system-integration/opengraph-image";
+import LogisticsOgImage, {
+  alt as logisticsAlt,
+  contentType as logisticsContentType,
+  size as logisticsSize,
+} from "@/app/services/logistics/opengraph-image";
 import BrandOgImage, {
   alt as brandAlt,
   contentType as brandContentType,
@@ -238,6 +248,20 @@ describe("opengraph-image route metadata", () => {
       "Managed IT Services Ontario - Boximity MSP",
     ],
     [
+      "integration",
+      integrationSize,
+      integrationContentType,
+      integrationAlt,
+      "Connect your business systems - Boximity MSP",
+    ],
+    [
+      "logistics",
+      logisticsSize,
+      logisticsContentType,
+      logisticsAlt,
+      "IT for Logistics Firms - Boximity MSP",
+    ],
+    [
       "brand",
       brandSize,
       brandContentType,
@@ -316,7 +340,9 @@ describe("service landing page social cards", () => {
     const { markup } = readRenderedCard();
     expect(markup).toContain("SERVICES");
     expect(markup).toContain("IT Services for Architecture Firms");
-    expect(markup).toContain("Comprehensive Cloud Stack from $1,250/month");
+    expect(markup).toContain(
+      "Standard: $249 per user per month, 5-user minimum",
+    );
   });
 
   it("renders the Ontario vertical with its entry price", () => {
@@ -325,7 +351,9 @@ describe("service landing page social cards", () => {
     const { markup } = readRenderedCard();
     expect(markup).toContain("SERVICES");
     expect(markup).toContain("Managed IT Services Ontario");
-    expect(markup).toContain("Comprehensive Cloud Stack from $1,250/month");
+    expect(markup).toContain(
+      "Standard: $249 per user per month, 5-user minimum",
+    );
   });
 });
 
@@ -338,6 +366,13 @@ describe("fixed-copy social cards", () => {
       "Enter it once. Get it right. Bill it on time.",
     ],
     ["pricing", PricingOgImage, "PRICING", "Pricing Plans"],
+    [
+      "integration",
+      IntegrationOgImage,
+      "SERVICES",
+      "Connect your business systems",
+    ],
+    ["logistics", LogisticsOgImage, "SERVICES", "IT for logistics firms"],
     [
       "security assessment",
       AssessmentOgImage,

@@ -48,3 +48,46 @@ describe("terms of service notice", () => {
     expect(notice).toHaveClass("hl");
   });
 });
+
+describe("terms of service exit rule", () => {
+  const renderTerms = () => render(<TermsOfService />).container.textContent;
+
+  it("lets a client leave on 90 days' notice with a capped exit fee", () => {
+    const terms = renderTerms();
+
+    expect(terms).toMatch(/for any reason upon ninety \(90\) days/);
+    expect(terms).toMatch(/lesser of/);
+    expect(terms).toMatch(/three \(3\) months/);
+    expect(terms).toMatch(
+      /No exit fee applies once the original minimum term has ended/,
+    );
+    expect(terms).toMatch(/Monthly billing has no minimum term/);
+    expect(terms).not.toMatch(/all remaining payments as liquidated damages/);
+  });
+
+  it("states the money-back guarantee and what it excludes", () => {
+    const terms = renderTerms();
+
+    expect(terms).toMatch(/Money-back guarantee/);
+    expect(terms).toMatch(/within thirty \(30\) days of Your first payment/);
+    expect(terms).toMatch(
+      /hardware, third-party licences that are not refundable/,
+    );
+  });
+
+  it("limits security-breach liability and spares existing agreements", () => {
+    const terms = renderTerms();
+
+    expect(terms).toMatch(/not liable for any security breach/);
+    expect(terms).toMatch(/Agreements made before that date are not affected/);
+  });
+});
+
+describe("Terms exit refunds and handover", () => {
+  it("refunds prepayment when Boximity ends it and waives guarantee handover", () => {
+    const { container } = render(<TermsOfService />);
+    const text = container.textContent?.replace(/\s+/g, " ");
+    expect(text).toContain("If We terminate under clause 4.3, We refund");
+    expect(text).toContain("if You cancel under clause 4.7");
+  });
+});
