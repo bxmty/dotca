@@ -39,7 +39,7 @@ A standalone business email service with a custom domain: $8–12/user/month. Ad
 
 For a five-person firm, you're looking at $190–$270/month in software costs alone—before you factor in the hours your office manager spends stitching these tools together, troubleshooting the ones that don't work, and onboarding new staff across five different platforms.
 
-Microsoft 365 Business Premium consolidates the security and collaboration pieces at $26.10/user/month (CAD). For five users, that's around $130/month in licensing. The integration isn't a bonus feature—it's the entire point.
+Microsoft 365 Business Premium consolidates the security and collaboration pieces at a [list price of CA$29.80/user/month](https://www.microsoft.com/en-ca/microsoft-365/business/microsoft-365-business-premium) (paid yearly, before tax, as of December 2026). For five users, that's $149/month in licensing. The integration isn't a bonus feature—it's the entire point.
 
 ---
 
@@ -49,18 +49,16 @@ There's a difference between having Microsoft 365 and using Microsoft 365.
 
 Many small firms that have an M365 subscription use only part of what they're paying for. Email, maybe Teams. The security features—the ones that would actually protect client data—are sitting unconfigured. Default settings. Factory-fresh vulnerabilities.
 
-This is where Boximity's Standard plan changes the equation. We don't just provision your Microsoft 365 licenses and hand you a username and password. We configure the security baseline (MFA, Safe Links, Safe Attachments, Intune policies), set up your email and domain correctly, migrate your existing data, and monitor your environment on an ongoing basis.
+Ask whoever manages your licences whether MFA, Safe Links, Safe Attachments and Intune policies are actually switched on.
 
-We also connect Microsoft 365 to the other systems your firm runs on, such as practice management and accounting, so information is entered once instead of retyped between them.
+Boximity's Standard plan includes Microsoft collaboration tools, a business email solution, setup and onboarding assistance, managed antivirus, 24/7 automated monitoring, cloud backup, a quarterly IT assessment, and email and phone support.
 
-When Microsoft releases a security update, it gets applied. When a device goes missing, it gets remotely wiped. When a threat is detected, it gets flagged before your team notices anything.
-
-That's IT that works the way it should—quietly, in the background, while you focus on billable work.
+Connecting Microsoft 365 to the other systems your firm runs on, such as practice management and accounting, is scoped and quoted separately from the plan. It means information is entered once instead of retyped between them.
 
 ---
 
 ## The Bottom Line
 
-Microsoft 365 Business Premium gives Ontario professional services firms enterprise-grade security and collaboration in a single, integrated platform. The Standard plan ensures you're actually getting the value you're paying for—configured correctly, monitored continuously, and managed proactively so technology stops being a distraction and starts being a foundation.
+Microsoft 365 Business Premium gives Ontario professional services firms enterprise-grade security and collaboration in a single, integrated platform. The Standard plan adds the support around it: setup help, managed antivirus, 24/7 automated monitoring, cloud backup and a quarterly IT assessment.
 
 **Ready to see what a properly configured Microsoft 365 environment looks like for your firm?** Book a free 30-minute Technology Alignment Session. We'll focus on your business goals first—and show you exactly what technology can do to support them.

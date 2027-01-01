@@ -23,9 +23,6 @@ export interface ServiceLandingContent {
     trustLine: string;
     /** Unused since the hero went type-only (decision 7). */
     imageAlt?: string;
-    card: {
-      intro: string;
-    };
   };
   /** e.g. "See pricing page for full details and firm sizes" */
   pricingNote: string;
@@ -51,9 +48,8 @@ export interface ServiceLandingContent {
     /** Optional link to a related page */
     link?: { href: string; label: string };
   };
-  pack: {
-    heading: string;
-  };
+  planHeading: string;
+  planIntro: string;
   /** Optional regional coverage section (used by the Ontario page) */
   serviceAreas?: {
     heading: string;
@@ -93,7 +89,8 @@ export default function ServiceLandingPage({
     keyFigures,
     why,
     what,
-    pack,
+    planHeading,
+    planIntro,
     serviceAreas,
     faq,
     finalCta,
@@ -167,7 +164,7 @@ export default function ServiceLandingPage({
       </Section>
 
       <Section>
-        <SectionHead title={pack.heading} lede={hero.card.intro} />
+        <SectionHead title={planHeading} lede={planIntro} />
         <Offer
           title="Standard"
           price={standardOffer.price}

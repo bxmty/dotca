@@ -6,9 +6,6 @@ export const architectureFirmsContent: ServiceLandingContent = {
     lead: "Managed IT for architecture firms that connects CAD/BIM to project accounting. Enter the project once, and it reaches time tracking, billing and invoicing. Our Standard plan covers your IT; connections are scoped and quoted separately.",
     trustLine: "Serving architecture firms across Canada",
     imageAlt: "Architecture firm office with design technology",
-    card: {
-      intro: "What the Standard plan includes for your firm:",
-    },
   },
   pricingNote: "See pricing page for full details and firm sizes",
   why: {
@@ -54,13 +51,12 @@ export const architectureFirmsContent: ServiceLandingContent = {
         { label: "Backup" },
         { label: "Support" },
         { label: "Cloud" },
-        { label: "Integration" },
+        { label: "Integration (quoted separately)" },
       ],
     },
   },
-  pack: {
-    heading: "The Standard Plan: IT Services for Architecture Firms",
-  },
+  planHeading: "The Standard Plan: IT Services for Architecture Firms",
+  planIntro: "What the Standard plan includes for your firm:",
   faq: {
     heading: "Frequently Asked Questions About Architecture Firm IT Services",
     items: [

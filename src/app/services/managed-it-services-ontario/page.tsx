@@ -7,7 +7,7 @@ import { ontarioContent } from "./content";
 
 export const metadata: Metadata = {
   title: "Managed IT Services Ontario | Professional IT Support",
-  description: `Managed IT for Ontario firms that connects the systems you already run. Standard plan: ${standardOffer.price} ${standardOffer.priceUnit}. Free IT assessment available.`,
+  description: `Managed IT for Ontario firms that connects the systems you already run. Standard plan: ${standardOffer.priceLine}. Free IT assessment available.`,
   keywords: [
     "managed IT services Ontario",
     "IT support Ontario",

@@ -71,7 +71,7 @@ Keep at least one copy completely disconnected from your network. No internet ac
 3 copies of your data. 2 different types of media. 1 copy off-site, as [CISA describes it](https://www.cisa.gov/resources-tools/resources/level-your-defenses-four-cybersecurity-best-practices-businesses). Keep at least one copy offline too. This isn't optional—it's the minimum to survive modern attacks.
 
 **Test everything monthly.**
-Restore files. Restore systems. Time how long it takes. Decide in advance how long you can afford to be down; we'd start from a 4-hour target (an assumption, so set your own).
+Restore files. Restore systems. Time how long it takes. Decide in advance how long you can afford to be down; we'd start from a 6-hour target, the same recovery time assumed in [our security post](/blog/enterprise-security) (an assumption, so set your own).
 
 **Build a recovery playbook.**
 Know exactly what comes back first: dispatch systems for logistics companies, payment processing for retailers, patient records for healthcare. Without this, recovery turns into expensive guesswork.

@@ -76,19 +76,19 @@ At 40 people you run several systems: practice management, billing, document man
 
 ## The Fix: Managed IT Sized for a Growing Firm
 
-You don't need enterprise IT. You need something designed specifically for professional services firms like yours, which is what our Standard plan covers.
+You don't need enterprise IT. You need IT support sized for a professional services firm like yours.
 
 **What you actually need:**
 
 - Strategic technology guidance from someone who understands law firm operations
 - Proactive monitoring that catches problems before they disrupt client work
 - Law Society-compliant security and backup systems
-- Your business systems connected, so information is entered once
+- Your business systems connected, so information is entered once (with us, scoped and quoted separately from the plan)
 - Someone to call when things break, who actually answers
 
 **The Economics, on the Assumptions Above**
 
-You get a team that understands legal practice requirements, 24/7 automated monitoring, security and encryption aligned with Law Society expectations, backup that meets retention requirements, email and phone support, and technology planning for growth.
+Our Standard plan includes a password manager, managed antivirus, 24/7 automated monitoring, cloud backup, Microsoft collaboration tools, a quarterly IT assessment, and email and phone support.
 
 If managed IT removes 70% of the $181,000 DIY cost, that is **$126,700 a year** of cost removed. Set that against your own quote for the service. The saving leaves out compliance exposure and the cost of an incident, which is what you are really insuring against.
 

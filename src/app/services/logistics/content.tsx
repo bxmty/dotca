@@ -9,10 +9,6 @@ export const logisticsContent: ServiceLandingContent = {
     lead: "Dispatch, accounting and GPS tracking should not each need the same job typed in. We run your IT and connect those systems, so a job is entered once.",
     trustLine:
       "Connections are scoped and quoted separately from the plan price",
-    card: {
-      intro:
-        "The Standard plan covers the IT your dispatch and office staff work on. Connections are not part of it: each one is quoted separately.",
-    },
   },
   pricingNote: "See pricing page for full plan details",
   why: {
@@ -59,9 +55,9 @@ export const logisticsContent: ServiceLandingContent = {
       label: "How we connect your business systems",
     },
   },
-  pack: {
-    heading: "The plan that covers your IT",
-  },
+  planHeading: "The plan that covers your IT",
+  planIntro:
+    "The Standard plan covers the IT your dispatch and office staff work on. Connections are not part of it: each one is quoted separately.",
   faq: {
     heading: "Questions from logistics firms",
     items: [

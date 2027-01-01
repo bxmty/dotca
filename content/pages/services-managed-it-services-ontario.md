@@ -21,7 +21,6 @@ _See pricing page for full details and team sizes_
 
 - Password Manager
 - Business Email Solution
-- Email Support (Business Hours)
 - Setup & Onboarding Assistance
 - Periodic security posture reviews
 - Managed antivirus
@@ -70,7 +69,7 @@ Unlike traditional IT companies that focus solely on technology, our managed IT 
 - Backup
 - Support
 - Cloud
-- Integration
+- Integration (quoted separately)
 
 ## The Standard Plan: Managed IT Services Ontario
 
