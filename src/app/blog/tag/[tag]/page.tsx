@@ -36,8 +36,10 @@ export async function generateMetadata({
   const canonicalSlug = tagToSlug(displayTag);
 
   return {
-    title: `${displayTag} | Blog`,
+    title: displayTag,
     description: `Blog posts about ${displayTag}.`,
+    // Thin archives: kept out of results, their links still followed
+    robots: { index: false, follow: true },
     alternates: {
       canonical: `/blog/tag/${canonicalSlug}`,
     },

@@ -254,7 +254,7 @@ export default function Pricing() {
           lede="Take the first step today to eliminate IT headaches and focus on what you do best: serving your customers and growing your business."
         />
         <div>
-          <ButtonLink variant="primary" href="/#contact">
+          <ButtonLink variant="primary" href="/book">
             Get a Business-First IT Assessment
           </ButtonLink>
         </div>

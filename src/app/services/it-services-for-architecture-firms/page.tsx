@@ -6,7 +6,7 @@ import ServiceLandingPage from "../ServiceLandingPage";
 import { architectureFirmsContent } from "./content";
 
 export const metadata: Metadata = {
-  title: "IT Services for Architecture Firms | Boximity",
+  title: "IT Services for Architecture Firms",
   description: `Managed IT for architecture firms that connects CAD/BIM to project accounting. Standard plan: ${standardOffer.price} ${standardOffer.priceUnit}. Free IT assessment available.`,
   keywords: [
     "IT services for architecture firms",
