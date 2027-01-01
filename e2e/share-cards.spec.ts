@@ -10,6 +10,7 @@ test.describe("Share cards @read-only", () => {
     "/security-assessment",
     "/security-assessment/checklist",
     "/services/managed-it-services-ontario",
+    "/services/system-integration",
   ]) {
     test(`${path} shares its own title and a real image`, async ({
       page,

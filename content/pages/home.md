@@ -42,6 +42,8 @@ Your dispatch, ERP, accounting and CRM each hold their own copy of the job. We c
 
 Connections are scoped and quoted separately from the package, before you spend anything. We work with what you already run: nothing gets replaced unless it should. Platforms we have connected include Microsoft 365, Salesforce and Sage Intacct.
 
+[How we connect your business systems](/services/system-integration)
+
 Our founder has spent 19 years running application development and support for other businesses — that background is why we build solutions that actually fit how you work, not the other way around.
 
 ### What the managed package covers:

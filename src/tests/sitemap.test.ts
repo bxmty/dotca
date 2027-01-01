@@ -38,6 +38,7 @@ function buildSummary(
 const SERVICE_SLUGS = [
   "it-services-for-architecture-firms",
   "managed-it-services-ontario",
+  "system-integration",
 ];
 
 /** The one entry for a URL, or undefined when the sitemap omits it. */
