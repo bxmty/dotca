@@ -19,11 +19,11 @@ coverImage: "/images/blog/cto.webp"
 
 Your law firm's receptionist just clicked a link in an email that looked like it came from the Ontario Bar Association. Within 90 seconds, ransomware encrypted every client file on your network. Your professional liability insurance doesn't cover cyber incidents. Client intake forms with SINs, bank details, and privileged communications are now in the hands of attackers demanding $50,000.
 
-This scenario isn't hypothetical. Canada experienced over 5,200 ransomware attacks in 2024, with 72% of small and medium-sized businesses reporting cyberattacks. And here's what makes it worse: when you looked into "enterprise-grade security," you got two equally useless answers.
+That scenario is illustrative, but the threat isn't. The Canadian Centre for Cyber Security [recorded about 200 ransomware incidents in 2024](https://www.cyber.gc.ca/sites/default/files/cse-ransomware-threat-outlook-2025-2027.pdf), up from 150 in 2023, and says the true number is almost certainly higher. And here's what makes it worse: when you looked into "enterprise-grade security," you got two equally useless answers.
 
 **Option 1**: "You're too small for real security. Here's consumer antivirus and good luck."
 
-**Option 2**: "You need a 24/7 Security Operations Center, SIEM platform, and dedicated security analyst. That'll be $8,000 per month."
+**Option 2**: "You need a 24/7 Security Operations Center, SIEM platform, and dedicated security analyst. That'll be $8,000 per month (an illustrative quote)."
 
 Both answers miss the point entirely. Let's talk about what enterprise-grade security actually means when you have forty people and no security team.
 
@@ -35,7 +35,7 @@ Here's what most security vendors won't tell you: enterprise-grade security isn'
 
 A 40-person accounting firm faces the same threat actors as a 1,000-person enterprise. Phishing emails don't check your employee count before they hit your inbox. Ransomware doesn't care that you're a boutique marketing agency. The attack methods are identical.
 
-What's different is the economics. A Fortune 500 company can justify a dedicated security team because one successful breach costs them $4.5 million on average. You can't hire three full-time security analysts for your forty-person consulting firm. But you also can't afford to operate with consumer-grade protection and hope for the best.
+What's different is the economics. A Fortune 500 company can justify a dedicated security team because one successful breach can cost them millions. You can't hire three full-time security analysts for your forty-person consulting firm. But you also can't afford to operate with consumer-grade protection and hope for the best.
 
 Most firms your size end up in this uncomfortable middle: spending on patchwork security (basic antivirus, maybe email filtering, crossing your fingers) while remaining fundamentally vulnerable to the exact attacks that shut down businesses like yours.
 
@@ -62,15 +62,15 @@ For a 40-person law firm, this means:
 
 Here's where the SOC (Security Operations Center) concept matters, but not how vendors typically sell it.
 
-A traditional enterprise SOC is a room full of security analysts watching dashboards 24/7, investigating alerts, and responding to incidents in real-time. You're right that you don't need that. You'd be paying $6,000-10,000 monthly for humans to stare at screens waiting for something to happen.
+A traditional enterprise SOC is a room full of security analysts watching dashboards 24/7, investigating alerts, and responding to incidents in real-time. You're right that you don't need that. You'd be paying, we assume, $6,000-10,000 monthly for humans to stare at screens waiting for something to happen.
 
 What you actually need is **automated continuous monitoring with human escalation**. Your security tools should be watching for threats constantly, correlating signals, and automatically blocking obvious attacks. When something ambiguous happens—like a user logging in from an unusual location or accessing files they've never touched before—that's when you need a human to look at it. Not in three days when you run your weekly security scan. Right now.
 
-For a professional services firm, the math looks like this: an undetected breach that runs for 72 hours before anyone notices means days of recovery, lost productivity, and client notification. Continuous monitoring that catches it in the first hour costs about $400-600 monthly in our assumptions below.
+For a professional services firm, the math looks like this: an undetected breach that runs for days before anyone notices means days of recovery, lost productivity, and client notification. Continuous monitoring that catches it in the first hour costs about $400-600 monthly in our assumptions below.
 
 ### 3. Rapid Response, Not Eventual Cleanup
 
-When consumer antivirus detects a threat, it quarantines the file and shows you a notification. Great—if that file hasn't already spent three minutes encrypting your documents or exfiltrating client data.
+When consumer antivirus detects a threat, it quarantines the file and shows you a notification. Great—if that file hasn't already started encrypting your documents or exfiltrating client data.
 
 Enterprise security responds in seconds, not minutes:
 
@@ -92,9 +92,9 @@ Enterprise-grade security includes **immutable, tested backup and recovery**:
 
 For a 40-person firm where each person's time costs a blended $75/hour (an assumption), downtime costs $24,000 per day (40 people × 8 hours × $75). If your backup recovery process takes three days to restore everything, that's $72,000 in lost productivity—plus whatever client relationships you damage by missing deliverables.
 
-Consumer backup ($50/month cloud storage) doesn't prevent attackers from encrypting both your files and your backup copies. Enterprise backup ($200-400/month) maintains immutable snapshots they can't touch.
+Consumer backup (say, $50/month of cloud storage) doesn't prevent attackers from encrypting both your files and your backup copies. Enterprise backup (we assume $250-350/month) maintains immutable snapshots they can't touch.
 
-According to recent data, the average cost for Canadian companies to recover from a ransomware attack is $1.92 million, while small businesses specifically face costs between $120,000 and $1.24 million per incident.
+Backups are a target in their own right: where attackers compromised them, [Sophos found](https://www.sophos.com/en-us/blog/the-impact-of-compromised-backups-on-ransomware-outcomes) a median recovery cost of US$3 million, against US$375,000 where they didn't.
 
 ---
 
@@ -106,8 +106,8 @@ Let's make the economics concrete with a scenario most Ontario professional serv
 
 - A 40-person firm, with 40 endpoints.
 - Each person's time costs a blended $75/hour, so downtime costs $3,000/hour.
-- Per-user prices are the ranges quoted in this post, scaled to 40 users. Firm-wide items (monitoring, backup) are held at the ranges quoted, which may rise for a larger environment.
-- Without tested recovery, an incident means about 6 days of downtime (the low end of the 6-9 days below). With immutable backup and tested procedures, it means about 6 hours. That is an assumption, not a service-level commitment.
+- Prices are our assumptions, not quotes. Per-user prices are the ranges used in this post, scaled to 40 users. Firm-wide items (monitoring, backup) are held at the ranges quoted, which may rise for a larger environment.
+- Without tested recovery, an incident means about 6 days of downtime (an assumption). With immutable backup and tested procedures, it means about 6 hours. That is an assumption, not a service-level commitment.
 - Chance of a successful attack in a given year: 10% unprotected, 3% protected. These are assumptions, not statistics.
 
 **Your Current State**: 40-person accounting firm with:
@@ -123,13 +123,10 @@ Let's make the economics concrete with a scenario most Ontario professional serv
 
 **Your actual risk exposure**:
 
-- 91% of cyberattacks start with a phishing email, and Canada received 10% of all phishing attempts globally in 2024
-- 58% of Canadian companies report receiving phishing emails
 - No email filtering means your staff are your primary security control, and with 40 people there are 40 chances to click
-- 4.7-hour average time to detect a breach (no monitoring)
-- 6-9 day recovery time (no tested backup, no response plan)
-- Average data breach cost for Canadian organizations: $6.32 million (CA$6.64 million when adjusted)
-- Small business ransomware recovery: $120,000-$1.24 million
+- Nobody watching for a breach (no monitoring)
+- About 6 days of recovery, as assumed above (no tested backup, no response plan)
+- For scale, [IBM put the average Canadian data breach at CA$6.32 million in 2024](https://canada.newsroom.ibm.com/2024-07-30-IBM-Report-Escalating-Data-Breach-Disruption-Pushes-Cybersecurity-Costs-in-Canada), mostly at organizations far larger than this one
 
 **Enterprise-Grade Protection for Your Firm**:
 
@@ -144,9 +141,9 @@ Let's make the economics concrete with a scenario most Ontario professional serv
 
 **Risk reduction**:
 
-- Phishing success rate drops dramatically (from 91% of attacks starting with phishing to <5% with proper email filtering and training)
-- Average detection time: 12 minutes (automated monitoring)
-- Recovery time: 4-8 hours (immutable backup, tested procedures)
+- Fewer phishing emails reach staff, and staff are trained for the ones that do
+- Automated monitoring raises an alert instead of waiting for someone to notice
+- Recovery in about 6 hours, as assumed above (immutable backup, tested procedures)
 
 **Expected annual loss, downtime only**:
 
@@ -175,7 +172,7 @@ So what does enterprise-grade security look like when implemented for a 40-perso
 
 **Cost impact**: $30-40 per endpoint per month. For 40 devices, that's $1,200-1,600 monthly.
 
-**What it prevents**: The ransomware infection that would have encrypted all your client project files and cost 6-9 days of downtime while you recovered from backups.
+**What it prevents**: The ransomware infection that would have encrypted all your client project files and cost about 6 days of downtime (our assumption) while you recovered from backups.
 
 **Monitoring and Response**: Your security tools feed data to a SOC-as-a-Service platform that correlates events across email, endpoints, and network activity. Most threats are handled automatically (block and report). Anomalies that need investigation are escalated to human analysts who review and respond within minutes, not hours.
 
@@ -183,7 +180,7 @@ So what does enterprise-grade security look like when implemented for a 40-perso
 
 **What it prevents**: The compromised credential that sits undetected for weeks while attackers slowly exfiltrate your client database and strategic documents.
 
-**Backup and Recovery**: Your files are backed up continuously to immutable storage that ransomware can't encrypt or delete. Recovery procedures are tested quarterly. You know with certainty that you can restore your entire environment in 4-8 hours if needed.
+**Backup and Recovery**: Your files are backed up continuously to immutable storage that ransomware can't encrypt or delete. Recovery procedures are tested quarterly. You know with certainty that you can restore your entire environment in hours (we assume about 6).
 
 **Cost impact**: $250-350 per month for comprehensive backup coverage.
 
@@ -197,7 +194,7 @@ So what does enterprise-grade security look like when implemented for a 40-perso
 
 ## The Questions That Matter
 
-When evaluating whether security protection is genuinely "enterprise-grade" for your firm size, here are the questions to ask:
+When evaluating whether security protection is genuinely "enterprise-grade" for your firm size, here are the questions to ask. The timings in the sample answers are illustrative, not measured figures or our service levels.
 
 **1. "If someone clicks a phishing link tomorrow morning, what happens in the next 60 seconds?"**
 
@@ -302,24 +299,10 @@ Contact us to schedule a business-first IT assessment. We'll evaluate your email
 
 ## Sources and Further Reading
 
-**Canadian Cybersecurity Statistics:**
-
-- Canadian Centre for Cyber Security, "Ransomware Threat Outlook 2025 to 2027" (December 2024) - reports 5,200+ ransomware attacks in Canada in 2024
-- Made in CA, "Cyber Crime Statistics in Canada for 2024" (January 2025) - 72% of Canadian SMBs face cyberattacks; 58% report receiving phishing emails
-- IBM Security, "Cost of a Data Breach Report 2024 - Canada" (July 2024) - average breach cost CA$6.32 million for Canadian organizations
-
-**Ransomware Cost Data:**
-
-- Bright Defense, "500+ Ransomware Statistics for 2026" - small business costs range $120,000-$1.24 million
-- Made in CA - average ransomware recovery cost for Canadian companies: $1.92 million
-
-**Phishing Statistics:**
-
-- Bright Defense, "200+ Phishing Statistics for 2026" - Canada received 10% of global phishing attempts in Q2 2024
-- Huntress, "Statistics on Phishing Attacks that Target Businesses" - 91% of cyberattacks begin with phishing
-- Keepnet, "2025 Phishing Statistics" - 68% of phishing breaches in small businesses start with one untrained staff member
+- Canadian Centre for Cyber Security, [Ransomware Threat Outlook 2025 to 2027](https://www.cyber.gc.ca/sites/default/files/cse-ransomware-threat-outlook-2025-2027.pdf)
+- Sophos, [The impact of compromised backups on ransomware outcomes](https://www.sophos.com/en-us/blog/the-impact-of-compromised-backups-on-ransomware-outcomes) (March 2024, a security vendor's survey)
+- IBM, [Cost of a Data Breach Report 2024, Canada](https://canada.newsroom.ibm.com/2024-07-30-IBM-Report-Escalating-Data-Breach-Disruption-Pushes-Cybersecurity-Costs-in-Canada)
 
 **Canadian Privacy Compliance:**
 
-- Office of the Privacy Commissioner of Canada, "PIPEDA and your legal practice" - guidance for professional services firms
-- Inderly, "PIPEDA Compliance: IT Requirements for Canadian Law Firms" (September 2024)
+- Office of the Privacy Commissioner of Canada, [PIPEDA Fair Information Principle 7: Safeguards](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_safeguards/)

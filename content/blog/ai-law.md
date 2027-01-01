@@ -21,11 +21,11 @@ This isn't a hypothetical risk. It's the default outcome of AI tools most of you
 
 ## The Problem Isn't That Your Team Uses AI. It's That You Probably Don't Know How They're Using It.
 
-In 2023, Samsung allowed its engineers to use ChatGPT to help with coding tasks. Within twenty days, three separate incidents had occurred. Engineers had pasted proprietary source code into the tool. Internal meeting notes had been uploaded and summarized. Sensitive technical data had been shared with a system that retains user inputs to train itself further. Samsung moved quickly to restrict access — but the data was already gone, effectively in the hands of OpenAI with no meaningful way to retrieve it.
+In 2023, Samsung allowed its engineers to use ChatGPT to help with coding tasks. Soon after, [workers reportedly shared confidential information with it on at least three occasions](https://www.engadget.com/three-samsung-employees-reportedly-leaked-sensitive-data-to-chatgpt-190221114.html). Engineers had pasted proprietary source code into the tool. A recorded meeting had been fed in to produce minutes. All of it went to a system whose policy at the time was to train on user inputs unless they opted out. Samsung moved to restrict use — but the data was already gone, effectively in the hands of OpenAI with no meaningful way to retrieve it.
 
 Now replace "source code" with a client's affidavit. Replace "meeting notes" with a litigation strategy memo. The mechanism is identical. The professional consequences, for a law firm, are considerably more severe.
 
-And the uncomfortable truth is that this is already happening in small Ontario law firms. According to recent industry data, 79% of lawyers are using AI tools in their practice — but only 10% of firms have any policies governing that use. That gap isn't a technology problem. It's a professional responsibility problem that most managing partners haven't fully confronted yet, because the tools are quiet about what they do with your data, and the lawyers using them have no reason to think twice.
+And the uncomfortable truth is that law firms are no exception. [Clio's 2024 Legal Trends Report](https://www.clio.com/about/press/clio-latest-legal-trends-report/) found that 79% of legal professionals use AI tools in their daily work. That gap isn't a technology problem. It's a professional responsibility problem that most managing partners haven't fully confronted yet, because the tools are quiet about what they do with your data, and the lawyers using them have no reason to think twice.
 
 This is what's sometimes called "shadow AI" — not rogue behaviour, just well-intentioned people using tools that make their work easier, without any awareness that those tools carry real risk. A paralegal uploads a brief to get a faster summary. A partner dictates notes from a client call into a voice-to-text AI tool. A junior associate uses an AI grammar checker that retains document text. Nobody's being reckless. The risk isn't in the intent — it's in the infrastructure.
 
@@ -39,7 +39,7 @@ That's where AI use without governance creates specific exposure. Under PIPEDA �
 
 These aren't rhetorical questions. They're the questions a regulator or plaintiff's lawyer would ask after something goes wrong.
 
-And things do go wrong. In 2024, a Florida law firm faced a class action lawsuit after a data breach exposed client information. The firm settled for US$8.5 million. That number is striking not because it's exceptional, but because it increasingly isn't. As AI adoption accelerates and the tools become more capable of handling more sensitive work, the exposure grows proportionally. Clients are also beginning to ask these questions proactively — many in-house legal teams now assess the cybersecurity posture of external counsel before engaging them. Your AI governance — or lack of it — is becoming part of your professional profile.
+And things do go wrong. In 2024, the Florida law firm Gunster [agreed to pay US$8.5 million](https://www.classaction.org/news/settlement-reached-in-gunster-yoakley-and-steward-pa-data-breach-class-action-lawsuit) to settle a proposed class action over a 2022 data breach that exposed client information. As AI adoption accelerates and the tools become more capable of handling more sensitive work, the exposure grows proportionally. Clients are also beginning to ask these questions proactively — many in-house legal teams now assess the cybersecurity posture of external counsel before engaging them. Your AI governance — or lack of it — is becoming part of your professional profile.
 
 ---
 
@@ -61,7 +61,7 @@ The tradeoff worth being honest about is capability. Open source models are gene
 
 A law firm can realistically deploy this. It's not a months-long infrastructure project, and it doesn't require your lawyers to learn anything new. From their perspective, they log into a tool that looks and behaves like the AI interfaces they're already using. The difference is what's happening underneath — and that's your IT provider's domain, not yours.
 
-Your IT partner handles the deployment, the security configuration, and the ongoing maintenance. Your lawyers get a private, governed AI environment that they can use without you lying awake wondering what's happening to your clients' data. The implementation timeline, with the right provider, is measured in weeks, not months.
+Your IT partner handles the deployment, the security configuration, and the ongoing maintenance. Your lawyers get a private, governed AI environment that they can use without you lying awake wondering what's happening to your clients' data. We estimate the implementation timeline, with the right provider, in weeks rather than months.
 
 The question is whether your current IT provider is thinking about this at all. Most aren't — not because they're incompetent, but because most small firm IT support is reactive by nature. It focuses on keeping existing systems running, not on anticipating the new categories of risk that emerge as technology evolves. An open source AI deployment isn't something that happens by default. It requires a provider who's paying attention to where the risks are heading and getting ahead of them on your behalf.
 
