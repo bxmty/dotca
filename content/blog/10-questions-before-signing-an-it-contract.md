@@ -27,7 +27,7 @@ Any provider can describe your IT environment in a sales conversation. Fewer can
 
 ## 3. How do they watch for remote-access tools that shouldn't be there?
 
-This one matters more than it sounds like it should. Remote monitoring and management (RMM) software — the tool a legitimate IT provider uses to fix your computers from anywhere — is also the tool criminals use once they've gotten in. The FBI's Internet Crime Complaint Center (IC3) put out an advisory in April 2026 tying a 60% year-over-year jump in cargo theft losses directly to unauthorized RMM software installed through phishing. If you run a fleet or a warehouse, this isn't a hypothetical: it's the current, named method.
+This one matters more than it sounds like it should. Remote monitoring and management (RMM) software — the tool a legitimate IT provider uses to fix your computers from anywhere — is also the tool criminals use once they've gotten in. The FBI's Internet Crime Complaint Center (IC3) put out an advisory in April 2026 reporting a 60% year-over-year jump in estimated cargo theft losses in the US and Canada, and describing how thieves use phishing to get RMM software onto brokers' and carriers' systems. If you run a fleet or a warehouse, this isn't a hypothetical: it's the current, named method.
 
 The uncomfortable part is that an unauthorized RMM connection looks exactly like an authorized one to a standard security tool. Antivirus doesn't catch it. A firewall doesn't catch it. It looks like tech support, because functionally, it is — just not tech support you approved.
 

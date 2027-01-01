@@ -23,9 +23,9 @@ The standard Teams experience gives you basic meeting functionality, but Premium
 
 - **Automated meeting summaries and action items** - Never manually write meeting notes again
 - **Intelligent recap with timestamped highlights** - Find exactly what you need without rewatching entire meetings
-- **Real-time translations in 40+ languages** - Remove language barriers in global teams
+- **[Live translated captions in 40 languages](https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/licensing-enhance-teams)** - Remove language barriers in global teams
 
-**Bottom line**: Teams Premium can save each employee 3-5 hours weekly on meeting follow-up tasks—that's up to 260 hours per year per employee.
+**Bottom line**: Less time spent writing notes and chasing action items after every meeting.
 
 ### 2. Brand-Consistent Professional Meeting Experiences
 
@@ -68,6 +68,8 @@ Streamline the entire meeting lifecycle:
 **Bottom line**: Less time spent on meeting logistics means more time for productive work.
 
 ## Is Teams Premium Right For You? A Quick Decision Guide
+
+The thresholds below are our rules of thumb, not measured cut-offs.
 
 ### Skip the Upgrade If:
 
