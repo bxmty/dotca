@@ -5,7 +5,7 @@ import type { ServiceLandingContent } from "../ServiceLandingPage";
 // metric, size, place or product name to it.
 export const logisticsContent: ServiceLandingContent = {
   hero: {
-    heading: "IT for logistics firms",
+    heading: "IT for carriers, couriers and warehouses",
     lead: "Dispatch, accounting and GPS tracking should not each need the same job typed in. We run your IT and connect those systems, so a job is entered once.",
     trustLine:
       "Connections are scoped and quoted separately from the plan price",
@@ -59,8 +59,13 @@ export const logisticsContent: ServiceLandingContent = {
   planIntro:
     "The Standard plan covers the IT your dispatch and office staff work on. Connections are not part of it: each one is quoted separately.",
   faq: {
-    heading: "Questions from logistics firms",
+    heading: "Questions from carriers, couriers and warehouses",
     items: [
+      {
+        question: "Do you work with freight brokers or 3PLs?",
+        answer:
+          "No. We do not take on freight brokers, forwarders, customs brokers or 3PLs.",
+      },
       {
         question: "Do we have to replace our TMS?",
         answer:
@@ -84,7 +89,7 @@ export const logisticsContent: ServiceLandingContent = {
       {
         question: "Does the free assessment cover integration?",
         answer:
-          "No. The free assessment takes 30 minutes to an hour and covers your IT and security. We scope connections after it, as a separate step.",
+          "In part. The free assessment takes 30 minutes to an hour and covers your IT and security. It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
       },
     ],
   },

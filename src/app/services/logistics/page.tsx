@@ -5,17 +5,17 @@ import ServiceLandingPage from "../ServiceLandingPage";
 import { logisticsContent } from "./content";
 
 const DESCRIPTION =
-  "Managed IT for logistics firms. We connect TMS, accounting and GPS tracking so a job is entered once. See how one client invoices the day a job delivers.";
+  "Managed IT for carriers, couriers and warehouses. We connect TMS, accounting and GPS tracking so a job is entered once. See how one client invoices the day a job delivers.";
 
 export const metadata: Metadata = {
-  title: "IT for Logistics Firms",
+  title: "IT for Carriers, Couriers and Warehouses",
   description: DESCRIPTION,
   alternates: {
     canonical: "/services/logistics",
   },
   openGraph: {
     url: "/services/logistics",
-    title: "IT for Logistics Firms | Boximity",
+    title: "IT for Carriers, Couriers and Warehouses | Boximity",
     description: DESCRIPTION,
   },
 };
@@ -26,7 +26,7 @@ export default function Logistics() {
       <JsonLd
         data={[
           getServiceSchema({
-            name: "Managed IT for Logistics Firms",
+            name: "Managed IT for Carriers, Couriers and Warehouses",
             description: DESCRIPTION,
             url: "/services/logistics",
           }),

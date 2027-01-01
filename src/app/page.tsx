@@ -205,7 +205,8 @@ export default function Home() {
             </div>
             <p className="m-0 text-small text-muted">
               The free assessment takes 30 minutes to an hour and covers your IT
-              and security. We scope connections after it, as a separate step.
+              and security. It spots where your staff retype between systems;
+              scoping and quoting a connection is a separate step after it.
             </p>
           </div>
         </div>

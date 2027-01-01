@@ -54,7 +54,6 @@ const content: ServiceLandingContent = {
       {
         name: "Testville",
         description: "Where the tests live.",
-        coverageNote: "Remote support; onsite with Premium",
       },
     ],
     footer: "Don’t see your city?",
@@ -236,9 +235,6 @@ describe("ServiceLandingPage", () => {
     expect(within(areas).getByText("We cover the test region.")).toBeVisible();
     expect(
       within(areas).getByRole("heading", { level: 3, name: "Testville" }),
-    ).toBeInTheDocument();
-    expect(
-      within(areas).getByText("Remote support; onsite with Premium"),
     ).toBeInTheDocument();
     expect(
       within(areas).getByRole("link", { name: "Check Service Availability" }),

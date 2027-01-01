@@ -50,7 +50,7 @@ export const integrationContent: ServiceLandingContent = {
     },
     link: {
       href: "/services/logistics",
-      label: "Connecting systems at a logistics firm",
+      label: "Connecting systems for carriers, couriers and warehouses",
     },
   },
   planHeading: "The plan that covers your IT",
@@ -67,7 +67,7 @@ export const integrationContent: ServiceLandingContent = {
       {
         question: "Does the free assessment cover integration?",
         answer:
-          "No. The free assessment takes 30 minutes to an hour and covers your IT and security. It does not cover connecting your systems: we scope connections after it, as a separate step.",
+          "In part. The free assessment takes 30 minutes to an hour and covers your IT and security. It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
       },
       {
         question: "Which platforms have you connected?",

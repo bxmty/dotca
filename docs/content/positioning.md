@@ -27,7 +27,9 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 
 - **Proof case:** one anonymised client (logistics; TMS, accounting suite, GPS tracking; invoice the day it delivers), shared with their permission, reference calls allowed. It carries no invented metric.
 - **Platforms named:** Microsoft 365, Salesforce, Sage Intacct. Name a platform only after it has been connected for a client.
-- **Assessment:** free, 30 minutes to an hour, covers IT and security. It does not cover integration; connections are scoped and quoted separately, after it.
+- **Assessment:** free, 30 minutes to an hour, covers IT and security. It spots where staff retype between systems; scoping and quoting a connection is a separate step after it.
+- **Not our audience:** freight brokers, forwarders, customs brokers and 3PLs. Name carriers, couriers and warehouses, never "logistics firms" (the proof case excepted).
+- **Onsite:** Premium clients within about 90 minutes of Whitby; remote everywhere else. State it once, with no per-city notes.
 - **Responsibility:** "One team owns the connections we build: we fix our side and coordinate with the vendor when the cause is theirs." Promise no more than that: monitoring the connections is not promised.
 - **Numbers in posts:** every figure carries a source or is labelled an assumption. A shared assumption (hourly rate, firm size, price per user) is identical in every post.
 

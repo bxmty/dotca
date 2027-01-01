@@ -259,7 +259,7 @@ describe("opengraph-image route metadata", () => {
       logisticsSize,
       logisticsContentType,
       logisticsAlt,
-      "IT for Logistics Firms - Boximity MSP",
+      "IT for Carriers, Couriers and Warehouses - Boximity MSP",
     ],
     [
       "brand",
@@ -372,7 +372,12 @@ describe("fixed-copy social cards", () => {
       "SERVICES",
       "Connect your business systems",
     ],
-    ["logistics", LogisticsOgImage, "SERVICES", "IT for logistics firms"],
+    [
+      "logistics",
+      LogisticsOgImage,
+      "SERVICES",
+      "IT for carriers, couriers and warehouses",
+    ],
     [
       "security assessment",
       AssessmentOgImage,

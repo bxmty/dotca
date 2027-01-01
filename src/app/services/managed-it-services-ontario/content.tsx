@@ -57,37 +57,32 @@ export const ontarioContent: ServiceLandingContent = {
   planIntro: "What the Standard plan includes for your team:",
   serviceAreas: {
     heading: "Managed IT Services Ontario Coverage",
-    lead: "We provide managed IT services Ontario-wide, with local expertise across major business centers.",
+    lead: "We provide managed IT services Ontario-wide. Premium clients within about 90 minutes of Whitby get onsite service; everywhere else is remote.",
     areas: [
       {
         name: "Toronto",
         description:
           "Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.",
-        coverageNote: "Remote support; onsite with Premium",
       },
       {
         name: "Ottawa",
         description:
-          "Operations-heavy firms whose systems need connecting and supporting, remotely, wherever they are in the region.",
-        coverageNote: "Remote support only",
+          "Operations-heavy firms whose systems need connecting and supporting.",
       },
       {
         name: "Hamilton",
         description:
-          "Manufacturing, wholesale and logistics firms with dispatch, ERP and accounting systems to connect.",
-        coverageNote: "Remote support; onsite with Premium",
+          "Manufacturers, wholesalers, carriers and warehouses with dispatch, ERP and accounting systems to connect.",
       },
       {
         name: "London",
         description:
           "Construction, agriculture and distribution firms running separate systems for jobs and billing.",
-        coverageNote: "Remote support; onsite with Premium",
       },
       {
         name: "Kitchener-Waterloo",
         description:
           "Engineering, manufacturing and wholesale firms with CAD, ERP and accounting systems to connect.",
-        coverageNote: "Remote support; onsite with Premium",
       },
     ],
     footer:
@@ -118,7 +113,7 @@ export const ontarioContent: ServiceLandingContent = {
       {
         question: "Can you work with our existing IT setup?",
         answer:
-          "Yes, and that is the point. We are vendor-neutral. We connect what you already run, whether that is dispatch, ERP, accounting, CRM or CAD, instead of asking you to replace it. Platforms we have connected include Microsoft 365, Salesforce and Sage Intacct. Connections are scoped and quoted separately from the package, before you spend anything, so you decide which are worth it. Our free assessment covers your IT and security and takes 30 minutes to an hour; we scope connections after it.",
+          "Yes, and that is the point. We are vendor-neutral. We connect what you already run, whether that is dispatch, ERP, accounting, CRM or CAD, instead of asking you to replace it. Platforms we have connected include Microsoft 365, Salesforce and Sage Intacct. Connections are scoped and quoted separately from the package, before you spend anything, so you decide which are worth it. The free assessment takes 30 minutes to an hour and covers your IT and security. It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
       },
     ],
   },
