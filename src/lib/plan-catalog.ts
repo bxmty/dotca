@@ -8,7 +8,11 @@
  * Price resolved server-side (see lib/pricing.ts), never from this file.
  */
 
-import type { BillingCycle, PlanName } from "./pricing";
+import {
+  MIN_EMPLOYEE_COUNT,
+  type BillingCycle,
+  type PlanName,
+} from "./pricing";
 
 export interface Plan {
   name: PlanName;
@@ -152,3 +156,16 @@ export function estimatePrice({
     totalInDollars: subtotalInDollars - discountInDollars,
   };
 }
+
+const standardPlans = planCatalog.filter(
+  (plan) => plan.name === "Basic" || plan.name === "Standard",
+);
+
+/** The Standard plan as the service pages, their metadata and cards sell it. */
+export const standardOffer = {
+  price: `$${standardPlans.find((plan) => plan.name === "Standard")?.monthlyUnitPriceInDollars}`,
+  priceUnit: `per user per month, ${MIN_EMPLOYEE_COUNT}-user minimum`,
+  features: standardPlans
+    .flatMap((plan) => plan.features)
+    .filter((feature) => !feature.startsWith("Everything in ")),
+};

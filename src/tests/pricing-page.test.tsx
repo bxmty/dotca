@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import PricingPage from "@/app/pricing/page";
+import { metadata } from "@/app/pricing/metadata";
 import { formatPrice, planCatalog } from "@/lib/plan-catalog";
 import { expectContoursWithoutWaypoints } from "./heroExpectations";
 
@@ -30,7 +31,7 @@ describe("PricingPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Technology Solutions That Fit Your Budget",
+        name: "Managed IT Pricing",
       }),
     ).toBeInTheDocument();
   });
@@ -239,5 +240,13 @@ describe("PricingPage", () => {
         /Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks/,
       ),
     ).toBeInTheDocument();
+  });
+
+  it("drops the small business wording", () => {
+    const { container } = render(<PricingPage />);
+
+    expect(container).not.toHaveTextContent(/small business/i);
+    expect(metadata.description).not.toMatch(/small business/i);
+    expect(metadata.description).toMatch(/scoped and quoted separately/);
   });
 });
