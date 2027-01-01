@@ -7,6 +7,7 @@ export const integrationContent: ServiceLandingContent = {
     trustLine:
       "Connections are scoped and quoted separately from the plan price",
   },
+  isPriceHidden: true,
   pricingNote: "See pricing page for full plan details",
   why: {
     heading: "What disconnected systems cost you",

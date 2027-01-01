@@ -24,6 +24,8 @@ export interface ServiceLandingContent {
     /** Unused since the hero went type-only (decision 7). */
     imageAlt?: string;
   };
+  /** Hides the Standard price where the page sells separately quoted work */
+  isPriceHidden?: boolean;
   /** e.g. "See pricing page for full details and firm sizes" */
   pricingNote: string;
   /** Optional trust line under the hero; omit when no verifiable claim exists */
@@ -84,6 +86,7 @@ export default function ServiceLandingPage({
 }) {
   const {
     hero,
+    isPriceHidden,
     pricingNote,
     trustSignal,
     keyFigures,
@@ -114,10 +117,12 @@ export default function ServiceLandingPage({
         // The price is the accent; the trust lines stay muted.
         facts={
           <>
-            <span>
-              <b className="font-medium text-fig">{standardOffer.price}</b>{" "}
-              {standardOffer.priceUnit}, Standard plan
-            </span>
+            {!isPriceHidden && (
+              <span>
+                <b className="font-medium text-fig">{standardOffer.price}</b>{" "}
+                {standardOffer.priceUnit}, Standard plan
+              </span>
+            )}
             <span>{hero.trustLine}</span>
             {trustSignal && <span>{trustSignal}</span>}
           </>
@@ -167,8 +172,8 @@ export default function ServiceLandingPage({
         <SectionHead title={planHeading} lede={planIntro} />
         <Offer
           title="Standard"
-          price={standardOffer.price}
-          priceUnit={standardOffer.priceUnit}
+          price={isPriceHidden ? undefined : standardOffer.price}
+          priceUnit={isPriceHidden ? undefined : standardOffer.priceUnit}
           action={{
             href: ASSESSMENT_HREF,
             label: "Start Your Free Assessment",

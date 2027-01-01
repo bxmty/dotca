@@ -58,3 +58,10 @@ describe(PATH, () => {
     expect(container.querySelector(`a[href="${PATH}"]`)).not.toBeNull();
   });
 });
+
+describe("integration page price", () => {
+  it("shows no plan price beside separately quoted work", () => {
+    const { container } = render(<IntegrationPage />);
+    expect(container.textContent).not.toContain("$249");
+  });
+});

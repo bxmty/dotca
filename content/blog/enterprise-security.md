@@ -218,7 +218,7 @@ Enterprise-grade answer: "We tested a full restore 6 weeks ago. Your RTO is 6 ho
 
 Weak answer: "You can email our support address and someone will respond Monday morning."
 
-Enterprise-grade answer: "Automated monitoring detects the encryption activity and isolates affected systems immediately. Our SOC escalates critical alerts 24/7, and response begins within 30 minutes regardless of time or day."
+Enterprise-grade answer: "Automated monitoring detects the encryption activity and isolates affected systems immediately."
 
 If your current security provider can't answer these questions with specifics, you don't have enterprise-grade protection—no matter what they're calling it.
 

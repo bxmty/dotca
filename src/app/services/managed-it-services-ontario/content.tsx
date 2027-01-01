@@ -63,7 +63,7 @@ export const ontarioContent: ServiceLandingContent = {
         name: "Toronto",
         description:
           "Firms across the GTA with several business systems that don’t talk to each other, connected and supported by one team.",
-        coverageNote: "Onsite and remote support",
+        coverageNote: "Remote support; onsite with Premium",
       },
       {
         name: "Ottawa",
@@ -75,19 +75,19 @@ export const ontarioContent: ServiceLandingContent = {
         name: "Hamilton",
         description:
           "Manufacturing, wholesale and logistics firms with dispatch, ERP and accounting systems to connect.",
-        coverageNote: "Onsite and remote support",
+        coverageNote: "Remote support; onsite with Premium",
       },
       {
         name: "London",
         description:
           "Construction, agriculture and distribution firms running separate systems for jobs and billing.",
-        coverageNote: "Onsite and remote support",
+        coverageNote: "Remote support; onsite with Premium",
       },
       {
         name: "Kitchener-Waterloo",
         description:
           "Engineering, manufacturing and wholesale firms with CAD, ERP and accounting systems to connect.",
-        coverageNote: "Onsite and remote support",
+        coverageNote: "Remote support; onsite with Premium",
       },
     ],
     footer:

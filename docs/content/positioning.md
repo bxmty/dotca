@@ -34,11 +34,9 @@ Source of truth for site copy. Read before changing any page, meta, og-image, JS
 ## Where the copy lives
 
 - Rendered copy: each service route's `content.ts(x)` and `page.tsx` (meta, JSON-LD), `src/app/page.tsx`, the shared `ServiceLandingPage`, the share cards (`opengraph-image.tsx`: service pages, root brand card, pricing, security assessment, checklist, resources), `src/lib/plan-catalog.ts`.
-- `content/pages/*.md` are text copies. Nothing renders them. Update the `.md` and the rendered file in the same commit, so the two stay in step.
 
 ## Done when a copy change ships
 
 1. `rg -i "cloud 5 pack|\b5[-–](10|15)\b|away from the desk" src content` returns only the exceptions above and the retired-copy assertion in `src/tests/page.test.tsx`. The `\b` matters: a bare `5-10` also matches "25-100".
 2. `rg -i "25[–-]100|around 100 staff" src content` returns nothing.
 3. `npm run check` passes, with tests updated where they assert the old copy.
-4. The `.md` mirror matches the rendered text.

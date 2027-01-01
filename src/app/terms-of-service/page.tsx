@@ -163,7 +163,8 @@ export default function TermsOfService() {
         </p>
         <p>
           <strong>4.4</strong> We will assist with orderly termination and You
-          agree to pay for such assistance at Our normal rates.
+          agree to pay for such assistance at Our normal rates. We do not charge
+          for this assistance if You cancel under clause 4.7.
         </p>
         <p>
           <strong>4.5 Exit fee:</strong> If You terminate under clause 4.2 and
@@ -179,7 +180,9 @@ export default function TermsOfService() {
           <strong>4.6 Annual prepayment:</strong> If You paid annually through
           Our online checkout and terminate under clause 4.1 or 4.2, We refund
           the fees You have prepaid for the period after termination takes
-          effect, less any exit fee.
+          effect, less any exit fee. If We terminate under clause 4.3, We refund
+          any fees You have prepaid for the period after termination takes
+          effect, and no exit fee applies.
         </p>
         <p>
           <strong>4.7 Money-back guarantee:</strong> A new client may cancel its

@@ -82,3 +82,12 @@ describe("terms of service exit rule", () => {
     expect(terms).toMatch(/Agreements made before that date are not affected/);
   });
 });
+
+describe("Terms exit refunds and handover", () => {
+  it("refunds prepayment when Boximity ends it and waives guarantee handover", () => {
+    const { container } = render(<TermsOfService />);
+    const text = container.textContent?.replace(/\s+/g, " ");
+    expect(text).toContain("If We terminate under clause 4.3, We refund");
+    expect(text).toContain("if You cancel under clause 4.7");
+  });
+});

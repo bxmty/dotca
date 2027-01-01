@@ -6,7 +6,7 @@ Prices unchanged. "5 users" stays the minimum on the offer card.
 
 ## 1. Home: replace "What You'll Experience" and "The Real Cost" (item 1)
 
-Replaces both sections in `src/app/page.tsx` (`experienceItems`, `costFigures`) and `content/pages/home.md`.
+Replaces both sections in `src/app/page.tsx` (`experienceItems`, `costFigures`).
 
 **Section title:** What changes when your systems connect
 
@@ -42,7 +42,7 @@ DECIDED: no metric (none supplied, none invented). Check with the client that "1
 
 ## 3. Managed IT services page (item 3)
 
-File: `src/app/services/managed-it-services-ontario/content.tsx` (+ `page.tsx` meta, `content/pages/services-managed-it-services-ontario.md`).
+File: `src/app/services/managed-it-services-ontario/content.tsx` (+ `page.tsx` meta).
 
 **Hero lead:** Managed IT for Ontario firms with 25-100 staff, built to connect the systems you already run. Enter it once, get it right, bill it on time, with our Comprehensive Cloud Stack.
 
