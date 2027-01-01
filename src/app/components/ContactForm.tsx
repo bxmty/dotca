@@ -253,7 +253,7 @@ const ContactForm = ({ className = "" }: ContactFormProps) => {
 
       <div className="grid gap-1 text-small text-muted">
         <p className="m-0">
-          We’ll reach out within 24 hours to schedule your consultation.
+          We’ll reach out within one business day to schedule your consultation.
         </p>
         <p className="m-0">
           Prefer to pick a time yourself?{" "}
