@@ -87,7 +87,7 @@ Streamline the entire meeting lifecycle:
 
 Implementing Teams Premium without proper configuration and training is like buying a sports car but never shifting out of first gear.
 
-As certified Microsoft partners, our team helps businesses:
+As a Microsoft partner, our team helps businesses:
 
 1. **Configure Teams Premium to align with your specific workflows**
 2. **Train your team on the AI features that will save them the most time**
@@ -100,4 +100,4 @@ Not sure if the upgrade makes financial sense for your specific needs? We're off
 
 In just 30 minutes, we'll analyze your current meeting practices and show you exactly how much time and money Teams Premium could save your organization.
 
-_[Your Company Name] is a Microsoft-certified partner specializing in helping businesses maximize their productivity through strategic implementation of Microsoft 365 tools._
+_Boximity is a Microsoft partner specializing in helping businesses maximize their productivity through strategic implementation of Microsoft 365 tools._

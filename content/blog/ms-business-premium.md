@@ -33,11 +33,11 @@ For a firm with regulatory obligations—whether that's the Law Society of Ontar
 
 ## The Real Cost of Piecing It Together Yourself
 
-Let's look at what DIY alternatives actually run.
+Let's look at what DIY alternatives might run. The prices below are our assumptions, not vendor quotes.
 
 A standalone business email service with a custom domain: $8–12/user/month. Add a separate endpoint security tool: $15–20/user/month. A password manager: $5–7/user/month. A document collaboration platform: $10–15/user/month. Emergency IT support when something goes wrong: $150–200/hour, typically 3–5 hours per incident.
 
-For a five-person firm, you're looking at $1,900–$2,700/month in software costs alone—before you factor in the hours your office manager spends stitching these tools together, troubleshooting the ones that don't work, and onboarding new staff across five different platforms.
+For a five-person firm, you're looking at $190–$270/month in software costs alone—before you factor in the hours your office manager spends stitching these tools together, troubleshooting the ones that don't work, and onboarding new staff across five different platforms.
 
 Microsoft 365 Business Premium consolidates the security and collaboration pieces at $26.10/user/month (CAD). For five users, that's around $130/month in licensing. The integration isn't a bonus feature—it's the entire point.
 

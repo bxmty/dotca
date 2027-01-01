@@ -18,7 +18,6 @@ export const architectureFirmsContent: ServiceLandingContent = {
     },
   },
   pricingNote: "See pricing page for full details and firm sizes",
-  trustSignal: "Trusted by architecture firms since 2020",
   why: {
     heading: "Why Architecture Firms Need Specialized IT Services",
     cards: [
@@ -101,7 +100,6 @@ export const architectureFirmsContent: ServiceLandingContent = {
         title: "Unlimited Help Desk Support",
         items: [
           "Phone, email, and chat support for design teams",
-          "Average 15-minute response time",
           "Remote troubleshooting for CAD and BIM software",
           "Architectural software training and guidance",
         ],
@@ -145,6 +143,6 @@ export const architectureFirmsContent: ServiceLandingContent = {
   finalCta: {
     heading:
       "Ready to Transform Your Architecture Firm with Professional IT Services?",
-    lead: "Join hundreds of architecture firms that have eliminated IT headaches and regained focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.",
+    lead: "Eliminate IT headaches and regain focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.",
   },
 };
