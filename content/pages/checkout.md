@@ -39,7 +39,7 @@ _{unit_price} per user per month_
 
 #### Free Plan
 
-Understand your device security posture at no cost
+Information only: understand your device security posture at no cost
 
 - Syncro security agent (Windows only — Mac and Linux planned)
 - Periodic malware scans, plus a deeper scan when your security posture is poor
@@ -59,15 +59,17 @@ Essential IT security and communication tools: password manager, business email 
 
 #### Standard Plan
 
-Our most popular option for growing businesses needing comprehensive IT support
+Our recommended option for growing businesses needing comprehensive IT support
 
 - Everything in Basic
+- Managed antivirus
+- 24/7 automated monitoring
 - Professional Web Hosting
 - Microsoft Collaboration Tools
 - Quarterly IT Assessment
 - Extended Technical Support
 - Cloud Backup Solutions
-- 30-day email & phone support
+- Email and phone support
 
 #### Premium Plan
 

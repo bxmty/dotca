@@ -14,7 +14,7 @@ Enterprise-grade technology solutions without enterprise-level complexity or cos
 
 _per user per month_
 
-Understand your device security posture at no cost
+Information only: understand your device security posture at no cost
 
 - Syncro security agent (Windows only — Mac and Linux planned)
 - Periodic malware scans, plus a deeper scan when your security posture is poor
@@ -50,12 +50,14 @@ _per user per month_
 Our recommended option for growing businesses needing comprehensive IT support
 
 - Everything in Basic
+- Managed antivirus
+- 24/7 automated monitoring
 - Professional Web Hosting
 - Microsoft Collaboration Tools
 - Quarterly IT Assessment
 - Extended Technical Support
 - Cloud Backup Solutions
-- 30-day email & phone support
+- Email and phone support
 
 [Choose Standard]
 
@@ -86,7 +88,7 @@ Our Password Manager includes secure credential storage, password generation, mu
 
 ### How long does implementation typically take?
 
-For most small businesses, our Basic package can be implemented within 1–2 weeks, Standard within 3–5 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.
+For most small businesses, our Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks, depending on your team size and existing infrastructure.
 
 ### Do these prices include all necessary software licenses?
 

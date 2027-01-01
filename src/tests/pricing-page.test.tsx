@@ -201,4 +201,43 @@ describe("PricingPage", () => {
       screen.getByRole("link", { name: "Get a Business-First IT Assessment" }),
     ).toHaveAttribute("href", "/book");
   });
+
+  it("lists what Free delivers, as information only", () => {
+    render(<PricingPage />);
+    const free = within(screen.getAllByTestId("plan-block")[0]);
+
+    for (const text of [
+      /^Information only/,
+      "Syncro security agent (Windows only — Mac and Linux planned)",
+      "Periodic malware scans, plus a deeper scan when your security posture is poor",
+      "Remote support on request (billed separately)",
+      "The Free plan is information only: it includes no antivirus, no automated alerts, and no monitoring. Boximity is not liable if your device is breached.",
+    ]) {
+      expect(free.getByText(text)).toBeInTheDocument();
+    }
+    expect(
+      within(screen.getByRole("table")).getByText(/Boximity is not liable/),
+    ).toBeInTheDocument();
+  });
+
+  it("starts antivirus and monitoring at Standard", () => {
+    render(<PricingPage />);
+    const [, basic, standard] = screen.getAllByTestId("plan-block");
+
+    expect(basic).not.toHaveTextContent(/antivirus|monitoring/i);
+    expect(basic).toHaveTextContent("Periodic security posture reviews");
+    expect(standard).toHaveTextContent("Managed antivirus");
+    expect(standard).toHaveTextContent("24/7 automated monitoring");
+    expect(standard).toHaveTextContent("Email and phone support");
+    expect(standard).not.toHaveTextContent("30-day");
+  });
+
+  it("gives the same setup time for Basic and Standard", () => {
+    render(<PricingPage />);
+    expect(
+      screen.getByText(
+        /Basic and Standard packages can be implemented within 1–2 weeks, and Premium within 5–7 weeks/,
+      ),
+    ).toBeInTheDocument();
+  });
 });
