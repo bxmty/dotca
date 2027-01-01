@@ -23,20 +23,14 @@ describe("robots.txt", () => {
     });
   });
 
-  it("allows crawling in production while hiding the funnel and the API", () => {
+  it("allows crawling in production while hiding only the API", () => {
     process.env.NEXT_PUBLIC_ENVIRONMENT = "production";
 
     expect(robots()).toEqual({
       rules: {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/checkout",
-          "/checkout/",
-          "/onboarding",
-          "/onboarding/",
-          "/api/",
-        ],
+        disallow: ["/api/"],
       },
       sitemap: "https://boximity.ca/sitemap.xml",
     });

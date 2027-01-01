@@ -16,7 +16,10 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Managed IT That Connects Your Business",
+  // Absolute: the layout's title template does not reach its own segment
+  title: {
+    absolute: "Managed IT That Connects Your Business | Boximity MSP",
+  },
   description:
     "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
   alternates: {
@@ -129,7 +132,7 @@ export default function Home() {
         lead="Enter it once, get it right, bill it on time: dispatch, ERP, accounting and CRM kept in step."
         actions={
           <>
-            <ButtonLink variant="primary" href="#contact">
+            <ButtonLink variant="primary" href="/book">
               Get a Business-First IT Assessment
             </ButtonLink>
             <ButtonLink variant="secondary" href="#solutions">

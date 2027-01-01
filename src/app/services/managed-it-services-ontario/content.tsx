@@ -5,7 +5,8 @@ export const ontarioContent: ServiceLandingContent = {
   hero: {
     heading: "Managed IT Services Ontario",
     lead: "Managed IT for Ontario firms, built to connect the systems you already run, with our Comprehensive Cloud Stack.",
-    trustLine: "Serving Toronto, Ottawa, Hamilton, London & surrounding areas",
+    trustLine:
+      "Serving Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo & surrounding areas",
     imageAlt: "Office setting with technology",
     card: {
       intro: "Everything your team needs, starting at 5 users:",
@@ -129,6 +130,12 @@ export const ontarioContent: ServiceLandingContent = {
         name: "London",
         description:
           "Construction, agriculture and distribution firms running separate systems for jobs and billing.",
+        coverageNote: "Onsite and remote support",
+      },
+      {
+        name: "Kitchener-Waterloo",
+        description:
+          "Engineering, manufacturing and wholesale firms with CAD, ERP and accounting systems to connect.",
         coverageNote: "Onsite and remote support",
       },
     ],

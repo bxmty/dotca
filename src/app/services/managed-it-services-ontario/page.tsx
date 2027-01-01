@@ -5,7 +5,7 @@ import ServiceLandingPage from "../ServiceLandingPage";
 import { ontarioContent } from "./content";
 
 export const metadata: Metadata = {
-  title: "Managed IT Services Ontario | Professional IT Support | Boximity",
+  title: "Managed IT Services Ontario | Professional IT Support",
   description:
     "Managed IT for Ontario firms that connects the systems you already run. Comprehensive Cloud Stack includes 24/7 monitoring, cybersecurity, cloud backup, and Microsoft 365 management. Starting at $1,250/month. Free IT assessment available.",
   keywords: [

@@ -15,8 +15,11 @@ describe("getLocalBusinessSchema", () => {
       "@type": "LocalBusiness",
       name: "Boximity MSP",
       description:
-        "Managed IT for Ontario firms. Enterprise-grade security, Law Society & PIPEDA compliance.",
+        "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
       url: SITE_URL,
+      logo: `${SITE_URL}/icon-512.png`,
+      image: `${SITE_URL}/icon-512.png`,
+      sameAs: ["https://www.linkedin.com/company/19035825/"],
       telephone: "(289) 539-0098",
       email: "hi@boximity.ca",
       address: {
@@ -30,9 +33,10 @@ describe("getLocalBusinessSchema", () => {
         { "@type": "City", name: "Toronto" },
         { "@type": "City", name: "Ottawa" },
         { "@type": "City", name: "Hamilton" },
+        { "@type": "City", name: "London" },
         { "@type": "City", name: "Kitchener-Waterloo" },
       ],
-      openingHours: "Mo-Fr 09:00-17:00",
+      openingHours: "Mo-Fr 09:00-17:30",
       priceRange: "$$",
     });
   });
@@ -154,6 +158,11 @@ describe("getArticleSchema", () => {
       dateModified: "2026-01-15",
       author: { "@type": "Person", name: "Matt Mattice" },
       url: `${SITE_URL}/blog/why-flat-rate-it-wins`,
+      publisher: {
+        "@type": "Organization",
+        name: "Boximity MSP",
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` },
+      },
     });
   });
 
@@ -170,11 +179,23 @@ describe("getArticleSchema", () => {
     });
   });
 
+  it("marks the team byline as an organization", () => {
+    expect(
+      getArticleSchema({ ...baseOptions, author: "Boximity Team" }).author,
+    ).toEqual({ "@type": "Organization", name: "Boximity Team" });
+  });
+
+  it("makes a site-relative cover image absolute", () => {
+    expect(
+      getArticleSchema({ ...baseOptions, image: "/images/blog/a.webp" }).image,
+    ).toBe(`${SITE_URL}/images/blog/a.webp`);
+  });
+
   it("omits image entirely when no cover image exists", () => {
     expect(getArticleSchema(baseOptions)).not.toHaveProperty("image");
   });
 
-  it("includes a cover image verbatim, without prefixing the site URL", () => {
+  it("keeps an absolute cover image as it is", () => {
     expect(
       getArticleSchema({
         ...baseOptions,

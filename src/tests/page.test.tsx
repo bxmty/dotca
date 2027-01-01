@@ -38,7 +38,7 @@ describe("Home page", () => {
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("links the hero to the contact form and the managed package", () => {
+  it("links the hero to booking and the managed package", () => {
     render(<Home />);
 
     const hero = getHero();
@@ -46,7 +46,7 @@ describe("Home page", () => {
       within(hero).getByRole("link", {
         name: "Get a Business-First IT Assessment",
       }),
-    ).toHaveAttribute("href", "#contact");
+    ).toHaveAttribute("href", "/book");
     expect(
       within(hero).getByRole("link", { name: "See the Managed Package" }),
     ).toHaveAttribute("href", "#solutions");

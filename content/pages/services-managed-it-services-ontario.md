@@ -11,7 +11,7 @@ Managed IT for Ontario firms, built to connect the systems you already run, with
 [Get Free IT Assessment]
 [View Comprehensive Cloud Stack Pricing]
 
-_Serving Toronto, Ottawa, Hamilton, London & surrounding areas_
+_Serving Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo & surrounding areas_
 
 ### Comprehensive Cloud Stack - $1,250/month
 
@@ -127,6 +127,12 @@ _Onsite and remote support_
 ### London
 
 Construction, agriculture and distribution firms running separate systems for jobs and billing.
+
+_Onsite and remote support_
+
+### Kitchener-Waterloo
+
+Engineering, manufacturing and wholesale firms with CAD, ERP and accounting systems to connect.
 
 _Onsite and remote support_
 
