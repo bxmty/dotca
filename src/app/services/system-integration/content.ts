@@ -6,10 +6,6 @@ export const integrationContent: ServiceLandingContent = {
     lead: "Dispatch, ERP, accounting and CRM each keep their own copy of the job. We connect them, so it is entered once and billed on time.",
     trustLine:
       "Connections are scoped and quoted separately from the plan price",
-    card: {
-      intro:
-        "The Standard plan covers your IT. Connections are not part of it: each one is quoted separately.",
-    },
   },
   pricingNote: "See pricing page for full plan details",
   why: {
@@ -56,9 +52,9 @@ export const integrationContent: ServiceLandingContent = {
       label: "Connecting systems at a logistics firm",
     },
   },
-  pack: {
-    heading: "The plan that covers your IT",
-  },
+  planHeading: "The plan that covers your IT",
+  planIntro:
+    "The Standard plan covers your IT. Connections are not part of it: each one is quoted separately.",
   faq: {
     heading: "Questions about connecting your systems",
     items: [
@@ -91,6 +87,6 @@ export const integrationContent: ServiceLandingContent = {
   },
   finalCta: {
     heading: "Tell us what you type twice",
-    lead: "Start with a free IT assessment of your IT and security. We scope connections after it, as a separate step.",
+    lead: "Start with a free assessment of your IT and security. We scope connections after it, as a separate step.",
   },
 };

@@ -33,12 +33,12 @@ const cta = { href: "/book", label: "Get a Business-First IT Assessment" };
  */
 function getCurrentHref(pathname: string | null): string | undefined {
   if (!pathname) return undefined;
-  const pages = navLinks.filter(({ href }) => !href.includes("#"));
-  const own = pages.find(({ href }) => href === pathname);
-  const section = pages.find(({ href }) =>
+  const pageLinks = navLinks.filter(({ href }) => !href.includes("#"));
+  const exactMatch = pageLinks.find(({ href }) => href === pathname);
+  const sectionMatch = pageLinks.find(({ href }) =>
     `${pathname}/`.startsWith(`/${href.split("/")[1]}/`),
   );
-  return (own ?? section)?.href;
+  return (exactMatch ?? sectionMatch)?.href;
 }
 
 export default function Navbar() {

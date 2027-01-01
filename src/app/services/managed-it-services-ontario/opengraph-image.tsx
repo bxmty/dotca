@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "SERVICES",
     title: "Managed IT Services Ontario",
-    footer: `Standard: ${standardOffer.price} ${standardOffer.priceUnit}`,
+    footer: `Standard: ${standardOffer.priceLine}`,
   });
 }

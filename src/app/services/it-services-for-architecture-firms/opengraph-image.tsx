@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "SERVICES",
     title: "IT Services for Architecture Firms",
-    footer: `Standard: ${standardOffer.price} ${standardOffer.priceUnit}`,
+    footer: `Standard: ${standardOffer.priceLine}`,
   });
 }

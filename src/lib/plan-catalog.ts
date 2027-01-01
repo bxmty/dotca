@@ -157,15 +157,26 @@ export function estimatePrice({
   };
 }
 
-const standardPlans = planCatalog.filter(
-  (plan) => plan.name === "Basic" || plan.name === "Standard",
-);
+const basicPlan = findPlanByName("Basic");
+const standardPlan = findPlanByName("Standard");
+if (!basicPlan || !standardPlan) {
+  throw new Error("plan catalog is missing the Basic or Standard plan");
+}
+
+// Basic lines that a Standard line replaces; pricing and checkout keep both.
+const SUPERSEDED_FEATURES = new Set(["Email Support (Business Hours)"]);
+
+const standardPrice = `$${standardPlan.monthlyUnitPriceInDollars}`;
+const standardPriceUnit = `per user per month, ${MIN_EMPLOYEE_COUNT}-user minimum`;
 
 /** The Standard plan as the service pages, their metadata and cards sell it. */
 export const standardOffer = {
-  price: `$${standardPlans.find((plan) => plan.name === "Standard")?.monthlyUnitPriceInDollars}`,
-  priceUnit: `per user per month, ${MIN_EMPLOYEE_COUNT}-user minimum`,
-  features: standardPlans
-    .flatMap((plan) => plan.features)
-    .filter((feature) => !feature.startsWith("Everything in ")),
+  price: standardPrice,
+  priceUnit: standardPriceUnit,
+  priceLine: `${standardPrice} ${standardPriceUnit}`,
+  features: [...basicPlan.features, ...standardPlan.features].filter(
+    (feature) =>
+      !feature.startsWith("Everything in ") &&
+      !SUPERSEDED_FEATURES.has(feature),
+  ),
 };

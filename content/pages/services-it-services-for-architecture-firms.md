@@ -21,7 +21,6 @@ _See pricing page for full details and firm sizes_
 
 - Password Manager
 - Business Email Solution
-- Email Support (Business Hours)
 - Setup & Onboarding Assistance
 - Periodic security posture reviews
 - Managed antivirus
@@ -74,7 +73,7 @@ Unlike traditional IT companies that focus solely on technology, our IT services
 - Backup
 - Support
 - Cloud
-- Integration
+- Integration (quoted separately)
 
 ## The Standard Plan: IT Services for Architecture Firms
 

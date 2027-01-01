@@ -17,9 +17,6 @@ const content: ServiceLandingContent = {
     lead: "Managed IT for firms that test things.",
     trustLine: "Serving test firms across Canada",
     imageAlt: "Unused since the hero went type-only",
-    card: {
-      intro: "Everything your test team needs:",
-    },
   },
   pricingNote: "See pricing page for full details and team sizes",
   trustSignal: "Trusted by test firms since 2020",
@@ -48,9 +45,8 @@ const content: ServiceLandingContent = {
       tiles: [{ label: "Security" }, { label: "Backup" }],
     },
   },
-  pack: {
-    heading: "Standard Plan for Test Firms",
-  },
+  planHeading: "Standard Plan for Test Firms",
+  planIntro: "Everything your test team needs:",
   serviceAreas: {
     heading: "Test Coverage",
     lead: "We cover the test region.",
@@ -215,7 +211,6 @@ describe("ServiceLandingPage", () => {
     ).toEqual([
       "Password Manager",
       "Business Email Solution",
-      "Email Support (Business Hours)",
       "Setup & Onboarding Assistance",
       "Periodic security posture reviews",
       "Managed antivirus",
@@ -355,7 +350,7 @@ describe.each([
     for (const heading of [
       pageContent.why.heading,
       pageContent.what.heading,
-      pageContent.pack.heading,
+      pageContent.planHeading,
       pageContent.faq.heading,
       pageContent.finalCta.heading,
     ]) {

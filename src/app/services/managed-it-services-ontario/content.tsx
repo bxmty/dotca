@@ -8,9 +8,6 @@ export const ontarioContent: ServiceLandingContent = {
     trustLine:
       "Serving Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo & surrounding areas",
     imageAlt: "Office setting with technology",
-    card: {
-      intro: "What the Standard plan includes for your team:",
-    },
   },
   pricingNote: "See pricing page for full details and team sizes",
   why: {
@@ -52,13 +49,12 @@ export const ontarioContent: ServiceLandingContent = {
         { label: "Backup" },
         { label: "Support" },
         { label: "Cloud" },
-        { label: "Integration" },
+        { label: "Integration (quoted separately)" },
       ],
     },
   },
-  pack: {
-    heading: "The Standard Plan: Managed IT Services Ontario",
-  },
+  planHeading: "The Standard Plan: Managed IT Services Ontario",
+  planIntro: "What the Standard plan includes for your team:",
   serviceAreas: {
     heading: "Managed IT Services Ontario Coverage",
     lead: "We provide managed IT services Ontario-wide, with local expertise across major business centers.",
