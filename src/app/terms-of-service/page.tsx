@@ -1,7 +1,7 @@
 import ProsePage from "@/app/components/ProsePage";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
 
-const EFFECTIVE_DATE = "December 31, 2026";
+const EFFECTIVE_DATE = "January 1, 2027";
 
 export default function TermsOfService() {
   return (

@@ -17,6 +17,22 @@ describe(PATH, () => {
     expect(text).not.toMatch(/\d\s*(%|staff|employees|trucks|hours saved)/i);
   });
 
+  it("is aimed at carriers, couriers and warehouses and says who it excludes", () => {
+    const { container } = render(<LogisticsPage />);
+    const text = container.textContent;
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "IT for carriers, couriers and warehouses",
+    );
+    expect(text).toContain(
+      "We do not take on freight brokers, forwarders, customs brokers or 3PLs.",
+    );
+    expect(text).not.toMatch(/logistics firms/i);
+    expect(text).toContain(
+      "It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
+    );
+  });
+
   it("links to the integration page, pricing, the assessment and a reference call", () => {
     render(<LogisticsPage />);
 
@@ -39,8 +55,8 @@ describe(PATH, () => {
       container.querySelectorAll('script[type="application/ld+json"]'),
     ).map((script) => JSON.parse(script.innerHTML));
 
-    expect(metadata.title).toBe("IT for Logistics Firms");
-    expect(metadata.description).toMatch(/logistics/);
+    expect(metadata.title).toBe("IT for Carriers, Couriers and Warehouses");
+    expect(metadata.description).toMatch(/carriers, couriers and warehouses/);
     expect(metadata.alternates?.canonical).toBe(PATH);
     expect(data.find((item) => item["@type"] === "Service")?.url).toBe(
       `https://boximity.ca${PATH}`,

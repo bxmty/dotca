@@ -59,8 +59,6 @@ export interface ServiceLandingContent {
     areas: {
       name: string;
       description: string;
-      /** Remote/onsite coverage note — never a response-time figure */
-      coverageNote: string;
     }[];
     footer: string;
     ctaLabel: string;
@@ -191,7 +189,6 @@ export default function ServiceLandingPage({
           <SectionHead title={serviceAreas.heading} lede={serviceAreas.lead} />
           <RuledGrid
             items={serviceAreas.areas.map((area) => ({
-              kicker: area.coverageNote,
               title: area.name,
               body: area.description,
             }))}

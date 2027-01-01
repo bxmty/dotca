@@ -9,7 +9,7 @@ import { getBreadcrumbSchema } from "@/lib/schema";
 const ROUTE_NAMES: Record<string, string> = {
   "/services/it-services-for-architecture-firms":
     "IT Services for Architecture Firms",
-  "/services/logistics": "IT for Logistics Firms",
+  "/services/logistics": "IT for Carriers, Couriers and Warehouses",
   "/services/managed-it-services-ontario": "Managed IT Services Ontario",
   "/services/system-integration": "System Integration",
   "/blog": "Blog",

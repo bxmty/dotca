@@ -29,7 +29,9 @@ describe(PATH, () => {
       "we fix our side and coordinate with the vendor when the cause is theirs",
     );
     expect(text).toContain("We do not promise to monitor the connections");
-    expect(text).toContain("It does not cover connecting your systems");
+    expect(text).toContain(
+      "It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
+    );
     for (const platform of ["Microsoft 365", "Salesforce", "Sage Intacct"]) {
       expect(text).toContain(platform);
     }
