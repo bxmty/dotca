@@ -38,4 +38,4 @@ We may update this privacy policy from time to time. We will notify you of any c
 
 ## 8. Contact Us
 
-If you have any questions about this privacy policy, please contact us at privacy@boximity.com.
+If you have any questions about this privacy policy, please contact us at hi@boximity.ca.
