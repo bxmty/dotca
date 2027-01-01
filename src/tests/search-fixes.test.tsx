@@ -12,6 +12,7 @@ import { metadata as home } from "@/app/page";
 import { metadata as ontario } from "@/app/services/managed-it-services-ontario/page";
 import { metadata as architecture } from "@/app/services/it-services-for-architecture-firms/page";
 import { metadata as integration } from "@/app/services/system-integration/page";
+import { metadata as logistics } from "@/app/services/logistics/page";
 import { metadata as privacy } from "@/app/privacy-policy/metadata";
 import { metadata as terms } from "@/app/terms-of-service/metadata";
 import { generateMetadata as postMetadata } from "@/app/blog/[slug]/page";
@@ -93,6 +94,7 @@ describe("titles", () => {
       ontario.title,
       architecture.title,
       integration.title,
+      logistics.title,
       privacy.title,
       terms.title,
       (await postMetadata({ params })).title,

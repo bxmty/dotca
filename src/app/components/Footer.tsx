@@ -22,6 +22,7 @@ const footerGroups: readonly FooterGroup[] = [
         href: "/services/it-services-for-architecture-firms",
         label: "Architecture firms",
       },
+      { href: "/services/logistics", label: "Logistics firms" },
       {
         href: "/services/system-integration",
         label: "System integration",

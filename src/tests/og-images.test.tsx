@@ -56,6 +56,11 @@ import IntegrationOgImage, {
   contentType as integrationContentType,
   size as integrationSize,
 } from "@/app/services/system-integration/opengraph-image";
+import LogisticsOgImage, {
+  alt as logisticsAlt,
+  contentType as logisticsContentType,
+  size as logisticsSize,
+} from "@/app/services/logistics/opengraph-image";
 import BrandOgImage, {
   alt as brandAlt,
   contentType as brandContentType,
@@ -250,6 +255,13 @@ describe("opengraph-image route metadata", () => {
       "Connect your business systems - Boximity MSP",
     ],
     [
+      "logistics",
+      logisticsSize,
+      logisticsContentType,
+      logisticsAlt,
+      "IT for Logistics Firms - Boximity MSP",
+    ],
+    [
       "brand",
       brandSize,
       brandContentType,
@@ -360,6 +372,7 @@ describe("fixed-copy social cards", () => {
       "SERVICES",
       "Connect your business systems",
     ],
+    ["logistics", LogisticsOgImage, "SERVICES", "IT for logistics firms"],
     [
       "security assessment",
       AssessmentOgImage,
