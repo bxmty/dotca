@@ -72,7 +72,7 @@ export const ontarioContent: ServiceLandingContent = {
       {
         name: "Hamilton",
         description:
-          "Manufacturers, wholesalers, carriers and warehouses with dispatch, ERP and accounting systems to connect.",
+          "Manufacturers, wholesalers, carriers, couriers and warehouses with dispatch, ERP and accounting systems to connect.",
       },
       {
         name: "London",

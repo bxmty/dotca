@@ -88,6 +88,6 @@ export const integrationContent: ServiceLandingContent = {
   },
   finalCta: {
     heading: "Tell us what you type twice",
-    lead: "Start with a free assessment of your IT and security. We scope connections after it, as a separate step.",
+    lead: "Start with a free assessment of your IT and security. It spots where your staff retype between systems; scoping and quoting a connection is a separate step after it.",
   },
 };
