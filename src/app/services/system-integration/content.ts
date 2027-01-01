@@ -51,6 +51,10 @@ export const integrationContent: ServiceLandingContent = {
         { label: "Sage Intacct" },
       ],
     },
+    link: {
+      href: "/services/logistics",
+      label: "Connecting systems at a logistics firm",
+    },
   },
   pack: {
     heading: "The plan that covers your IT",

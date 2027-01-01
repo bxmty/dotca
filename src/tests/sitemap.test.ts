@@ -37,6 +37,7 @@ function buildSummary(
 // added here.
 const SERVICE_SLUGS = [
   "it-services-for-architecture-firms",
+  "logistics",
   "managed-it-services-ontario",
   "system-integration",
 ];

@@ -48,6 +48,8 @@ export interface ServiceLandingContent {
       heading: string;
       tiles: { label: string }[];
     };
+    /** Optional link to a related page */
+    link?: { href: string; label: string };
   };
   pack: {
     heading: string;
@@ -149,6 +151,11 @@ export default function ServiceLandingPage({
               </h3>
               <p className="m-0">{what.highlight.body}</p>
             </div>
+            {what.link && (
+              <p className="m-0">
+                <TextLink href={what.link.href}>{what.link.label}</TextLink>
+              </p>
+            )}
           </div>
           <div className="grid content-start gap-4">
             <h3 className="m-0 text-h3 leading-tight font-semibold">
