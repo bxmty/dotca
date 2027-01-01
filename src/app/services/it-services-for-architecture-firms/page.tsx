@@ -5,7 +5,7 @@ import ServiceLandingPage from "../ServiceLandingPage";
 import { architectureFirmsContent } from "./content";
 
 export const metadata: Metadata = {
-  title: "IT Services for Architecture Firms | CAD Software Support | Boximity",
+  title: "IT Services for Architecture Firms | CAD Software Support",
   description:
     "Professional IT services for architecture firms. Managed IT for architecture firms that connects CAD/BIM to project accounting. CAD software management, BIM tools, and Comprehensive Cloud Stack solutions. Starting at $1,250/month. Free IT assessment available.",
   keywords: [

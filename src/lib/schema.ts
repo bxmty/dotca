@@ -2,14 +2,20 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/company-phone";
 
 export const SITE_URL = "https://boximity.ca";
 
+const LOGO_URL = `${SITE_URL}/icon-512.png`;
+const TEAM_BYLINE = "Boximity Team";
+
 export function getLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Boximity MSP",
     description:
-      "Managed IT for Ontario firms. Enterprise-grade security, Law Society & PIPEDA compliance.",
+      "Enter it once. Get it right. Bill it on time. Managed IT that connects your business.",
     url: SITE_URL,
+    logo: LOGO_URL,
+    image: LOGO_URL,
+    sameAs: ["https://www.linkedin.com/company/19035825/"],
     telephone: COMPANY_PHONE_DISPLAY,
     email: "hi@boximity.ca",
     address: {
@@ -23,9 +29,10 @@ export function getLocalBusinessSchema() {
       { "@type": "City", name: "Toronto" },
       { "@type": "City", name: "Ottawa" },
       { "@type": "City", name: "Hamilton" },
+      { "@type": "City", name: "London" },
       { "@type": "City", name: "Kitchener-Waterloo" },
     ],
-    openingHours: "Mo-Fr 09:00-17:00",
+    openingHours: "Mo-Fr 09:00-17:30",
     priceRange: "$$",
   };
 }
@@ -90,8 +97,16 @@ export function getArticleSchema(options: {
     description: options.description,
     datePublished: options.datePublished,
     dateModified: options.dateModified ?? options.datePublished,
-    author: { "@type": "Person", name: options.author },
+    author: {
+      "@type": options.author === TEAM_BYLINE ? "Organization" : "Person",
+      name: options.author,
+    },
     url: `${SITE_URL}${options.url}`,
-    ...(options.image && { image: options.image }),
+    publisher: {
+      "@type": "Organization",
+      name: "Boximity MSP",
+      logo: { "@type": "ImageObject", url: LOGO_URL },
+    },
+    ...(options.image && { image: new URL(options.image, SITE_URL).href }),
   };
 }

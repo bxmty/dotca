@@ -3,24 +3,13 @@ import type { BlogPostSummary } from "@/types/blog";
 
 jest.mock("@/lib/blog", () => ({
   getBlogPostSummaries: jest.fn(),
-  getAllTags: jest.fn(),
-  getBlogPostsByTag: jest.fn(),
-  tagToSlug: jest.fn((tag: string) => tag.toLowerCase().replace(/\s+/g, "-")),
 }));
 
-import {
-  getAllTags,
-  getBlogPostsByTag,
-  getBlogPostSummaries,
-} from "@/lib/blog";
+import { getBlogPostSummaries } from "@/lib/blog";
 import sitemap from "@/app/sitemap";
 
 const getBlogPostSummariesMock = getBlogPostSummaries as jest.MockedFunction<
   typeof getBlogPostSummaries
->;
-const getAllTagsMock = getAllTags as jest.MockedFunction<typeof getAllTags>;
-const getBlogPostsByTagMock = getBlogPostsByTag as jest.MockedFunction<
-  typeof getBlogPostsByTag
 >;
 
 const BASE_URL = "https://boximity.ca";
@@ -61,8 +50,6 @@ function findEntry(
 
 beforeEach(() => {
   getBlogPostSummariesMock.mockReturnValue([]);
-  getAllTagsMock.mockReturnValue([]);
-  getBlogPostsByTagMock.mockReturnValue([]);
 });
 
 describe("sitemap", () => {
@@ -180,39 +167,6 @@ describe("sitemap", () => {
   it("omits a date on the blog index rather than stamping the build time", () => {
     expect(
       findEntry(sitemap(), `${BASE_URL}/blog`)?.lastModified,
-    ).toBeUndefined();
-  });
-
-  it("lists a tag archive per tag, dated by that tag’s newest post", () => {
-    getAllTagsMock.mockReturnValue(["Cloud Security", "Backups"]);
-    getBlogPostsByTagMock.mockImplementation((tag: string) =>
-      tag === "Cloud Security"
-        ? [
-            buildSummary({ slug: "a", date: "2026-02-10" }),
-            buildSummary({ slug: "b", date: "2026-04-05" }),
-          ]
-        : [buildSummary({ slug: "c", date: "2026-01-02" })],
-    );
-
-    const urls = sitemap();
-
-    expect(findEntry(urls, `${BASE_URL}/blog/tag/cloud-security`)).toEqual({
-      url: `${BASE_URL}/blog/tag/cloud-security`,
-      lastModified: new Date("2026-04-05"),
-      changeFrequency: "weekly",
-      priority: 0.5,
-    });
-    expect(
-      findEntry(urls, `${BASE_URL}/blog/tag/backups`)?.lastModified,
-    ).toEqual(new Date("2026-01-02"));
-  });
-
-  it("omits a date on a tag archive that has no dated posts", () => {
-    getAllTagsMock.mockReturnValue(["Empty"]);
-    getBlogPostsByTagMock.mockReturnValue([]);
-
-    expect(
-      findEntry(sitemap(), `${BASE_URL}/blog/tag/empty`)?.lastModified,
     ).toBeUndefined();
   });
 

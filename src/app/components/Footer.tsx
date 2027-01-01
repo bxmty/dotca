@@ -24,6 +24,10 @@ const footerGroups: readonly FooterGroup[] = [
       },
       { href: "/pricing", label: "Pricing" },
       { href: "/security-assessment", label: "Security assessment" },
+      {
+        href: "/security-assessment/checklist",
+        label: "Security checklist",
+      },
     ],
   },
   {

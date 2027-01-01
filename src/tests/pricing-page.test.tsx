@@ -199,7 +199,7 @@ describe("PricingPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Get a Business-First IT Assessment" }),
-    ).toHaveAttribute("href", "/#contact");
+    ).toHaveAttribute("href", "/book");
   });
 
   it("lists what Free delivers, as information only", () => {
