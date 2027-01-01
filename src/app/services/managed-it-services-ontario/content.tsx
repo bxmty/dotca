@@ -108,12 +108,6 @@ export const ontarioContent: ServiceLandingContent = {
       },
       {
         question:
-          "Do you require long-term contracts for managed IT services Ontario?",
-        answer:
-          "No long-term contracts required. Our managed IT services Ontario operate month-to-month, giving you the flexibility to adjust or cancel services as your business needs change. This approach builds trust and ensures our partnership remains mutually beneficial. We focus on delivering ongoing value that keeps you as a satisfied customer.",
-      },
-      {
-        question:
           "What happens if there’s an IT emergency outside business hours?",
         answer:
           "Our Standard plan includes 24/7 automated monitoring, which flags many problems before they become emergencies. Support is by email and phone, and we do not promise an overnight response.",

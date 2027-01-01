@@ -1,6 +1,12 @@
 // tests/checkout-page.test.tsx
 import type React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+  act,
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { BRIEF_OPT_IN_LABEL } from "@/app/components/BriefOptInCheckbox";
 import CheckoutPage from "@/app/checkout/page";
@@ -539,5 +545,27 @@ describe("CheckoutPage Component", () => {
         expect(screen.queryByTestId("stripe-wrapper")).not.toBeInTheDocument();
       });
     });
+  });
+});
+
+describe("checkout exit rule", () => {
+  beforeEach(() => {
+    render(<CheckoutPage />);
+    act(() => selectBasicPlan());
+  });
+
+  it("shows the monthly rule by the pay button", () => {
+    expect(screen.getByText(/no minimum term/i)).toHaveTextContent(
+      /90 days' written notice.*no exit fee|no exit fee.*90 days' written notice/i,
+    );
+  });
+
+  it("shows the annual rule once annual billing is selected", () => {
+    fireEvent.click(screen.getByRole("radio", { name: /annual/i }));
+
+    expect(screen.queryByText(/no minimum term/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/12-month minimum term/i)).toHaveTextContent(
+      /90 days' written notice.*capped at three months of fees.*refund/i,
+    );
   });
 });

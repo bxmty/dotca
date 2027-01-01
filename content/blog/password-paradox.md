@@ -11,11 +11,11 @@ coverImage: "/images/blog/passwords.webp"
 
 In today's digital landscape, businesses face unprecedented cybersecurity challenges. With remote work, cloud services, and digital transformation accelerating, your organization's security perimeter has expanded far beyond traditional boundaries. Among the most vulnerable points in this new security landscape? Passwords.
 
-The average user manages approximately 255 passwords across personal and professional accounts. This staggering number creates an impossible memory challenge, leading to dangerous shortcuts that put your business at risk.
+[NordPass's 2026 survey of its users](https://nordpass.com/blog/how-many-passwords-does-average-person-have/) found the average person handles about 120 personal and 67 work passwords. Numbers like these create an impossible memory challenge, leading to dangerous shortcuts that put your business at risk.
 
 ## The Password Problem
 
-Password fatigue is real. When employees must create, remember, and manage hundreds of credentials, they inevitably resort to risky behaviors:
+Password fatigue is real. When employees must create, remember, and manage dozens of credentials, they inevitably resort to risky behaviors:
 
 - Using the same password across multiple accounts
 - Creating simple, easy-to-guess passwords
@@ -50,11 +50,11 @@ For businesses, enterprise password management solutions offer additional benefi
 
 ## Measurable Security Benefits
 
-The effectiveness of password managers is supported by compelling evidence. Users with password managers were 47% less likely to experience identity theft or credential theft in the past year compared to those without (17% versus 32%).
+The effectiveness of password managers is supported by compelling evidence. Users with password managers were 47% less likely to experience identity theft or credential theft in the past year compared to those without (17% versus 32%), according to [Security.org's 2024 survey of US adults](https://www.security.org/digital-safety/password-manager-annual-report/).
 
 Beyond preventing breaches, password managers deliver measurable productivity benefits:
 
-- Employees save 11 hours annually by eliminating manual password entry
+- Employees spend less time typing and resetting passwords
 - IT support tickets for password resets decrease
 - Onboarding and offboarding processes become streamlined and secure
 
@@ -124,8 +124,7 @@ A successful deployment typically follows these phases:
 
 The financial impact of credential-based breaches is substantial:
 
-- Average cost of a data breach: $4.45 million
-- Small business costs: $25,000-$50,000 per incident (and sometimes up to +$100K)
+- Global average cost of a data breach: US$4.45 million in 2023, according to [IBM's Cost of a Data Breach Report](https://newsroom.ibm.com/2023-07-24-IBM-Report-Half-of-Breached-Organizations-Unwilling-to-Increase-Security-Spend-Despite-Soaring-Breach-Costs) (mostly larger organizations than yours)
 - Hidden costs: Customer compensation, legal fees, regulatory penalties
 
 Beyond direct costs, consider operational disruption, customer trust erosion, and competitive disadvantage.

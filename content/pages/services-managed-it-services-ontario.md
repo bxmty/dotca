@@ -33,7 +33,7 @@ _See pricing page for full details and team sizes_
 - Cloud Backup Solutions
 - Email and phone support
 
-✓ No contracts • ✓ 30-day money-back guarantee
+✓ 30-day money-back guarantee
 
 ## Why Ontario Businesses Choose Managed IT Services
 
@@ -120,10 +120,6 @@ Our managed IT services Ontario are designed specifically for firms that run on 
 
 Most Ontario businesses can be up and running with our managed IT services within 1–2 weeks. We begin with a comprehensive IT assessment to understand your current setup, then set up our Standard plan.
 
-### Do you require long-term contracts for managed IT services Ontario?
-
-No long-term contracts required. Our managed IT services Ontario operate month-to-month, giving you the flexibility to adjust or cancel services as your business needs change. This approach builds trust and ensures our partnership remains mutually beneficial. We focus on delivering ongoing value that keeps you as a satisfied customer.
-
 ### What happens if there’s an IT emergency outside business hours?
 
 Our Standard plan includes 24/7 automated monitoring, which flags many problems before they become emergencies. Support is by email and phone, and we do not promise an overnight response.
@@ -139,4 +135,4 @@ We’re a young Ontario MSP building our client base — here’s exactly what t
 [Get Free IT Assessment]
 [View All Pricing Options]
 
-_✓ No contracts • ✓ 30-day money-back guarantee_
+_✓ 30-day money-back guarantee_

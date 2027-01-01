@@ -76,8 +76,7 @@ export interface ServiceLandingContent {
 }
 
 // The Standard plan is the one offer on every service page.
-const PACK_TERMS =
-  "No contracts · 30-day money-back guarantee · Cancel anytime";
+const PACK_TERMS = "30-day money-back guarantee";
 const ASSESSMENT_HREF = "/security-assessment";
 
 export default function ServiceLandingPage({

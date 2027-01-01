@@ -41,3 +41,17 @@ _Avoid_: Scheduled leave, voluntary departure
 **Involuntary departure**:
 A leaver service request handled ahead of other requests; access is cut once the requester confirms by phone. Its dates have no business-day rule.
 _Avoid_: Termination, firing
+
+### Agreements
+
+**Minimum term**:
+The first committed period of an agreement: as quoted, twelve months for annual checkout, none for monthly checkout. Renewals are not part of it.
+_Avoid_: Contract term, commitment term, lock-in
+
+**Exit fee**:
+What a client pays for leaving before the minimum term ends: the lesser of the remaining minimum-term payments or three months' fees.
+_Avoid_: Early termination fee, penalty, cancellation fee
+
+**Money-back guarantee**:
+A new client's right, within 30 days of the first payment on its first paid plan, to all plan fees back and to end the agreement with no notice or exit fee. It excludes hardware, non-refundable third-party licences and separately quoted connection work.
+_Avoid_: Free trial, refund policy

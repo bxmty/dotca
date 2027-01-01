@@ -22,7 +22,7 @@ Every figure below comes from these assumptions. They are illustrative, not meas
 - **Everyone else:** loses **30 minutes a week** each to IT problems, at **$75/hour**.
 - **Downtime:** **8 hours a year** of significant downtime, at **$3,000/hour** (40 people × $75/hour, the same blended rate we use in our security post).
 - **Emergency help:** four call-outs a year at $250 each.
-- **What managed IT removes:** it doesn't remove all of this. We assume it removes **70%** of the time and downtime costs below; your people still have problems, and someone still owns the relationship.
+- **What managed IT removes:** it doesn't remove all of this. We assume it removes **70%** of the costs below; your people still have problems, and someone still owns the relationship.
 
 ## The Real Cost of "Just Handling It Ourselves"
 

@@ -27,7 +27,7 @@ Any provider can describe your IT environment in a sales conversation. Fewer can
 
 ## 3. How do they watch for remote-access tools that shouldn't be there?
 
-This one matters more than it sounds like it should. Remote monitoring and management (RMM) software — the tool a legitimate IT provider uses to fix your computers from anywhere — is also the tool criminals use once they've gotten in. The FBI's Internet Crime Complaint Center (IC3) put out an advisory in April 2026 tying a 60% year-over-year jump in cargo theft losses directly to unauthorized RMM software installed through phishing. If you run a fleet or a warehouse, this isn't a hypothetical: it's the current, named method.
+This one matters more than it sounds like it should. Remote monitoring and management (RMM) software — the tool a legitimate IT provider uses to fix your computers from anywhere — is also the tool criminals use once they've gotten in. The FBI's Internet Crime Complaint Center (IC3) put out an advisory in April 2026 reporting a 60% year-over-year jump in estimated cargo theft losses in the US and Canada, and describing how thieves use phishing to get RMM software onto brokers' and carriers' systems. If you run a fleet or a warehouse, this isn't a hypothetical: it's the current, named method.
 
 The uncomfortable part is that an unauthorized RMM connection looks exactly like an authorized one to a standard security tool. Antivirus doesn't catch it. A firewall doesn't catch it. It looks like tech support, because functionally, it is — just not tech support you approved.
 
@@ -71,7 +71,9 @@ Before you sign anything, ask what happens on the way out — not because you're
 
 A provider confident in the value they deliver should be able to answer this plainly, without getting defensive. If the honest answer sounds more like a trap than a business relationship, that's worth knowing before you sign, not after.
 
-**Where we land:** either of us can end the relationship with ninety (90) days' written notice — no cause required, and that goes both ways, not just for us to invoke. The one exception: if you leave during your first committed term, you cover what we spent getting you set up, capped at three months of fees — never the full remaining contract. Once that initial term is behind you, there's no exit penalty at all, just the notice. Getting your data, documentation, and access back is billed at our normal hourly rate, same as any other work we do for you.
+**Where we land:** you can leave for any reason on ninety (90) days' written notice, and we can end the agreement on the same notice. If your agreement has a minimum term and you leave before it ends, there's an exit fee: what's left of that term or three months of fees, whichever is less. Once the original minimum term is over, including after a renewal, there's no exit fee, just the notice. If you buy online, monthly billing has no minimum term. Annual billing has a 12-month one, and if you leave early we refund the rest of your prepayment after the fee.
+
+New clients can also ask for their plan fees back within 30 days of the first payment. Hardware, non-refundable third-party licences and separately quoted connection work are excluded. Getting your data, documentation and access back when you leave is billed at our normal hourly rate, same as any other work we do for you. This applies to new agreements; existing ones are unchanged. The full wording is in our [Terms of Service](/terms-of-service).
 
 ## The point of this list
 

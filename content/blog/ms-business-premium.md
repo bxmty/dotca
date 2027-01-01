@@ -23,7 +23,7 @@ Most small firms treat security and collaboration as separate problems with sepa
 
 Microsoft 365 Business Premium collapses this into one platform.
 
-On the collaboration side, your team gets professional domain email, Teams for internal and client communication, SharePoint for centralized document storage, and OneDrive for individual file access—from any device, anywhere. Instead of emailing version 6 of a client report back and forth, you're working from a single source of truth. Instead of a new client intake call eating 20 minutes of your time, a Microsoft Form handles it in five.
+On the collaboration side, your team gets professional domain email, Teams for internal and client communication, SharePoint for centralized document storage, and OneDrive for individual file access—from any device, anywhere. Instead of emailing version 6 of a client report back and forth, you're working from a single source of truth. Instead of spending a new client's first call collecting basic details, a Microsoft Form gathers them beforehand.
 
 On the security side, Business Premium goes well beyond what the entry-level Microsoft 365 plans offer. You get Microsoft Defender for Business (enterprise-grade endpoint protection), Defender for Office 365 (Safe Links and Safe Attachments that scan every URL and file before your team clicks them), Intune for device management, and Azure AD Premium for conditional access policies. Multi-factor authentication. Data Loss Prevention. The kind of layered security that used to require a dedicated IT team to configure and maintain.
 
@@ -33,11 +33,11 @@ For a firm with regulatory obligations—whether that's the Law Society of Ontar
 
 ## The Real Cost of Piecing It Together Yourself
 
-Let's look at what DIY alternatives actually run.
+Let's look at what DIY alternatives might run. The prices below are our assumptions, not vendor quotes.
 
 A standalone business email service with a custom domain: $8–12/user/month. Add a separate endpoint security tool: $15–20/user/month. A password manager: $5–7/user/month. A document collaboration platform: $10–15/user/month. Emergency IT support when something goes wrong: $150–200/hour, typically 3–5 hours per incident.
 
-For a five-person firm, you're looking at $1,900–$2,700/month in software costs alone—before you factor in the hours your office manager spends stitching these tools together, troubleshooting the ones that don't work, and onboarding new staff across five different platforms.
+For a five-person firm, you're looking at $190–$270/month in software costs alone—before you factor in the hours your office manager spends stitching these tools together, troubleshooting the ones that don't work, and onboarding new staff across five different platforms.
 
 Microsoft 365 Business Premium consolidates the security and collaboration pieces at $26.10/user/month (CAD). For five users, that's around $130/month in licensing. The integration isn't a bonus feature—it's the entire point.
 
@@ -47,7 +47,7 @@ Microsoft 365 Business Premium consolidates the security and collaboration piece
 
 There's a difference between having Microsoft 365 and using Microsoft 365.
 
-Most small firms that have an M365 subscription are using about 30% of what they're paying for. Email, maybe Teams. The security features—the ones that would actually protect client data—are sitting unconfigured. Default settings. Factory-fresh vulnerabilities.
+Many small firms that have an M365 subscription use only part of what they're paying for. Email, maybe Teams. The security features—the ones that would actually protect client data—are sitting unconfigured. Default settings. Factory-fresh vulnerabilities.
 
 This is where Boximity's Standard plan changes the equation. We don't just provision your Microsoft 365 licenses and hand you a username and password. We configure the security baseline (MFA, Safe Links, Safe Attachments, Intune policies), set up your email and domain correctly, migrate your existing data, and monitor your environment on an ongoing basis.
 

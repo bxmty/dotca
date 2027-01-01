@@ -33,9 +33,7 @@ _See pricing page for full details and firm sizes_
 - Cloud Backup Solutions
 - Email and phone support
 
-✓ No contracts • ✓ 30-day money-back guarantee
-
-_Trusted by architecture firms since 2020_
+✓ 30-day money-back guarantee
 
 ## Why Architecture Firms Need Specialized IT Services
 
@@ -104,9 +102,9 @@ Yes, our IT support for architecture firms is designed to work with AutoCAD, Rev
 
 ## Ready to Transform Your Architecture Firm with Professional IT Services?
 
-Join hundreds of architecture firms that have eliminated IT headaches and regained focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.
+Eliminate IT headaches and regain focus on what matters most - creating exceptional buildings and meeting construction deadlines. Start with a free IT assessment today.
 
 [Get Free IT Assessment]
 [View All Pricing Options]
 
-_✓ No contracts • ✓ 30-day money-back guarantee_
+_✓ 30-day money-back guarantee_
